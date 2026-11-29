@@ -278,7 +278,7 @@ export default function HumanitiesSocialSciencesPage() {
           <article className="hss-hod-card">
             <div className="hss-hod-image">
               <img
-                src="/images/faculty/humanities-hod.jpg"
+                src="/gallery/div.png"
                 alt="Head of Humanities and Social Sciences"
               />
             </div>

@@ -316,7 +316,7 @@ export default function ComputerSciencePage() {
           <article className="cs-hod-card">
             <div className="cs-hod-photo-wrap">
               <img
-                src="/images/faculty/computer-science-hod.jpg"
+                src="/gallery/rachna.jpeg"
                 alt="Head of Department of Computer Science"
                 className="cs-hod-photo"
               />
@@ -327,7 +327,7 @@ export default function ComputerSciencePage() {
                 HEAD OF DEPARTMENT
               </span>
 
-              <h3>HOD Name</h3>
+              <h3>Mrs.Rachana Bhatt</h3>
 
               <p className="cs-hod-qualification">
                 Qualification / Designation
