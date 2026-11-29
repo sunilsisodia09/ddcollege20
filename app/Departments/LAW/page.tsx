@@ -187,9 +187,9 @@ export default function DepartmentOfLawPage() {
       <section className="law-section law-subjects">
         <div className="law-container">
           <div className="law-heading">
-            <span className="law-label">AREAS OF LEGAL STUDY</span>
+            <span className="law-label">COURSES & AREAS OF LEGAL STUDY</span>
             <h2>
-              Explore the World of <span>Law</span>
+              Courses & Subjects in <span>Law</span>
             </h2>
             <p>
               Develop an understanding of important legal concepts,
@@ -251,6 +251,41 @@ export default function DepartmentOfLawPage() {
               alt="Law library and legal education"
             />
           </div>
+        </div>
+      </section>
+
+
+      {/* HEAD OF DEPARTMENT */}
+      <section className="law-section law-hod-section">
+        <div className="law-container">
+          <div className="law-heading">
+            <span className="law-label">OUR FACULTY</span>
+            <h2>Meet the <span>Head of Department</span></h2>
+            <p>
+              Academic guidance and leadership for learning, research and
+              understanding the legal system.
+            </p>
+          </div>
+
+          <article className="law-hod-card">
+            <div className="law-hod-photo-wrap">
+              <img
+                src="/images/faculty/law-hod.jpg"
+                alt="Head of Department of Law"
+                className="law-hod-photo"
+              />
+            </div>
+            <div className="law-hod-content">
+              <span className="law-hod-tag">HEAD OF DEPARTMENT</span>
+              <h3>Vishal Sharma</h3>
+              <p className="law-hod-qualification">Qualification / Designation</p>
+              <p>
+                The Head of Department provides academic guidance and supports
+                students in developing legal knowledge, critical thinking and
+                professional values.
+              </p>
+            </div>
+          </article>
         </div>
       </section>
 

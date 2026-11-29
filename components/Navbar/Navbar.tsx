@@ -81,14 +81,14 @@ const menuGroups: MenuGroup[] = [
   {
     label: "Departments",
     items: [
-      {
-        label: "DEPARTMENT OF SCIENCE",
-        href: "/Departments/schoolofscience",
-        description:
-          "Explore scientific knowledge, laboratory learning, research, innovation and practical understanding of the natural world at DD College.",
-        image:
-          "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=1000&q=85",
-      },
+      // {
+      //   label: "DEPARTMENT OF SCIENCE",
+      //   href: "/Departments/schoolofscience",
+      //   description:
+      //     "Explore scientific knowledge, laboratory learning, research, innovation and practical understanding of the natural world at DD College.",
+      //   image:
+      //     "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=1000&q=85",
+      // },
       {
         label: "LAW",
         href: "/Departments/LAW",
@@ -122,7 +122,7 @@ const menuGroups: MenuGroup[] = [
           "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1000&q=85",
       },
       {
-        label: "DEPARTMENT OF COMPUTER SCIENCE",
+        label: "COMPUTER SCIENCE",
         href: "/Departments/COMPUTERSCIENCE",
         description:
           "Explore computer science, programming, software development, web technologies, databases, artificial intelligence and modern IT skills at DD College.",
@@ -130,7 +130,7 @@ const menuGroups: MenuGroup[] = [
           "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1000&q=85",
       },
       {
-        label: "DEPARTMENT OF HUMANITIES & SOCIAL SCIENCES",
+        label: "HUMANITIES & SOCIAL SCIENCES",
         href: "/Departments/HUMANITIESSOCIALSCIENCES",
         description:
           "Explore history, political science, sociology, psychology, literature, culture and social development through interdisciplinary learning at DD College.",
@@ -224,6 +224,7 @@ const menuGroups: MenuGroup[] = [
         image:
           "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1000&q=85",
       },
+      
     ],
   },
 ];

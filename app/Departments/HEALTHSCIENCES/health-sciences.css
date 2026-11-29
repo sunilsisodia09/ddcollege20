@@ -1,70 +1,105 @@
 
+/* =========================================
+   DD COLLEGE - SCHOOL OF HEALTH SCIENCES
+   Maroon / Gold / Cream Theme
+========================================= */
+
 .health-page {
-  --health-maroon: #800d32;
-  --health-gold: #d5a64b;
-  --health-dark: #241c21;
-  --health-muted: #6c656a;
-  background: #fff;
-  color: var(--health-dark);
+  --health-maroon: #8b0929;
+  --health-maroon-dark: #5e071e;
+  --health-maroon-light: #a40d32;
+  --health-gold: #fdbb24;
+  --health-cream: #f8f6f1;
+  --health-white: #ffffff;
+  --health-text: #29252a;
+  --health-muted: #706a70;
+  --health-border: #eee6e3;
+
+  width: 100%;
+  overflow: hidden;
+  background: var(--health-white);
+  color: var(--health-text);
+  font-family: inherit;
 }
 
-.health-page * {
+.health-page *,
+.health-page *::before,
+.health-page *::after {
   box-sizing: border-box;
 }
 
 .health-container {
-  width: min(1180px, calc(100% - 40px));
+  width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
 }
 
-.health-section {
-  padding: 85px 0;
-}
-
-/* HERO */
+/* =========================================
+   HERO SECTION
+========================================= */
 
 .health-hero {
-  min-height: 550px;
+  position: relative;
+  min-height: 610px;
   display: flex;
   align-items: center;
-  position: relative;
-  overflow: hidden;
-  background: url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1800&q=90") center/cover no-repeat;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(48, 5, 19, 0.94) 0%,
+      rgba(83, 7, 29, 0.85) 48%,
+      rgba(55, 5, 20, 0.48) 100%
+    ),
+    url("https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=2000&q=90")
+      center / cover no-repeat;
+  isolation: isolate;
 }
 
 .health-hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(28, 15, 22, .95),
-    rgba(71, 20, 42, .82) 60%,
-    rgba(30, 20, 25, .32)
-  );
+  z-index: -1;
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(253, 187, 36, 0.15),
+      transparent 32%
+    );
 }
 
 .health-hero-content {
   position: relative;
-  z-index: 1;
-  padding-top: 70px;
-  padding-bottom: 70px;
-  color: white;
+  z-index: 2;
+  padding-top: 100px;
+  padding-bottom: 100px;
+  color: var(--health-white);
 }
 
-.health-eyebrow,
-.health-label {
+.health-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
   color: var(--health-gold);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
+}
+
+.health-eyebrow::before {
+  content: "";
+  width: 35px;
+  height: 2px;
+  background: var(--health-gold);
 }
 
 .health-hero h1 {
   max-width: 850px;
-  margin: 22px 0;
-  font-size: clamp(40px, 6.5vw, 76px);
-  line-height: 1.08;
+  margin: 0 0 24px;
+  color: var(--health-white);
+  font-size: clamp(42px, 6vw, 76px);
   font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -2px;
 }
 
 .health-hero h1 span {
@@ -74,464 +109,1270 @@
 
 .health-hero-content > p {
   max-width: 650px;
-  color: #eee5e9;
-  font-size: 17px;
-  line-height: 1.9;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 18px;
+  line-height: 1.85;
 }
 
 .health-hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 30px;
+  gap: 15px;
+  margin-top: 34px;
 }
 
 .health-btn {
-  min-height: 50px;
-  padding: 13px 22px;
+  min-height: 52px;
   display: inline-flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   gap: 10px;
+  padding: 14px 24px;
+  border: 1px solid transparent;
   border-radius: 5px;
-  text-decoration: none;
   font-size: 14px;
-  font-weight: 750;
-  transition: .25s ease;
+  font-weight: 800;
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.health-btn:hover {
+  transform: translateY(-4px);
 }
 
 .health-btn-primary {
-  color: white;
-  background: var(--health-maroon);
-  border: 1px solid var(--health-maroon);
+  background: var(--health-gold);
+  color: var(--health-maroon-dark);
+  box-shadow: 0 8px 22px rgba(253, 187, 36, 0.18);
 }
 
 .health-btn-primary:hover {
-  background: #a51b49;
-  border-color: #a51b49;
-  transform: translateY(-3px);
+  background: var(--health-white);
+  color: var(--health-maroon);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
 }
 
 .health-btn-outline {
-  color: white;
-  border: 1px solid rgba(255,255,255,.7);
+  border-color: rgba(255, 255, 255, 0.7);
+  background: transparent;
+  color: var(--health-white);
 }
 
 .health-btn-outline:hover {
-  background: white;
-  color: var(--health-maroon);
+  border-color: var(--health-gold);
+  background: var(--health-gold);
+  color: var(--health-maroon-dark);
 }
 
-.health-hero-bottom {
+.health-hero-note {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 40px;
-  color: #f3dba9;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
+  gap: 12px;
+  margin-top: 48px;
+  color: var(--health-gold);
 }
 
-/* BREADCRUMB */
+.health-hero-note span {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   BREADCRUMB
+========================================= */
 
 .health-breadcrumb {
-  padding: 16px 0;
-  background: #f8f5f2;
-  font-size: 13px;
+  padding: 17px 0;
+  background: var(--health-cream);
+  border-bottom: 1px solid var(--health-border);
 }
 
 .health-breadcrumb .health-container {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
 }
 
 .health-breadcrumb a {
-  color: var(--health-maroon);
+  color: var(--health-muted);
   text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.health-breadcrumb a:hover {
+  color: var(--health-maroon);
 }
 
 .health-breadcrumb span {
-  color: #999;
+  color: #aaa0a3;
 }
 
 .health-breadcrumb strong {
-  color: #333;
+  color: var(--health-maroon);
 }
 
-/* ABOUT */
+/* =========================================
+   COMMON SECTION
+========================================= */
 
-.health-about-grid,
-.health-learning-grid {
+.health-section {
+  padding: 95px 0;
+}
+
+.health-label {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: var(--health-maroon);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+}
+
+.health-heading {
+  max-width: 750px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.health-heading h2,
+.health-about-content h2,
+.health-learning-content h2 {
+  margin: 0 0 18px;
+  color: var(--health-text);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.health-heading h2 span,
+.health-about-content h2 span,
+.health-learning-content h2 span {
+  color: var(--health-maroon);
+}
+
+.health-heading > p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--health-muted);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+/* =========================================
+   ABOUT SECTION
+========================================= */
+
+.health-about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 65px;
+  gap: 75px;
 }
 
-.health-about-image,
-.health-learning-image {
+.health-about-image {
   position: relative;
-  min-width: 0;
+  min-height: 480px;
 }
 
-.health-about-image > img,
-.health-learning-image img {
-  display: block;
+.health-about-image > img {
   width: 100%;
-  height: 440px;
+  height: 460px;
+  display: block;
   object-fit: cover;
-  border-radius: 9px;
+  border-radius: 8px;
+  box-shadow: 18px 18px 0 var(--health-cream);
 }
 
 .health-image-card {
   position: absolute;
-  right: -15px;
-  bottom: 25px;
+  right: -25px;
+  bottom: 20px;
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding: 17px 21px;
-  color: white;
-  background: var(--health-maroon);
-  border-radius: 7px;
-  box-shadow: 0 12px 30px #0002;
-}
-
-.health-image-card strong,
-.health-image-card span {
-  display: block;
-}
-
-.health-image-card span {
-  margin-top: 5px;
-  font-size: 11px;
-  color: #f5dce5;
-}
-
-.health-about-content h2,
-.health-learning-content h2 {
-  margin: 16px 0;
-  font-size: clamp(30px, 4vw, 43px);
-  line-height: 1.2;
-}
-
-.health-about-content h2 span,
-.health-learning-content h2 span,
-.health-heading h2 span {
+  gap: 15px;
+  max-width: 310px;
+  padding: 20px;
+  border-left: 4px solid var(--health-gold);
+  border-radius: 6px;
+  background: var(--health-white);
+  box-shadow: 0 12px 35px rgba(40, 20, 25, 0.13);
   color: var(--health-maroon);
+}
+
+.health-image-card div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.health-image-card strong {
+  color: var(--health-text);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.health-image-card span {
+  color: var(--health-muted);
+  font-size: 12px;
+}
+
+.health-about-content h2 {
+  font-size: clamp(30px, 3.5vw, 42px);
 }
 
 .health-about-content > p,
 .health-learning-content > p {
+  margin: 0 0 17px;
   color: var(--health-muted);
-  font-size: 14px;
-  line-height: 1.95;
+  font-size: 15px;
+  line-height: 1.9;
 }
 
 .health-check-list {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 15px;
-  margin: 25px 0;
+  margin: 27px 0;
 }
 
-.health-check-list div {
+.health-check-list > div {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 700;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--health-text);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.6;
 }
 
-.health-check-list svg,
-.health-learning-list svg {
+.health-check-list svg {
   flex-shrink: 0;
+  margin-top: 1px;
   color: var(--health-maroon);
 }
 
 .health-text-link {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
+  color: var(--health-maroon);
+  font-size: 14px;
+  font-weight: 850;
+  text-decoration: none;
+  transition: gap 0.3s ease;
+}
+
+.health-text-link:hover {
+  gap: 17px;
+}
+
+/* =========================================
+   COURSES OFFERED
+   GNM / B.Sc. Nursing / D.Pharm
+========================================= */
+
+.health-courses {
+  background: var(--health-cream);
+}
+
+.health-course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.health-course-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 390px;
+  padding: 30px 26px;
+  overflow: hidden;
+  border: 1px solid var(--health-border);
+  border-radius: 9px;
+  background: var(--health-white);
+  box-shadow: 0 8px 25px rgba(45, 20, 25, 0.04);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.health-course-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--health-maroon);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.health-course-card:hover {
+  transform: translateY(-9px);
+  border-color: rgba(139, 9, 41, 0.2);
+  box-shadow: 0 18px 40px rgba(55, 10, 25, 0.1);
+}
+
+.health-course-card:hover::before {
+  transform: scaleX(1);
+}
+
+.health-course-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.health-course-icon {
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(139, 9, 41, 0.08);
+  color: var(--health-maroon);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.health-course-card:hover .health-course-icon {
+  transform: rotate(-6deg);
+  background: var(--health-maroon);
+  color: var(--health-white);
+}
+
+.health-course-number {
+  color: #e6dfe0;
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.health-course-level {
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 14px;
+  padding: 7px 11px;
+  border-radius: 3px;
+  background: #fff6df;
+  color: #91620b;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.health-course-card h3 {
+  margin: 0 0 13px;
+  color: var(--health-text);
+  font-size: 20px;
+  font-weight: 850;
+  line-height: 1.4;
+}
+
+.health-course-card > p {
+  margin: 0 0 20px;
+  color: var(--health-muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.health-course-meta {
+  margin-top: auto;
+  padding-top: 17px;
+  border-top: 1px solid var(--health-border);
+}
+
+.health-course-meta span {
+  display: flex;
+  align-items: center;
   gap: 9px;
   color: var(--health-maroon);
-  text-decoration: none;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
 }
 
-/* COMMON HEADING */
-
-.health-heading {
-  max-width: 720px;
-  margin: 0 auto 43px;
-  text-align: center;
+.health-course-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--health-maroon);
+  font-size: 13px;
+  font-weight: 850;
+  text-decoration: none;
+  transition: gap 0.3s ease;
 }
 
-.health-heading h2 {
-  margin: 15px 0;
-  font-size: clamp(29px, 4vw, 42px);
-  line-height: 1.2;
+.health-course-link:hover {
+  gap: 14px;
 }
 
-.health-heading > p {
+/* =========================================
+   SUBJECT AREAS
+========================================= */
+
+.health-subjects {
+  background: var(--health-white);
+}
+
+.health-subject-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.health-subject-card {
+  position: relative;
+  min-height: 235px;
+  padding: 29px;
+  overflow: hidden;
+  border: 1px solid var(--health-border);
+  border-radius: 7px;
+  background: var(--health-white);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.health-subject-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(139, 9, 41, 0.25);
+  box-shadow: 0 15px 35px rgba(50, 10, 25, 0.08);
+}
+
+.health-subject-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  border-radius: 10px;
+  background: var(--health-cream);
+  color: var(--health-maroon);
+}
+
+.health-number {
+  position: absolute;
+  top: 27px;
+  right: 25px;
+  color: #eee8e8;
+  font-size: 31px;
+  font-weight: 900;
+}
+
+.health-subject-card h3 {
+  position: relative;
+  margin: 0 0 11px;
+  color: var(--health-text);
+  font-size: 18px;
+  font-weight: 850;
+}
+
+.health-subject-card p {
+  margin: 0;
+  color: var(--health-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   ACADEMIC LEARNING
+========================================= */
+
+.health-learning {
+  background: var(--health-cream);
+}
+
+.health-learning-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.health-learning-content h2 {
+  font-size: clamp(30px, 3.5vw, 42px);
+}
+
+.health-learning-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 32px;
+}
+
+.health-learning-list > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--health-text);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+.health-learning-list svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--health-maroon);
+}
+
+.health-learning-image {
+  position: relative;
+  min-height: 450px;
+}
+
+.health-learning-image::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  width: 70%;
+  height: 70%;
+  border-top: 5px solid var(--health-gold);
+  border-right: 5px solid var(--health-gold);
+  border-radius: 4px;
+}
+
+.health-learning-image img {
+  position: relative;
+  width: 100%;
+  height: 450px;
+  display: block;
+  object-fit: cover;
+  border-radius: 7px;
+  box-shadow: 0 15px 40px rgba(50, 10, 25, 0.12);
+}
+
+/* =========================================
+   FACULTY SECTION
+========================================= */
+
+.health-hod-section {
+  background: var(--health-white);
+}
+
+.health-hod-card {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  max-width: 900px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--health-border);
+  border-radius: 9px;
+  background: var(--health-white);
+  box-shadow: 0 12px 40px rgba(50, 10, 25, 0.07);
+}
+
+.health-hod-photo-wrap {
+  min-height: 340px;
+  overflow: hidden;
+  background: var(--health-cream);
+}
+
+.health-hod-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.health-hod-card:hover .health-hod-photo {
+  transform: scale(1.04);
+}
+
+.health-hod-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 42px;
+}
+
+.health-hod-tag {
+  align-self: flex-start;
+  margin-bottom: 16px;
+  padding: 7px 11px;
+  border-radius: 3px;
+  background: #fff5dc;
+  color: #90600a;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+}
+
+.health-hod-content h3 {
+  margin: 0 0 12px;
+  color: var(--health-maroon);
+  font-size: 25px;
+  font-weight: 850;
+  line-height: 1.35;
+}
+
+.health-hod-qualification {
+  margin: 0 0 16px;
+  color: #8b6a36;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.health-hod-content > p:not(.health-hod-qualification) {
+  margin: 0;
   color: var(--health-muted);
   font-size: 14px;
   line-height: 1.85;
 }
 
-/* FOCUS CARDS */
-
-.health-focus,
-.health-highlights {
-  background: #faf7f5;
+.health-faculty-detail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--health-border);
+  color: var(--health-maroon);
+  font-size: 13px;
+  font-weight: 800;
 }
 
-.health-focus-grid {
+/* =========================================
+   PRACTICAL ACTIVITIES
+========================================= */
+
+.health-activities {
+  background: var(--health-cream);
+}
+
+.health-activity-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 
-.health-focus-card {
+.health-activity-card {
   position: relative;
-  min-height: 250px;
-  padding: 27px 22px;
-  background: white;
-  border: 1px solid #eee6e3;
-  border-radius: 8px;
-  transition: .25s ease;
+  min-height: 255px;
+  padding: 30px 24px;
+  border-radius: 7px;
+  background: var(--health-white);
+  box-shadow: 0 7px 25px rgba(50, 10, 25, 0.04);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.health-focus-card:hover {
-  transform: translateY(-7px);
-  border-color: var(--health-gold);
-  box-shadow: 0 15px 35px #3d1b2510;
+.health-activity-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 35px rgba(50, 10, 25, 0.1);
 }
 
-.health-focus-icon {
-  width: 57px;
-  height: 57px;
-  display: grid;
-  place-items: center;
-  color: var(--health-maroon);
-  background: #f8eaf0;
-  border-radius: 50%;
-}
-
-.health-number {
+.health-activity-number {
   position: absolute;
-  top: 25px;
-  right: 20px;
-  color: #e8dfe2;
-  font-size: 25px;
+  top: 20px;
+  right: 22px;
+  color: #eee8e8;
+  font-size: 28px;
   font-weight: 900;
 }
 
-.health-focus-card h3 {
-  margin: 22px 0 10px;
-  font-size: 17px;
-}
-
-.health-focus-card p {
-  margin: 0;
-  color: var(--health-muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-/* LEARNING */
-
-.health-learning-list {
-  display: grid;
-  gap: 16px;
-  margin-top: 28px;
-}
-
-.health-learning-list div {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 14px;
-  font-weight: 650;
-}
-
-.health-learning-image img {
-  height: 430px;
-}
-
-/* HIGHLIGHTS */
-
-.health-highlight-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
-.health-highlight-card {
-  padding: 30px;
-  text-align: center;
-  background: white;
-  border: 1px solid #eee5e3;
-  border-radius: 8px;
-  transition: .25s ease;
-}
-
-.health-highlight-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 30px #0000000d;
-}
-
-.health-highlight-card > svg {
+.health-activity-card > svg {
+  margin-bottom: 24px;
   color: var(--health-maroon);
 }
 
-.health-highlight-card h3 {
-  margin: 17px 0 10px;
-  font-size: 18px;
+.health-activity-card h3 {
+  margin: 0 0 12px;
+  color: var(--health-text);
+  font-size: 17px;
+  font-weight: 850;
 }
 
-.health-highlight-card p {
+.health-activity-card p {
   margin: 0;
   color: var(--health-muted);
   font-size: 13px;
   line-height: 1.8;
 }
 
-/* CAREERS */
+/* =========================================
+   VALUES SECTION
+========================================= */
+
+.health-values {
+  background: var(--health-white);
+}
+
+.health-values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.health-value-card {
+  padding: 35px 28px;
+  border: 1px solid var(--health-border);
+  border-radius: 8px;
+  background: var(--health-white);
+  text-align: center;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.health-value-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(50, 10, 25, 0.08);
+}
+
+.health-value-icon {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 23px;
+  border-radius: 50%;
+  background: rgba(139, 9, 41, 0.08);
+  color: var(--health-maroon);
+}
+
+.health-value-card h3 {
+  margin: 0 0 12px;
+  color: var(--health-text);
+  font-size: 19px;
+  font-weight: 850;
+}
+
+.health-value-card p {
+  margin: 0;
+  color: var(--health-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   CAREER OPPORTUNITIES
+========================================= */
+
+.health-careers {
+  background:
+    linear-gradient(
+      120deg,
+      rgba(75, 5, 26, 0.97),
+      rgba(139, 9, 41, 0.94)
+    );
+}
+
+.health-careers .health-label {
+  color: var(--health-gold);
+}
+
+.health-careers .health-heading h2 {
+  color: var(--health-white);
+}
+
+.health-careers .health-heading h2 span {
+  color: var(--health-gold);
+}
+
+.health-careers .health-heading > p {
+  color: rgba(255, 255, 255, 0.77);
+}
 
 .health-career-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
 }
 
 .health-career-item {
+  min-height: 85px;
   display: flex;
   align-items: center;
   gap: 13px;
-  padding: 20px;
-  background: white;
-  border: 1px solid #eee5e3;
-  border-radius: 7px;
-  font-size: 14px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--health-white);
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.health-career-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--health-gold);
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .health-career-item svg {
   flex-shrink: 0;
-  color: var(--health-maroon);
+  color: var(--health-gold);
 }
 
-/* CTA */
+.health-career-item strong {
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+/* =========================================
+   CALL TO ACTION
+========================================= */
 
 .health-cta {
-  padding: 60px 0;
-  color: white;
-  background: linear-gradient(110deg, #5f0928, #94143c);
+  position: relative;
+  padding: 75px 0;
+  overflow: hidden;
+  background: var(--health-cream);
+}
+
+.health-cta::after {
+  content: "";
+  position: absolute;
+  top: -100px;
+  right: -80px;
+  width: 300px;
+  height: 300px;
+  border: 45px solid rgba(139, 9, 41, 0.05);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
 .health-cta-content {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 30px;
+  gap: 40px;
 }
 
-.health-cta-content > div > span {
-  color: #f0d18d;
+.health-cta-content > div:first-child {
+  max-width: 700px;
+}
+
+.health-cta-content > div:first-child > span {
+  display: inline-block;
+  margin-bottom: 13px;
+  color: var(--health-maroon);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 2px;
 }
 
 .health-cta h2 {
-  margin: 12px 0;
-  font-size: clamp(27px, 4vw, 39px);
+  margin: 0 0 14px;
+  color: var(--health-text);
+  font-size: clamp(27px, 3.5vw, 38px);
+  font-weight: 900;
+  line-height: 1.25;
 }
 
 .health-cta p {
   max-width: 620px;
   margin: 0;
-  color: #f0dfe5;
+  color: var(--health-muted);
   font-size: 14px;
   line-height: 1.8;
 }
 
-/* RESPONSIVE */
+.health-cta-actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 12px;
+}
 
-@media (max-width: 950px) {
-  .health-focus-grid {
-    grid-template-columns: repeat(2, 1fr);
+.health-cta .health-btn-primary {
+  background: var(--health-maroon);
+  color: var(--health-white);
+}
+
+.health-cta .health-btn-primary:hover {
+  background: var(--health-maroon-dark);
+  color: var(--health-gold);
+}
+
+.health-cta .health-btn-outline {
+  border-color: var(--health-maroon);
+  color: var(--health-maroon);
+}
+
+.health-cta .health-btn-outline:hover {
+  background: var(--health-maroon);
+  color: var(--health-white);
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+  .health-section {
+    padding: 75px 0;
   }
 
-  .health-about-grid,
+  .health-course-grid,
+  .health-activity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .health-about-grid {
+    gap: 45px;
+  }
+
   .health-learning-grid {
-    gap: 35px;
+    gap: 40px;
   }
 
   .health-career-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .health-course-card {
+    min-height: 350px;
   }
 }
 
-@media (max-width: 650px) {
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
   .health-container {
-    width: calc(100% - 30px);
+    width: min(100% - 34px, 600px);
   }
 
   .health-section {
-    padding: 60px 0;
+    padding: 62px 0;
   }
 
   .health-hero {
-    min-height: 510px;
+    min-height: 550px;
     background-position: 60% center;
   }
 
+  .health-hero-content {
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+
+  .health-eyebrow {
+    margin-bottom: 19px;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
   .health-hero h1 {
-    font-size: 42px;
+    font-size: clamp(38px, 9vw, 56px);
+    letter-spacing: -1px;
   }
 
   .health-hero-content > p {
     font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .health-hero-actions {
+    gap: 11px;
+    margin-top: 26px;
+  }
+
+  .health-btn {
+    min-height: 48px;
+    padding: 12px 17px;
+    font-size: 12px;
+  }
+
+  .health-hero-note {
+    margin-top: 35px;
+  }
+
+  .health-hero-note span {
+    font-size: 10px;
+    letter-spacing: 1.3px;
+  }
+
+  .health-heading {
+    margin-bottom: 35px;
+  }
+
+  .health-heading h2,
+  .health-about-content h2,
+  .health-learning-content h2 {
+    font-size: 31px;
+  }
+
+  .health-heading > p {
+    font-size: 13px;
   }
 
   .health-about-grid,
   .health-learning-grid {
     grid-template-columns: 1fr;
-    gap: 35px;
+    gap: 40px;
   }
 
-  .health-about-image > img,
-  .health-learning-image img {
-    height: 300px;
+  .health-about-image {
+    min-height: 350px;
+    margin-right: 12px;
+  }
+
+  .health-about-image > img {
+    height: 340px;
   }
 
   .health-image-card {
-    right: 8px;
+    right: -10px;
+    bottom: 12px;
+    max-width: 260px;
+    padding: 14px;
+  }
+
+  .health-image-card strong {
+    font-size: 12px;
+  }
+
+  .health-image-card span {
+    font-size: 10px;
   }
 
   .health-check-list {
+    gap: 12px;
+  }
+
+  .health-check-list > div {
+    font-size: 13px;
+  }
+
+  .health-course-grid,
+  .health-subject-grid,
+  .health-activity-grid,
+  .health-values-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .health-course-card {
+    min-height: 365px;
+    padding: 21px 17px;
+  }
+
+  .health-course-card h3 {
+    font-size: 16px;
+  }
+
+  .health-course-card > p {
+    font-size: 12px;
+  }
+
+  .health-subject-card {
+    min-height: 225px;
+    padding: 22px 17px;
+  }
+
+  .health-subject-card h3 {
+    font-size: 15px;
+  }
+
+  .health-subject-card p {
+    font-size: 12px;
+  }
+
+  .health-number {
+    top: 22px;
+    right: 15px;
+    font-size: 25px;
+  }
+
+  .health-learning-list {
+    gap: 13px;
+  }
+
+  .health-learning-list > div {
+    font-size: 12px;
+  }
+
+  .health-learning-image {
+    min-height: 330px;
+  }
+
+  .health-learning-image img {
+    height: 330px;
+  }
+
+  .health-hod-card {
     grid-template-columns: 1fr;
   }
 
-  .health-focus-grid,
-  .health-highlight-grid,
+  .health-hod-photo-wrap {
+    min-height: 300px;
+    max-height: 360px;
+  }
+
+  .health-hod-photo {
+    min-height: 300px;
+    max-height: 360px;
+  }
+
+  .health-hod-content {
+    padding: 28px;
+  }
+
+  .health-hod-content h3 {
+    font-size: 22px;
+  }
+
   .health-career-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
   }
 
-  .health-focus-card {
-    min-height: auto;
+  .health-career-item {
+    min-height: 80px;
+    gap: 9px;
+    padding: 13px;
+  }
+
+  .health-career-item strong {
+    font-size: 11px;
+  }
+
+  .health-cta {
+    padding: 58px 0;
   }
 
   .health-cta-content {
     align-items: flex-start;
     flex-direction: column;
+    gap: 25px;
   }
 
-  .health-cta {
-    padding: 45px 0;
+  .health-cta-actions {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .health-container {
+    width: calc(100% - 30px);
+  }
+
+  .health-hero {
+    min-height: 520px;
+  }
+
+  .health-hero h1 {
+    font-size: 37px;
+  }
+
+  .health-hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+    max-width: 260px;
+  }
+
+  .health-hero-actions .health-btn {
+    width: 100%;
+  }
+
+  .health-course-grid,
+  .health-subject-grid,
+  .health-activity-grid,
+  .health-values-grid,
+  .health-career-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .health-course-card {
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .health-subject-card {
+    min-height: auto;
+    padding: 25px;
+  }
+
+  .health-activity-card {
+    min-height: auto;
+  }
+
+  .health-value-card {
+    padding: 30px 22px;
+  }
+
+  .health-learning-list {
+    grid-template-columns: 1fr;
+  }
+
+  .health-career-item {
+    min-height: 70px;
+    padding: 15px 18px;
+  }
+
+  .health-cta-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .health-cta-actions .health-btn {
+    width: 100%;
+  }
+
+  .health-breadcrumb .health-container {
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .health-hod-content {
+    padding: 23px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .health-page *,
+  .health-page *::before,
+  .health-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

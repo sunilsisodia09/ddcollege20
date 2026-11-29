@@ -1,199 +1,364 @@
 
-.yoga-page {
-  --yoga-maroon: #800d32;
-  --yoga-gold: #d5a64b;
-  --yoga-dark: #211c20;
-  --yoga-muted: #68636a;
-  color: var(--yoga-dark);
-  background: #fff;
+/* =========================================
+   DD COLLEGE - SCHOOL OF YOGA
+   Theme: Maroon, Gold & Cream
+========================================= */
+
+:root {
+  --yoga-primary: #8b0929;
+  --yoga-primary-dark: #65051d;
+  --yoga-secondary: #a40d32;
+  --yoga-gold: #c5a16a;
+  --yoga-dark: #35232a;
+  --yoga-text: #71666a;
+  --yoga-light: #fbf8f5;
+  --yoga-white: #ffffff;
+  --yoga-border: #eee5e5;
 }
 
-.yoga-page * {
+/* =========================================
+   GLOBAL
+========================================= */
+
+.yoga-page {
+  width: 100%;
+  overflow: hidden;
+  background: var(--yoga-white);
+  color: var(--yoga-dark);
+}
+
+.yoga-page *,
+.yoga-page *::before,
+.yoga-page *::after {
   box-sizing: border-box;
 }
 
 .yoga-container {
-  width: min(1180px, calc(100% - 40px));
+  width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
 }
 
 .yoga-section {
-  padding: 85px 0;
+  padding: 100px 0;
 }
 
+.yoga-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--yoga-primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.yoga-section-label > span {
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background: var(--yoga-gold);
+}
+
+.yoga-section-heading {
+  max-width: 720px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.yoga-section-heading h2,
+.yoga-about-content h2,
+.yoga-programme-content h2 {
+  margin: 18px 0;
+  color: var(--yoga-dark);
+  font-size: clamp(30px, 4vw, 43px);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+
+.yoga-section-heading h2 span,
+.yoga-about-content h2 span,
+.yoga-programme-content h2 span {
+  color: var(--yoga-primary);
+}
+
+.yoga-section-heading p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: var(--yoga-text);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.yoga-btn {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 25px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.yoga-btn-primary {
+  color: var(--yoga-white);
+  background: var(--yoga-primary);
+  border: 1px solid var(--yoga-primary);
+}
+
+.yoga-btn-primary:hover {
+  background: var(--yoga-primary-dark);
+  border-color: var(--yoga-primary-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(139, 9, 41, 0.2);
+}
+
+.yoga-btn-outline {
+  color: var(--yoga-white);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.yoga-btn-outline:hover {
+  color: var(--yoga-primary);
+  background: var(--yoga-white);
+  transform: translateY(-3px);
+}
+
+.yoga-btn-light {
+  color: var(--yoga-primary);
+  background: var(--yoga-white);
+  border: 1px solid var(--yoga-white);
+  white-space: nowrap;
+}
+
+.yoga-btn-light:hover {
+  color: var(--yoga-white);
+  background: transparent;
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   HERO
+========================================= */
+
 .yoga-hero {
-  min-height: 540px;
   position: relative;
+  min-height: 650px;
   display: flex;
   align-items: center;
-  overflow: hidden;
+  isolation: isolate;
   background:
-    url("https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=1800&q=90")
-    center 45% / cover no-repeat;
+    linear-gradient(
+      90deg,
+      rgba(35, 12, 20, 0.94) 0%,
+      rgba(52, 18, 30, 0.82) 48%,
+      rgba(40, 15, 24, 0.35) 100%
+    ),
+    url("https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=2000&q=90")
+      center 48% / cover no-repeat;
 }
 
 .yoga-hero-overlay {
   position: absolute;
   inset: 0;
+  z-index: -1;
   background: linear-gradient(
-    90deg,
-    rgba(25, 18, 22, .94) 0%,
-    rgba(55, 25, 35, .82) 55%,
-    rgba(25, 18, 22, .35) 100%
+    135deg,
+    rgba(139, 9, 41, 0.35),
+    transparent 60%
   );
 }
 
 .yoga-hero-content {
   position: relative;
-  z-index: 1;
-  padding-top: 65px;
-  padding-bottom: 65px;
-  color: white;
+  z-index: 2;
+  padding-top: 100px;
+  padding-bottom: 110px;
 }
 
-.yoga-eyebrow,
-.yoga-section-label {
-  color: var(--yoga-gold);
-  font-size: 12px;
+.yoga-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 26px;
+  padding: 11px 17px;
+  color: #f3d6a3;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 2.5px;
+  letter-spacing: 1.7px;
+  backdrop-filter: blur(8px);
 }
 
 .yoga-hero h1 {
-  max-width: 750px;
-  margin: 20px 0;
-  font-size: clamp(43px, 7vw, 78px);
-  line-height: 1.06;
+  max-width: 850px;
+  margin: 0;
+  color: var(--yoga-white);
+  font-size: clamp(48px, 7vw, 82px);
+  line-height: 1.05;
   font-weight: 900;
+  letter-spacing: -2.5px;
 }
 
-.yoga-hero h1 span,
-.yoga-about-content h2 span,
-.yoga-section-heading h2 span,
-.yoga-programme h2 span {
-  color: var(--yoga-gold);
+.yoga-hero h1 span {
+  color: #e2bd7d;
+}
+
+.yoga-hero-line {
+  width: 85px;
+  height: 4px;
+  margin: 28px 0;
+  background: var(--yoga-gold);
 }
 
 .yoga-hero-content > p {
-  max-width: 610px;
-  color: #eee5e8;
-  font-size: 17px;
+  max-width: 620px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 16px;
   line-height: 1.9;
 }
 
 .yoga-hero-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 30px;
-}
-
-.yoga-btn {
-  min-height: 49px;
-  padding: 13px 21px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  border-radius: 5px;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 750;
-  transition: .25s ease;
-}
-
-.yoga-btn-primary {
-  color: white;
-  background: var(--yoga-maroon);
-  border: 1px solid var(--yoga-maroon);
-}
-
-.yoga-btn-primary:hover {
-  background: #a31b48;
-  border-color: #a31b48;
-  transform: translateY(-3px);
-}
-
-.yoga-btn-outline {
-  color: white;
-  border: 1px solid rgba(255,255,255,.65);
-}
-
-.yoga-btn-outline:hover {
-  color: var(--yoga-dark);
-  background: white;
+  gap: 15px;
+  margin-top: 32px;
 }
 
 .yoga-hero-note {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 38px;
-  color: #f2d9a6;
-  font-size: 13px;
-  letter-spacing: 1px;
+  gap: 13px;
+  margin-top: 43px;
+  color: #e9c98f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
 }
 
+.yoga-hero-note i {
+  width: 5px;
+  height: 5px;
+  background: var(--yoga-gold);
+  border-radius: 50%;
+}
+
+.yoga-hero-bottom {
+  position: absolute;
+  right: max(24px, calc((100% - 1180px) / 2));
+  bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.yoga-hero-bottom > span:first-child {
+  color: #e5bf7f;
+  font-size: 16px;
+}
+
+.yoga-hero-bottom div {
+  width: 45px;
+  height: 1px;
+  background: var(--yoga-gold);
+}
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+
 .yoga-breadcrumb {
-  background: #f8f5f2;
-  padding: 16px 0;
-  font-size: 13px;
+  padding: 18px 0;
+  background: #faf6f3;
+  border-bottom: 1px solid var(--yoga-border);
 }
 
 .yoga-breadcrumb .yoga-container {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
+  color: #8b7d80;
+  font-size: 12px;
 }
 
 .yoga-breadcrumb a {
-  color: var(--yoga-maroon);
+  color: var(--yoga-primary);
   text-decoration: none;
+  font-weight: 700;
 }
 
-.yoga-breadcrumb span {
-  color: #999;
+.yoga-breadcrumb a:hover {
+  color: var(--yoga-gold);
 }
 
 .yoga-breadcrumb strong {
-  color: #333;
+  color: var(--yoga-dark);
 }
 
-.yoga-about-grid,
-.yoga-programme-grid {
+/* =========================================
+   ABOUT SECTION
+========================================= */
+
+.yoga-about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 65px;
+  gap: 75px;
 }
 
-.yoga-about-image,
-.yoga-programme-image {
+.yoga-about-image {
   position: relative;
-  min-width: 0;
+  min-height: 470px;
 }
 
-.yoga-about-image > img,
-.yoga-programme-image img {
-  display: block;
+.yoga-about-image > img {
   width: 100%;
-  height: 440px;
+  height: 470px;
+  display: block;
   object-fit: cover;
-  border-radius: 9px;
+  border-radius: 8px;
 }
 
 .yoga-image-label {
   position: absolute;
-  right: -18px;
-  bottom: 24px;
+  left: -25px;
+  bottom: 35px;
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding: 17px 22px;
-  color: white;
-  background: var(--yoga-maroon);
+  gap: 15px;
+  padding: 19px 24px;
+  background: var(--yoga-white);
   border-radius: 7px;
-  box-shadow: 0 12px 35px #0002;
+  box-shadow: 0 12px 35px rgba(40, 20, 25, 0.12);
+}
+
+.yoga-image-label-icon {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--yoga-primary);
+  background: #f8edf0;
+  border-radius: 50%;
 }
 
 .yoga-image-label strong,
@@ -201,277 +366,890 @@
   display: block;
 }
 
+.yoga-image-label strong {
+  color: var(--yoga-dark);
+  font-size: 15px;
+}
+
 .yoga-image-label span {
-  margin-top: 4px;
+  margin-top: 5px;
+  color: var(--yoga-text);
   font-size: 12px;
-  color: #f4dce4;
 }
 
-.yoga-about-content h2,
-.yoga-programme h2 {
-  margin: 17px 0;
-  font-size: clamp(30px, 4vw, 43px);
-  line-height: 1.2;
+.yoga-image-decoration {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  z-index: -1;
+  width: 140px;
+  height: 140px;
+  border: 3px solid var(--yoga-gold);
+  border-radius: 8px;
 }
 
-.yoga-about-content h2 span,
-.yoga-programme h2 span,
-.yoga-section-heading h2 span {
-  color: var(--yoga-maroon);
+.yoga-about-content h2 {
+  margin-top: 19px;
 }
 
-.yoga-about-content > p,
-.yoga-programme-grid > div > p {
-  color: var(--yoga-muted);
+.yoga-about-content > p {
+  margin: 15px 0;
+  color: var(--yoga-text);
   font-size: 14px;
-  line-height: 1.95;
+  line-height: 1.9;
 }
 
 .yoga-about-points {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  margin: 25px 0;
+  gap: 17px;
+  margin: 28px 0;
 }
 
 .yoga-about-points div {
   display: flex;
   align-items: center;
-  gap: 9px;
-  color: #373037;
+  gap: 10px;
+  color: var(--yoga-dark);
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 700;
 }
 
-.yoga-about-points svg,
-.yoga-activity-list svg {
+.yoga-about-points svg {
+  width: 19px;
+  height: 19px;
   flex-shrink: 0;
-  color: var(--yoga-maroon);
+  color: var(--yoga-primary);
 }
 
 .yoga-text-link {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  color: var(--yoga-maroon);
-  text-decoration: none;
+  gap: 10px;
+  color: var(--yoga-primary);
   font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: gap 0.3s ease;
+}
+
+.yoga-text-link:hover {
+  gap: 17px;
+}
+
+/* =========================================
+   HOD PROFILE
+========================================= */
+
+.yoga-hod-section {
+  background: var(--yoga-light);
+}
+
+.yoga-hod-card {
+  max-width: 850px;
+  margin: 45px auto 0;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  align-items: stretch;
+  background: var(--yoga-white);
+  border: 1px solid rgba(139, 9, 41, 0.1);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 15px 45px rgba(40, 20, 25, 0.07);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.yoga-hod-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 22px 55px rgba(40, 20, 25, 0.13);
+}
+
+.yoga-hod-image {
+  min-height: 350px;
+  background: #eee5e5;
+  overflow: hidden;
+}
+
+.yoga-hod-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.yoga-hod-card:hover .yoga-hod-image img {
+  transform: scale(1.045);
+}
+
+.yoga-hod-content {
+  padding: 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.yoga-hod-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--yoga-primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.yoga-hod-content h3 {
+  margin: 17px 0 7px;
+  color: var(--yoga-dark);
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.yoga-hod-qualification {
+  color: var(--yoga-secondary);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.yoga-hod-divider {
+  width: 55px;
+  height: 3px;
+  background: var(--yoga-gold);
+  margin: 20px 0;
+}
+
+.yoga-hod-description {
+  color: var(--yoga-text);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.yoga-hod-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.yoga-hod-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--yoga-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =========================================
+   COURSES OFFERED
+========================================= */
+
+.yoga-courses {
+  background: var(--yoga-white);
+}
+
+.yoga-course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  margin-top: 45px;
+}
+
+.yoga-course-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  min-height: 390px;
+  background: var(--yoga-white);
+  border: 1px solid var(--yoga-border);
+  border-radius: 16px;
+  box-shadow: 0 9px 30px rgba(45, 20, 25, 0.045);
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.yoga-course-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--yoga-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.yoga-course-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(139, 9, 41, 0.25);
+  box-shadow: 0 20px 45px rgba(45, 20, 25, 0.1);
+}
+
+.yoga-course-card:hover::before {
+  transform: scaleX(1);
+}
+
+.yoga-course-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 23px;
+}
+
+.yoga-course-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--yoga-primary);
+  background: #f8edf0;
+  border-radius: 14px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.yoga-course-card:hover .yoga-course-icon {
+  color: var(--yoga-white);
+  background: var(--yoga-primary);
+}
+
+.yoga-course-top > span {
+  color: var(--yoga-gold);
+  font-size: 23px;
   font-weight: 800;
 }
 
-.yoga-benefits {
-  background: #faf7f4;
+.yoga-course-level {
+  color: var(--yoga-secondary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
 }
 
-.yoga-section-heading {
-  max-width: 680px;
-  margin: 0 auto 43px;
-  text-align: center;
+.yoga-course-card h3 {
+  margin: 12px 0;
+  color: var(--yoga-dark);
+  font-size: 21px;
+  line-height: 1.4;
 }
 
-.yoga-section-heading h2 {
-  margin: 14px 0;
-  font-size: clamp(29px, 4vw, 42px);
-}
-
-.yoga-section-heading > p {
-  color: var(--yoga-muted);
+.yoga-course-card > p {
+  margin: 0 0 22px;
+  color: #75696c;
   font-size: 14px;
   line-height: 1.8;
 }
 
+.yoga-course-duration {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding: 13px 0;
+  color: #6e6064;
+  font-size: 12px;
+  border-top: 1px solid #f0e8e9;
+}
+
+.yoga-course-duration svg {
+  color: var(--yoga-secondary);
+  flex-shrink: 0;
+}
+
+.yoga-course-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 13px 16px;
+  color: var(--yoga-white);
+  background: var(--yoga-primary);
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.3s ease, gap 0.3s ease;
+}
+
+.yoga-course-link:hover {
+  background: var(--yoga-secondary);
+  gap: 16px;
+}
+
+/* =========================================
+   LEARNING AREAS
+========================================= */
+
+.yoga-learning {
+  background: #fbf8f5;
+}
+
+.yoga-learning-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.yoga-learning-card {
+  position: relative;
+  padding: 27px 24px 30px;
+  background: var(--yoga-white);
+  border: 1px solid var(--yoga-border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.35s ease;
+}
+
+.yoga-learning-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(139, 9, 41, 0.25);
+  box-shadow: 0 17px 35px rgba(40, 20, 25, 0.09);
+}
+
+.yoga-learning-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.yoga-learning-icon {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--yoga-primary);
+  background: #f8edf0;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.yoga-learning-card:hover .yoga-learning-icon {
+  color: var(--yoga-white);
+  background: var(--yoga-primary);
+}
+
+.yoga-learning-top > span {
+  color: var(--yoga-gold);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.yoga-learning-card h3 {
+  margin: 0 0 12px;
+  color: var(--yoga-dark);
+  font-size: 18px;
+}
+
+.yoga-learning-card p {
+  margin: 0;
+  color: var(--yoga-text);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.yoga-card-line {
+  width: 35px;
+  height: 3px;
+  margin-top: 24px;
+  background: var(--yoga-gold);
+  transition: width 0.3s ease;
+}
+
+.yoga-learning-card:hover .yoga-card-line {
+  width: 75px;
+}
+
+/* =========================================
+   BENEFITS
+========================================= */
+
+.yoga-benefits {
+  background: var(--yoga-white);
+}
+
 .yoga-benefit-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 
 .yoga-benefit-card {
   position: relative;
-  padding: 28px 23px;
-  min-height: 245px;
-  background: white;
-  border: 1px solid #eee6e1;
-  border-radius: 8px;
-  transition: .25s ease;
+  padding: 28px 24px 22px;
+  background: #fff;
+  border: 1px solid var(--yoga-border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.35s ease;
 }
 
 .yoga-benefit-card:hover {
   transform: translateY(-7px);
-  border-color: #d5a64b;
-  box-shadow: 0 15px 35px #3d1b2510;
+  border-color: rgba(139, 9, 41, 0.25);
+  box-shadow: 0 18px 38px rgba(45, 20, 25, 0.09);
+}
+
+.yoga-benefit-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
 }
 
 .yoga-benefit-icon {
-  width: 57px;
-  height: 57px;
-  display: grid;
-  place-items: center;
-  color: var(--yoga-maroon);
-  background: #f8eaf0;
-  border-radius: 50%;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--yoga-primary);
+  background: #f8edf0;
+  border-radius: 14px;
+  transition: all 0.3s ease;
+}
+
+.yoga-benefit-card:hover .yoga-benefit-icon {
+  color: var(--yoga-white);
+  background: var(--yoga-primary);
 }
 
 .yoga-card-number {
-  position: absolute;
-  top: 27px;
-  right: 22px;
-  color: #e7dfe1;
-  font-size: 25px;
-  font-weight: 900;
+  color: var(--yoga-gold);
+  font-size: 23px;
+  font-weight: 800;
 }
 
 .yoga-benefit-card h3 {
-  margin: 22px 0 10px;
-  font-size: 17px;
+  margin: 0 0 12px;
+  color: var(--yoga-dark);
+  font-size: 18px;
 }
 
 .yoga-benefit-card p {
+  min-height: 95px;
   margin: 0;
-  color: var(--yoga-muted);
+  color: var(--yoga-text);
   font-size: 13px;
-  line-height: 1.8;
+  line-height: 1.85;
+}
+
+.yoga-benefit-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding-top: 15px;
+  color: var(--yoga-primary);
+  border-top: 1px solid var(--yoga-border);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+/* =========================================
+   PRACTICAL LEARNING
+========================================= */
+
+.yoga-practice {
+  background: #fbf8f5;
+}
+
+.yoga-programme-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 75px;
+}
+
+.yoga-programme-content h2 {
+  margin-top: 18px;
+}
+
+.yoga-programme-content > p {
+  margin: 15px 0 25px;
+  color: var(--yoga-text);
+  font-size: 14px;
+  line-height: 1.9;
 }
 
 .yoga-activity-list {
   display: grid;
   gap: 16px;
-  margin-top: 28px;
+  margin-bottom: 30px;
 }
 
-.yoga-activity-list div {
+.yoga-activity-list > div {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 14px;
-  font-weight: 650;
+  color: var(--yoga-dark);
+  font-size: 13px;
+  font-weight: 600;
 }
 
-.yoga-programme-image img {
-  height: 430px;
+.yoga-activity-list svg {
+  flex-shrink: 0;
+  color: var(--yoga-primary);
 }
+
+.yoga-programme-image {
+  position: relative;
+  min-height: 440px;
+}
+
+.yoga-programme-image > img {
+  width: 100%;
+  height: 440px;
+  display: block;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.yoga-practice-caption {
+  position: absolute;
+  left: -25px;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 19px 23px;
+  background: var(--yoga-white);
+  border-left: 4px solid var(--yoga-gold);
+  border-radius: 5px;
+  box-shadow: 0 10px 30px rgba(40, 20, 25, 0.12);
+}
+
+.yoga-practice-caption > svg {
+  color: var(--yoga-primary);
+}
+
+.yoga-practice-caption strong,
+.yoga-practice-caption span {
+  display: block;
+}
+
+.yoga-practice-caption strong {
+  color: var(--yoga-dark);
+  font-size: 14px;
+}
+
+.yoga-practice-caption span {
+  margin-top: 4px;
+  color: var(--yoga-text);
+  font-size: 11px;
+}
+
+/* =========================================
+   CAREER OPPORTUNITIES
+========================================= */
 
 .yoga-careers {
-  background: #faf7f4;
+  background: var(--yoga-white);
 }
 
 .yoga-career-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
 }
 
 .yoga-career-item {
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding: 20px;
-  background: white;
-  border: 1px solid #eee5e3;
-  border-radius: 7px;
-  font-size: 14px;
+  gap: 15px;
+  padding: 21px;
+  background: #fff;
+  border: 1px solid var(--yoga-border);
+  border-radius: 8px;
+  transition: all 0.3s ease;
 }
 
-.yoga-career-item svg {
-  flex-shrink: 0;
-  color: var(--yoga-maroon);
+.yoga-career-item:hover {
+  transform: translateY(-5px);
+  border-color: rgba(139, 9, 41, 0.3);
+  box-shadow: 0 12px 30px rgba(45, 20, 25, 0.08);
 }
+
+.yoga-career-icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--yoga-primary);
+  background: #f8edf0;
+  border-radius: 10px;
+}
+
+.yoga-career-item strong {
+  flex: 1;
+  color: var(--yoga-dark);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.yoga-career-item > span {
+  color: var(--yoga-gold);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* =========================================
+   CTA
+========================================= */
 
 .yoga-cta {
-  padding: 60px 0;
-  color: white;
-  background: linear-gradient(110deg, #5f0928, #94143c);
+  position: relative;
+  padding: 75px 0;
+  overflow: hidden;
+  background: linear-gradient(
+    115deg,
+    #65051d 0%,
+    #8b0929 55%,
+    #a40d32 100%
+  );
+}
+
+.yoga-cta-pattern {
+  position: absolute;
+  top: -150px;
+  right: -80px;
+  width: 430px;
+  height: 430px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+}
+
+.yoga-cta-pattern::before,
+.yoga-cta-pattern::after {
+  content: "";
+  position: absolute;
+  inset: 35px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.yoga-cta-pattern::after {
+  inset: 75px;
 }
 
 .yoga-cta-content {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 30px;
+  gap: 35px;
 }
 
-.yoga-cta-content > div > span {
-  color: #f0d18d;
+.yoga-cta-text {
+  max-width: 690px;
+}
+
+.yoga-cta-text > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #f1d39d;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 2px;
+  letter-spacing: 1.8px;
 }
 
-.yoga-cta h2 {
-  margin: 12px 0;
-  font-size: clamp(27px, 4vw, 39px);
+.yoga-cta-text h2 {
+  margin: 15px 0;
+  color: var(--yoga-white);
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.2;
+  font-weight: 800;
 }
 
-.yoga-cta p {
+.yoga-cta-text p {
   max-width: 620px;
   margin: 0;
-  color: #f0dfe5;
+  color: rgba(255, 255, 255, 0.8);
   font-size: 14px;
   line-height: 1.8;
 }
 
-@media (max-width: 900px) {
-  .yoga-benefit-grid {
-    grid-template-columns: repeat(2, 1fr);
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+  .yoga-section {
+    padding: 80px 0;
   }
 
   .yoga-about-grid,
   .yoga-programme-grid {
-    gap: 35px;
+    gap: 45px;
+  }
+
+  .yoga-learning-grid,
+  .yoga-benefit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .yoga-course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .yoga-career-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 650px) {
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
   .yoga-container {
-    width: min(100% - 30px, 1180px);
+    width: min(100% - 36px, 600px);
   }
 
   .yoga-section {
-    padding: 60px 0;
+    padding: 65px 0;
   }
 
   .yoga-hero {
-    min-height: 510px;
+    min-height: 610px;
     background-position: 58% center;
   }
 
+  .yoga-hero-content {
+    padding-top: 85px;
+    padding-bottom: 100px;
+  }
+
   .yoga-hero h1 {
-    font-size: 46px;
+    font-size: clamp(42px, 10vw, 65px);
+    letter-spacing: -1.5px;
   }
 
   .yoga-hero-content > p {
-    font-size: 15px;
+    font-size: 14px;
+  }
+
+  .yoga-hero-note {
+    gap: 9px;
+    font-size: 9px;
+    letter-spacing: 1.3px;
+  }
+
+  .yoga-hero-bottom {
+    right: 18px;
+    bottom: 20px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .yoga-hero-bottom div {
+    width: 25px;
   }
 
   .yoga-about-grid,
   .yoga-programme-grid {
     grid-template-columns: 1fr;
-    gap: 35px;
+    gap: 45px;
   }
 
-  .yoga-about-image > img,
-  .yoga-programme-image img {
-    height: 300px;
+  .yoga-about-image {
+    min-height: 360px;
+  }
+
+  .yoga-about-image > img {
+    height: 360px;
   }
 
   .yoga-image-label {
-    right: 8px;
+    left: 12px;
+    bottom: 18px;
+    padding: 13px 17px;
+  }
+
+  .yoga-image-decoration {
+    right: -7px;
+    top: -8px;
+    width: 100px;
+    height: 100px;
   }
 
   .yoga-about-points {
-    grid-template-columns: 1fr;
+    gap: 14px 10px;
   }
 
-  .yoga-benefit-grid {
-    grid-template-columns: 1fr;
+  .yoga-about-points div {
+    font-size: 12px;
   }
 
-  .yoga-benefit-card {
+  .yoga-programme-image {
+    min-height: 350px;
+  }
+
+  .yoga-programme-image > img {
+    height: 350px;
+  }
+
+  .yoga-practice-caption {
+    left: 12px;
+    bottom: 15px;
+  }
+
+  .yoga-hod-card {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+  }
+
+  .yoga-hod-image {
+    height: 340px;
+    min-height: 340px;
+  }
+
+  .yoga-hod-image img {
+    height: 340px;
+    min-height: 340px;
+  }
+
+  .yoga-hod-content {
+    padding: 27px;
+  }
+
+  .yoga-hod-content h3 {
+    font-size: 26px;
+  }
+
+  .yoga-course-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .yoga-course-card {
     min-height: auto;
+    padding: 25px;
+  }
+
+  .yoga-learning-grid,
+  .yoga-benefit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .yoga-learning-card,
+  .yoga-benefit-card {
+    padding: 21px 17px;
   }
 
   .yoga-career-grid {
@@ -484,6 +1262,120 @@
   }
 
   .yoga-cta {
-    padding: 45px 0;
+    padding: 60px 0;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .yoga-container {
+    width: calc(100% - 30px);
+  }
+
+  .yoga-section {
+    padding: 55px 0;
+  }
+
+  .yoga-section-heading {
+    margin-bottom: 32px;
+  }
+
+  .yoga-section-heading h2,
+  .yoga-about-content h2,
+  .yoga-programme-content h2 {
+    font-size: 29px;
+    letter-spacing: -0.7px;
+  }
+
+  .yoga-hero {
+    min-height: 580px;
+  }
+
+  .yoga-hero-badge {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .yoga-hero h1 {
+    font-size: 43px;
+  }
+
+  .yoga-hero-buttons {
+    align-items: stretch;
+    flex-direction: column;
+    max-width: 260px;
+  }
+
+  .yoga-btn {
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 16px;
+  }
+
+  .yoga-hero-note {
+    flex-wrap: wrap;
+    font-size: 8px;
+  }
+
+  .yoga-about-points {
+    grid-template-columns: 1fr;
+  }
+
+  .yoga-learning-grid,
+  .yoga-benefit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .yoga-benefit-card p {
+    min-height: auto;
+  }
+
+  .yoga-learning-card,
+  .yoga-benefit-card {
+    padding: 24px;
+  }
+
+  .yoga-hod-content {
+    padding: 22px;
+  }
+
+  .yoga-hod-meta {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .yoga-course-card {
+    padding: 23px;
+  }
+
+  .yoga-career-item {
+    padding: 16px;
+  }
+
+  .yoga-breadcrumb .yoga-container {
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .yoga-cta-text h2 {
+    font-size: 29px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .yoga-page *,
+  .yoga-page *::before,
+  .yoga-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

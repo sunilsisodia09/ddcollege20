@@ -1,21 +1,12 @@
 
-/* =========================================
-   DD COLLEGE - SCHOOL OF COMMERCE
-   & MANAGEMENT
-========================================= */
-
 .scm-page {
-  --primary: #850d32;
-  --primary-dark: #59091f;
-  --gold: #d6ad68;
-  --dark: #24232b;
-  --muted: #71717c;
-  --light: #f8f6f7;
-
-  width: 100%;
-  overflow: hidden;
-  background: #ffffff;
-  color: var(--dark);
+  --scm-primary: #8b0929;
+  --scm-dark: #65051d;
+  --scm-gold: #fdbb24;
+  --scm-text: #29242a;
+  --scm-muted: #6d6870;
+  color: var(--scm-text);
+  background: #fff;
 }
 
 .scm-container {
@@ -23,718 +14,898 @@
   margin: 0 auto;
 }
 
-.scm-page a {
-  text-decoration: none;
+.section-space {
+  padding: 85px 0;
 }
 
-.scm-section {
-  padding: 90px 0;
-}
-
-/* =========================================
-   HERO SECTION
-========================================= */
+/* HERO */
 
 .scm-hero {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 610px;
-  isolation: isolate;
-  color: #ffffff;
-
+  min-height: 540px;
+  overflow: hidden;
+  color: #fff;
   background:
-    linear-gradient(
-      90deg,
-      rgba(29, 12, 23, 0.96) 0%,
-      rgba(91, 10, 42, 0.87) 55%,
-      rgba(64, 13, 35, 0.68) 100%
-    ),
-    url("https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1800&q=90")
-      center / cover no-repeat;
+    url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1800&q=90")
+    center/cover no-repeat;
 }
 
-.scm-hero::after {
-  content: "";
+.scm-hero-overlay {
   position: absolute;
-  right: -140px;
-  bottom: -220px;
-  z-index: -1;
-  width: 480px;
-  height: 480px;
-  border: 1px solid rgba(214, 173, 104, 0.25);
-  border-radius: 50%;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(38, 5, 17, 0.95),
+    rgba(70, 7, 29, 0.82),
+    rgba(38, 5, 17, 0.48)
+  );
 }
 
 .scm-hero-content {
   position: relative;
-  z-index: 1;
-  padding-top: 65px;
+  z-index: 2;
+  padding-top: 75px;
   padding-bottom: 65px;
 }
 
 .scm-eyebrow {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--gold);
+  margin-bottom: 22px;
+  color: var(--scm-gold);
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 2px;
+  letter-spacing: 2.5px;
 }
 
-.scm-eyebrow::before {
-  content: "";
-  width: 28px;
+.scm-eyebrow span {
+  width: 30px;
   height: 2px;
-  background: var(--gold);
+  background: var(--scm-gold);
 }
 
 .scm-hero h1 {
-  margin: 25px 0 20px;
-  color: #ffffff;
-  font-size: clamp(43px, 6.5vw, 76px);
+  max-width: 850px;
+  margin: 0 0 22px;
+  font-size: clamp(40px, 5.2vw, 66px);
   font-weight: 850;
   line-height: 1.12;
-  letter-spacing: -2px;
 }
 
 .scm-hero h1 span {
-  color: var(--gold);
+  color: var(--scm-gold);
 }
 
 .scm-hero-content > p {
   max-width: 650px;
   margin: 0;
-  color: rgba(255, 255, 255, 0.83);
+  color: rgba(255, 255, 255, 0.86);
   font-size: 16px;
   line-height: 1.9;
 }
 
-.scm-buttons {
+.scm-hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 15px;
-  margin-top: 32px;
-}
-
-.scm-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 11px;
-  min-height: 51px;
-  padding: 0 23px;
-  border: 1px solid var(--primary);
-  border-radius: 5px;
-  background: var(--primary);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 800;
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-
-.scm-button:hover {
-  transform: translateY(-3px);
-  background: var(--primary-dark);
-  border-color: var(--primary-dark);
-  box-shadow: 0 9px 22px rgba(133, 13, 50, 0.2);
-}
-
-.scm-button-outline {
-  border-color: rgba(255, 255, 255, 0.65);
-  background: transparent;
-  color: #ffffff;
-}
-
-.scm-button-outline:hover {
-  border-color: #ffffff;
-  background: #ffffff;
-  color: var(--primary);
-}
-
-.scm-hero .scm-buttons .scm-button:first-child {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: #291b1d;
-}
-
-.scm-hero .scm-buttons .scm-button:first-child:hover {
-  background: #ffffff;
-  border-color: #ffffff;
-}
-
-.scm-hero-highlights {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 32px;
-  margin-top: 65px;
-  padding-top: 25px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.scm-hero-highlights div {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.scm-hero-highlights svg {
-  color: var(--gold);
-}
-
-/* =========================================
-   COMMON SECTION HEADING
-========================================= */
-
-.scm-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--primary);
-  font-size: 11px;
-  font-weight: 850;
-  letter-spacing: 1.8px;
-}
-
-.scm-label::before {
-  content: "";
-  width: 26px;
-  height: 2px;
-  background: var(--gold);
-}
-
-.scm-heading {
-  max-width: 720px;
-  margin: 0 auto 45px;
-  text-align: center;
-}
-
-.scm-heading .scm-label {
-  justify-content: center;
-}
-
-.scm-heading h2 {
-  margin: 17px 0;
-  color: var(--dark);
-  font-size: clamp(30px, 4vw, 43px);
-  font-weight: 850;
-  line-height: 1.2;
-  letter-spacing: -1px;
-}
-
-.scm-heading h2 span {
-  color: var(--primary);
-}
-
-.scm-heading > p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-/* =========================================
-   ABOUT SECTION
-========================================= */
-
-.scm-about {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 70px;
-}
-
-.scm-about > div:first-child {
-  min-width: 0;
-}
-
-.scm-about h2 {
-  margin: 18px 0;
-  color: var(--dark);
-  font-size: clamp(29px, 4vw, 42px);
-  font-weight: 850;
-  line-height: 1.25;
-  letter-spacing: -1px;
-}
-
-.scm-about h2 span {
-  color: var(--primary);
-}
-
-.scm-about p {
-  margin: 0 0 15px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-.scm-checks {
-  display: grid;
   gap: 14px;
-  margin-top: 25px;
+  margin-top: 30px;
 }
 
-.scm-checks div {
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  color: #42414b;
+.scm-hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 49px;
+  padding: 0 22px;
+  color: #fff;
+  background: var(--scm-primary);
+  border: 1px solid var(--scm-primary);
+  border-radius: 4px;
+  text-decoration: none;
   font-size: 13px;
-  font-weight: 600;
-  line-height: 1.6;
+  font-weight: 750;
+  transition: 0.3s ease;
 }
 
-.scm-checks svg {
-  flex-shrink: 0;
-  margin-top: 1px;
-  color: var(--primary);
+.scm-hero-actions a:hover {
+  color: var(--scm-primary);
+  background: #fff;
+  border-color: #fff;
+  transform: translateY(-3px);
 }
 
-.scm-about-image {
-  min-height: 410px;
-  border-radius: 9px;
-  background:
-    linear-gradient(
-      0deg,
-      rgba(37, 12, 26, 0.1),
-      transparent
-    ),
-    url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1000&q=85")
-      center / cover no-repeat;
-  box-shadow: 18px 18px 0 #f5eaf0;
+.scm-hero-actions .scm-outline-btn {
+  color: #fff;
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.7);
 }
 
-/* =========================================
-   PROGRAMMES SECTION
-========================================= */
-
-.scm-light {
-  background: var(--light);
+.scm-hero-actions .scm-outline-btn:hover {
+  color: var(--scm-primary);
+  background: #fff;
 }
 
-.scm-programmes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 23px;
-}
-
-.scm-course-card {
+.scm-hero-bottom {
   display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: 27px;
-  border: 1px solid #eae6e9;
-  border-radius: 9px;
-  background: #ffffff;
-  transition: all 0.3s ease;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 55px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
 }
 
-.scm-course-card:hover {
-  transform: translateY(-7px);
-  border-color: rgba(133, 13, 50, 0.3);
-  box-shadow: 0 16px 40px rgba(40, 15, 30, 0.09);
-}
-
-.scm-course-icon {
-  display: grid;
-  width: 58px;
-  height: 58px;
-  margin-bottom: 20px;
-  place-items: center;
-  border-radius: 8px;
-  background: #f8edf1;
-  color: var(--primary);
-}
-
-.scm-course-code {
-  align-self: flex-start;
-  padding: 7px 12px;
-  border-radius: 30px;
-  background: #f8f1e6;
-  color: #936a2c;
-  font-size: 12px;
-  font-weight: 850;
-}
-
-.scm-course-card h3 {
-  margin: 17px 0 10px;
-  color: var(--dark);
-  font-size: 19px;
-  font-weight: 850;
-  line-height: 1.4;
-}
-
-.scm-course-card > p {
-  min-height: 78px;
-  margin: 0 0 17px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.85;
-}
-
-.scm-duration {
+.scm-hero-bottom div {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 10px;
-  margin-top: auto;
-  padding: 15px 0;
-  border-top: 1px solid #eee9ec;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.9);
   font-size: 12px;
+  font-weight: 650;
 }
 
-.scm-duration strong {
-  color: var(--dark);
-  font-weight: 800;
+.scm-hero-bottom svg {
+  color: var(--scm-gold);
 }
 
-.scm-course-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 14px 15px;
-  border-radius: 5px;
-  background: var(--primary);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 800;
-  transition: all 0.25s ease;
-}
+/* ABOUT */
 
-.scm-course-link:hover {
-  background: var(--primary-dark);
-}
-
-.scm-note {
-  margin: 24px 0 0;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.7;
-  text-align: center;
-}
-
-/* =========================================
-   AREAS OF STUDY
-========================================= */
-
-.scm-areas {
+.scm-about-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.scm-area-card {
-  padding: 27px 22px;
-  border: 1px solid #ece9eb;
-  border-radius: 8px;
-  background: #ffffff;
-  transition: all 0.3s ease;
-}
-
-.scm-area-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--gold);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
-}
-
-.scm-area-card > svg {
-  color: var(--primary);
-}
-
-.scm-area-card h3 {
-  margin: 18px 0 10px;
-  color: var(--dark);
-  font-size: 16px;
-  font-weight: 800;
-}
-
-.scm-area-card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.85;
-}
-
-/* =========================================
-   CAREER SECTION
-========================================= */
-
-.scm-career {
-  background: #f8f6f7;
-}
-
-.scm-career-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 0.95fr 1.05fr;
   align-items: center;
   gap: 65px;
 }
 
-.scm-career-content h2 {
-  margin: 17px 0;
-  color: var(--dark);
-  font-size: clamp(30px, 4vw, 42px);
+.scm-about-visual {
+  position: relative;
+  padding: 0 25px 30px 0;
+}
+
+.scm-image-main {
+  position: relative;
+  height: 430px;
+  overflow: hidden;
+  border-radius: 5px;
+  background:
+    linear-gradient(0deg, rgba(35, 5, 16, 0.72), transparent 55%),
+    url("https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=1000&q=85")
+    center/cover no-repeat;
+}
+
+.scm-image-caption {
+  position: absolute;
+  right: 25px;
+  bottom: 25px;
+  left: 25px;
+  color: #fff;
+}
+
+.scm-image-caption span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--scm-gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.scm-image-caption strong {
+  font-size: 23px;
+}
+
+.scm-floating-card {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 285px;
+  padding: 20px;
+  color: #fff;
+  background: var(--scm-primary);
+  border-radius: 4px;
+  box-shadow: 0 12px 30px rgba(50, 10, 25, 0.2);
+}
+
+.scm-floating-card strong,
+.scm-floating-card span {
+  display: block;
+}
+
+.scm-floating-card strong {
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.scm-floating-card span {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 11px;
+}
+
+.scm-section-tag {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--scm-primary);
+  font-size: 11px;
   font-weight: 850;
-  line-height: 1.25;
+  letter-spacing: 2px;
 }
 
-.scm-career-content h2 span {
-  color: var(--primary);
+.scm-about-content h2,
+.scm-benefits-content h2 {
+  margin: 0 0 20px;
+  font-size: clamp(29px, 3vw, 42px);
+  font-weight: 850;
+  line-height: 1.2;
 }
 
-.scm-career-content > div:first-child > p {
-  color: var(--muted);
+.scm-about-content h2 span,
+.scm-benefits-content h2 span,
+.scm-section-heading h2 span {
+  color: var(--scm-primary);
+}
+
+.scm-about-content > p,
+.scm-benefits-content > p {
+  margin: 0 0 16px;
+  color: var(--scm-muted);
   font-size: 14px;
   line-height: 1.9;
 }
 
-.scm-career-content .scm-button {
-  margin-top: 18px;
-}
-
-.scm-career-box {
+.scm-about-points {
   display: grid;
-  gap: 12px;
+  gap: 13px;
+  margin-top: 24px;
 }
 
-.scm-career-box > div {
+.scm-about-points div {
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding: 17px 20px;
-  border: 1px solid #ece8eb;
-  border-radius: 6px;
-  background: #ffffff;
-  color: #383741;
+  gap: 11px;
+  color: var(--scm-text);
   font-size: 13px;
   font-weight: 700;
-  transition: all 0.25s ease;
 }
 
-.scm-career-box > div:hover {
-  transform: translateX(5px);
-  border-color: var(--gold);
-}
-
-.scm-career-box svg {
+.scm-about-points svg {
   flex-shrink: 0;
-  color: var(--primary);
+  color: var(--scm-primary);
 }
 
-/* =========================================
-   BOTTOM CTA
-========================================= */
-
-.scm-bottom {
-  padding: 20px 0 85px;
-  background: #ffffff;
+.scm-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 27px;
+  color: var(--scm-primary);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 800;
+  transition: 0.3s ease;
 }
 
-.scm-bottom-inner {
+.scm-text-link:hover {
+  gap: 14px;
+}
+
+/* SECTION HEADINGS */
+
+.scm-section-heading {
+  max-width: 720px;
+  margin: 0 auto 43px;
+  text-align: center;
+}
+
+.scm-section-heading h2 {
+  margin: 0 0 14px;
+  font-size: clamp(29px, 3vw, 40px);
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.scm-section-heading > p {
+  margin: 0;
+  color: var(--scm-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* HOD CARD */
+
+.scm-hod-section {
+  background: #f8f6f1;
+}
+
+.scm-hod-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.scm-hod-card {
+  width: 100%;
+  max-width: 390px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #eee5e8;
+  border-radius: 6px;
+  text-align: center;
+  transition: 0.35s ease;
+}
+
+.scm-hod-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 38px rgba(50, 15, 28, 0.12);
+}
+
+.scm-hod-image {
+  width: 100%;
+  height: 350px;
+  overflow: hidden;
+  background: #eee7e9;
+}
+
+.scm-hod-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.5s ease;
+}
+
+.scm-hod-card:hover .scm-hod-image img {
+  transform: scale(1.045);
+}
+
+.scm-hod-content {
+  padding: 26px 25px 30px;
+}
+
+.scm-hod-tag {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 7px 13px;
+  color: var(--scm-primary);
+  background: #f8eaf0;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.4px;
+}
+
+.scm-hod-content h3 {
+  margin: 0 0 7px;
+  color: var(--scm-text);
+  font-size: 23px;
+  font-weight: 850;
+}
+
+.scm-hod-qualification {
+  margin: 0 0 15px;
+  color: var(--scm-primary);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.scm-hod-description {
+  margin: 0;
+  color: var(--scm-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* PROGRAMMES */
+
+.scm-programmes {
+  background: #fff;
+}
+
+.scm-programme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.scm-programme-card {
+  position: relative;
+  padding: 30px 25px;
+  background: #fff;
+  border: 1px solid #eee5e8;
+  border-radius: 5px;
+  transition: 0.35s ease;
+}
+
+.scm-programme-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(139, 9, 41, 0.3);
+  box-shadow: 0 15px 35px rgba(50, 15, 28, 0.09);
+}
+
+.scm-programme-number {
+  position: absolute;
+  top: 22px;
+  right: 23px;
+  color: #eee6e9;
+  font-size: 30px;
+  font-weight: 850;
+}
+
+.scm-programme-icon,
+.scm-subject-icon,
+.scm-learning-icon {
+  display: grid;
+  place-items: center;
+  width: 57px;
+  height: 57px;
+  margin-bottom: 20px;
+  color: var(--scm-primary);
+  background: #f8edf1;
+  border-radius: 5px;
+}
+
+.scm-programme-level {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--scm-primary);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+.scm-programme-card h3 {
+  min-height: 55px;
+  margin: 0 0 8px;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.scm-programme-short {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--scm-primary);
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.scm-programme-card > p {
+  min-height: 76px;
+  margin: 0 0 18px;
+  color: var(--scm-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.scm-programme-duration {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 0;
+  color: var(--scm-muted);
+  border-top: 1px solid #eee8ea;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.scm-programme-duration svg {
+  color: var(--scm-primary);
+}
+
+.scm-programme-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 25px;
-  padding: 38px;
-  border-radius: 9px;
-  background: linear-gradient(115deg, #590820, #940e3b);
-  color: #ffffff;
-}
-
-.scm-bottom-inner h2 {
-  margin: 0 0 10px;
-  color: #ffffff;
-  font-size: 25px;
-  font-weight: 850;
-  line-height: 1.3;
-}
-
-.scm-bottom-inner p {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.78);
+  margin-top: 8px;
+  color: var(--scm-primary);
+  text-decoration: none;
   font-size: 13px;
-  line-height: 1.7;
+  font-weight: 850;
 }
 
-.scm-bottom-button {
+/* SUBJECT AREAS */
+
+.scm-subjects {
+  background: #f8f6f1;
+}
+
+.scm-subject-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.scm-subject-card {
+  position: relative;
+  padding: 28px 25px 30px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #eee7e9;
+  border-radius: 5px;
+  transition: 0.35s ease;
+}
+
+.scm-subject-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 32px rgba(50, 15, 28, 0.08);
+}
+
+.scm-subject-number {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  color: #eee7e9;
+  font-size: 29px;
+  font-weight: 850;
+}
+
+.scm-subject-card h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.scm-subject-card p {
+  min-height: 55px;
+  margin: 0;
+  color: var(--scm-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.scm-card-line {
+  width: 42px;
+  height: 3px;
+  margin-top: 22px;
+  background: var(--scm-primary);
+  transition: width 0.3s ease;
+}
+
+.scm-subject-card:hover .scm-card-line {
+  width: 75px;
+}
+
+/* LEARNING APPROACH */
+
+.scm-learning {
+  background: #fff;
+}
+
+.scm-learning-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.scm-learning-card {
+  padding: 26px 22px;
+  background: #fff;
+  border: 1px solid #eee5e8;
+  border-radius: 5px;
+  transition: 0.3s ease;
+}
+
+.scm-learning-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(50, 15, 28, 0.08);
+}
+
+.scm-learning-icon {
+  width: 53px;
+  height: 53px;
+}
+
+.scm-learning-card h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.scm-learning-card p {
+  margin: 0;
+  color: var(--scm-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* WHY CHOOSE US */
+
+.scm-benefits {
+  background: #fff;
+}
+
+.scm-benefits-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.scm-benefits-image {
+  height: 430px;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.scm-benefits-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scm-benefits-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px 20px;
+  margin-top: 27px;
+}
+
+.scm-benefits-list div {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--scm-text);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.scm-benefits-list svg {
   flex-shrink: 0;
-  border-color: var(--gold);
-  background: var(--gold);
-  color: #291b1d;
+  margin-top: 1px;
+  color: var(--scm-primary);
 }
 
-.scm-bottom-button:hover {
-  border-color: #ffffff;
-  background: #ffffff;
-  color: var(--primary);
+/* CAREERS */
+
+.scm-careers {
+  background: #f8f6f1;
 }
 
-/* =========================================
-   RESPONSIVE TABLET
-========================================= */
+.scm-careers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
 
-@media (max-width: 1000px) {
-  .scm-about,
-  .scm-career-content {
+.scm-career-card {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 23px;
+  background: #fff;
+  border: 1px solid #eee7e9;
+  border-radius: 5px;
+  transition: 0.3s ease;
+}
+
+.scm-career-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(139, 9, 41, 0.3);
+  box-shadow: 0 12px 25px rgba(50, 15, 28, 0.07);
+}
+
+.scm-career-card svg {
+  flex-shrink: 0;
+  color: var(--scm-primary);
+}
+
+.scm-career-card h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+/* CTA */
+
+.scm-cta-section {
+  padding: 55px 0;
+  color: #fff;
+  background: linear-gradient(110deg, #65051d, #8b0929);
+}
+
+.scm-cta {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.scm-cta-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  color: var(--scm-gold);
+  border: 1px solid rgba(253, 187, 36, 0.5);
+  border-radius: 50%;
+}
+
+.scm-cta-content {
+  flex: 1;
+}
+
+.scm-cta-content > span {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--scm-gold);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+.scm-cta-content h2 {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 2.6vw, 32px);
+  line-height: 1.25;
+}
+
+.scm-cta-content p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.scm-cta-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  color: var(--scm-primary);
+  background: #fff;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 850;
+  transition: 0.3s ease;
+}
+
+.scm-cta-btn:hover {
+  color: #fff;
+  background: #b00d39;
+  transform: translateY(-3px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+  .scm-about-grid,
+  .scm-benefits-grid {
     grid-template-columns: 1fr;
     gap: 45px;
   }
 
-  .scm-programmes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .scm-about-visual {
+    max-width: 650px;
   }
 
-  .scm-areas {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .scm-programme-grid,
+  .scm-learning-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .scm-about-image {
-    min-height: 360px;
+  .scm-careers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .scm-benefits-image {
+    height: 350px;
+  }
+
+  .scm-cta {
+    flex-wrap: wrap;
+  }
+
+  .scm-cta-content {
+    min-width: 70%;
   }
 }
-
-/* =========================================
-   RESPONSIVE MOBILE
-========================================= */
 
 @media (max-width: 600px) {
   .scm-container {
-    width: calc(100% - 30px);
+    width: min(100% - 30px, 1160px);
   }
 
-  .scm-section {
-    padding: 62px 0;
+  .section-space {
+    padding: 60px 0;
   }
 
   .scm-hero {
-    min-height: 570px;
-    background-position: 58% center;
+    min-height: 510px;
   }
 
   .scm-hero-content {
-    padding-top: 55px;
-    padding-bottom: 50px;
-  }
-
-  .scm-eyebrow {
-    font-size: 9px;
-    letter-spacing: 1.2px;
+    padding-top: 60px;
+    padding-bottom: 45px;
   }
 
   .scm-hero h1 {
-    margin: 23px 0 17px;
-    font-size: 43px;
-    letter-spacing: -1px;
+    font-size: 39px;
   }
 
   .scm-hero-content > p {
-    font-size: 13px;
-    line-height: 1.8;
+    font-size: 14px;
   }
 
-  .scm-buttons {
-    gap: 11px;
+  .scm-hero-actions {
+    flex-direction: column;
   }
 
-  .scm-buttons .scm-button {
+  .scm-hero-actions a {
     width: 100%;
   }
 
-  .scm-hero-highlights {
-    gap: 17px;
-    margin-top: 40px;
-    padding-top: 20px;
+  .scm-hero-bottom {
+    display: grid;
+    gap: 15px;
+    margin-top: 35px;
   }
 
-  .scm-hero-highlights div {
-    width: 100%;
-    font-size: 12px;
+  .scm-image-main {
+    height: 310px;
   }
 
-  .scm-heading {
-    margin-bottom: 30px;
+  .scm-floating-card {
+    max-width: 245px;
+    padding: 15px;
   }
 
-  .scm-heading h2,
-  .scm-about h2,
-  .scm-career-content h2 {
-    font-size: 29px;
-  }
-
-  .scm-about-image {
-    min-height: 280px;
-    box-shadow: 10px 10px 0 #f5eaf0;
-  }
-
-  .scm-programmes,
-  .scm-areas {
+  .scm-programme-grid,
+  .scm-subject-grid,
+  .scm-learning-grid,
+  .scm-careers-grid {
     grid-template-columns: 1fr;
   }
 
-  .scm-course-card {
-    padding: 23px;
-  }
-
-  .scm-course-card > p {
+  .scm-programme-card h3,
+  .scm-programme-card > p,
+  .scm-subject-card p {
     min-height: auto;
   }
 
-  .scm-area-card {
-    padding: 23px;
+  .scm-hod-card {
+    max-width: 100%;
   }
 
-  .scm-career-box > div {
-    gap: 12px;
-    padding: 15px;
-    font-size: 12px;
+  .scm-hod-image {
+    height: 320px;
   }
 
-  .scm-bottom {
-    padding-bottom: 60px;
+  .scm-hod-content {
+    padding: 24px 20px 28px;
   }
 
-  .scm-bottom-inner {
+  .scm-benefits-image {
+    height: 280px;
+  }
+
+  .scm-benefits-list {
+    grid-template-columns: 1fr;
+  }
+
+  .scm-career-card {
+    padding: 17px;
+  }
+
+  .scm-cta {
     align-items: flex-start;
     flex-direction: column;
-    padding: 25px 20px;
   }
 
-  .scm-bottom-inner h2 {
-    font-size: 21px;
+  .scm-cta-content {
+    min-width: 100%;
   }
 
-  .scm-bottom-button {
+  .scm-cta-btn {
     width: 100%;
-  }
-}
-
-/* =========================================
-   SMALL MOBILE
-========================================= */
-
-@media (max-width: 380px) {
-  .scm-hero h1 {
-    font-size: 37px;
-  }
-
-  .scm-section {
-    padding: 52px 0;
-  }
-
-  .scm-course-card {
-    padding: 19px;
-  }
-
-  .scm-heading h2,
-  .scm-about h2,
-  .scm-career-content h2 {
-    font-size: 26px;
   }
 }

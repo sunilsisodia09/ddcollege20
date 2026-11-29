@@ -16,6 +16,10 @@ import {
   Library,
   Lightbulb,
   CheckCircle2,
+  Award,
+  Target,
+  BookMarked,
+  CalendarDays,
 } from "lucide-react";
 
 import "./humanities.css";
@@ -25,7 +29,7 @@ const subjects = [
     icon: Landmark,
     title: "History",
     description:
-      "Understand historical events, civilizations, cultures and the developments that have shaped our world.",
+      "Understand historical events, civilizations, cultures and developments that have shaped our world.",
   },
   {
     icon: Scale,
@@ -43,7 +47,7 @@ const subjects = [
     icon: Brain,
     title: "Psychology",
     description:
-      "Discover human behaviour, mental processes, emotions and the factors that influence individual development.",
+      "Discover human behaviour, mental processes, emotions and individual development.",
   },
   {
     icon: BookOpen,
@@ -68,7 +72,34 @@ const learningPoints = [
   "Ethical and responsible citizenship",
 ];
 
-const careerOptions = [
+const activities = [
+  {
+    icon: MessageCircle,
+    title: "Group Discussions",
+    description:
+      "Exchange ideas, listen to different viewpoints and develop confidence in expressing opinions.",
+  },
+  {
+    icon: Library,
+    title: "Reading & Research",
+    description:
+      "Develop reading habits, explore academic resources and strengthen research skills.",
+  },
+  {
+    icon: HeartHandshake,
+    title: "Community Awareness",
+    description:
+      "Understand social concerns, community needs and responsible citizenship.",
+  },
+  {
+    icon: Lightbulb,
+    title: "Seminars & Presentations",
+    description:
+      "Explore important topics and improve communication and analytical abilities.",
+  },
+];
+
+const careers = [
   "Teaching and Education",
   "Civil Services",
   "Social Work",
@@ -79,40 +110,69 @@ const careerOptions = [
   "Community Development",
 ];
 
+const courses = [
+  {
+    icon: GraduationCap,
+    level: "UNDERGRADUATE",
+    title: "Bachelor of Arts (B.A.)",
+    description:
+      "Develop knowledge across humanities and social science subjects through a broad undergraduate education.",
+    duration: "As per university regulations",
+  },
+];
+
 export default function HumanitiesSocialSciencesPage() {
   return (
     <main className="hss-page">
+
       {/* HERO SECTION */}
       <section className="hss-hero">
-        <div className="hss-container">
-          <div className="hss-hero-content">
-            <span className="hss-eyebrow">
-              DD College · Academic Department
-            </span>
+        <div className="hss-hero-overlay" />
 
-            <h1>
-              Department of <span>Humanities & Social Sciences</span>
-            </h1>
-
-            <p>
-              Explore human experiences, society, culture, history and ideas.
-              Develop critical thinking, social awareness and a deeper
-              understanding of the world around you.
-            </p>
-
-            <div className="hss-hero-actions">
-              <Link
-                href="/contact?course=Humanities%20%26%20Social%20Sciences#contact-form"
-                className="hss-btn hss-btn-primary"
-              >
-                Admission Enquiry <ArrowUpRight size={18} />
-              </Link>
-
-              <a href="#about-hss" className="hss-btn hss-btn-outline">
-                Explore Department <ArrowRight size={18} />
-              </a>
-            </div>
+        <div className="hss-container hss-hero-content">
+          <div className="hss-hero-badge">
+            <BookOpen size={17} />
+            DD COLLEGE | ACADEMIC DEPARTMENTS
           </div>
+
+          <h1>
+            SCHOOL OF <span>HUMANITIES & SOCIAL SCIENCES</span>
+          </h1>
+
+          <div className="hss-hero-line" />
+
+          <p>
+            Explore human experiences, society, culture, history and ideas.
+            Develop critical thinking, social awareness and a deeper
+            understanding of the world around you.
+          </p>
+
+          <div className="hss-hero-actions">
+            <Link
+              href="https://admissions.ddcollege.in/"
+              className="hss-btn hss-btn-primary"
+            >
+              Admission Enquiry <ArrowUpRight size={18} />
+            </Link>
+
+            <a href="#about-hss" className="hss-btn hss-btn-outline">
+              Explore Department <ArrowRight size={18} />
+            </a>
+          </div>
+
+          <div className="hss-hero-note">
+            <span>LEARN</span>
+            <i />
+            <span>UNDERSTAND</span>
+            <i />
+            <span>INSPIRE</span>
+          </div>
+        </div>
+
+        <div className="hss-hero-bottom">
+          <span>01</span>
+          <div />
+          <span>KNOWLEDGE • CULTURE • SOCIETY</span>
         </div>
       </section>
 
@@ -132,20 +192,31 @@ export default function HumanitiesSocialSciencesPage() {
         <div className="hss-container hss-about-grid">
           <div className="hss-about-image">
             <img
-              src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1100&q=85"
+              src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1200&q=85"
               alt="Books and learning resources for humanities"
             />
 
             <div className="hss-image-label">
-              Think · Understand · Transform
+              <div className="hss-image-label-icon">
+                <BookOpen size={25} />
+              </div>
+              <div>
+                <strong>Knowledge & Learning</strong>
+                <span>Explore New Perspectives</span>
+              </div>
             </div>
+
+            <div className="hss-image-decoration" />
           </div>
 
           <div className="hss-about-content">
-            <span className="hss-kicker">About the Department</span>
+            <span className="hss-section-label">
+              <span />
+              ABOUT THE DEPARTMENT
+            </span>
 
             <h2>
-              Understanding People, Society and the World
+              Understanding People, <span>Society & the World</span>
             </h2>
 
             <p>
@@ -174,6 +245,135 @@ export default function HumanitiesSocialSciencesPage() {
                 </div>
               ))}
             </div>
+
+            <Link
+              href="https://admissions.ddcollege.in/"
+              className="hss-text-link"
+            >
+              Enquire About Admission <ArrowRight size={18} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* HOD PROFILE */}
+      <section className="hss-section hss-hod-section">
+        <div className="hss-container">
+          <div className="hss-section-heading">
+            <span className="hss-section-label">
+              <span />
+              OUR FACULTY
+            </span>
+
+            <h2>
+              Meet the <span>Head of Department</span>
+            </h2>
+
+            <p>
+              Academic leadership and guidance to support students in
+              developing knowledge, perspective and confidence.
+            </p>
+          </div>
+
+          <article className="hss-hod-card">
+            <div className="hss-hod-image">
+              <img
+                src="/images/faculty/humanities-hod.jpg"
+                alt="Head of Humanities and Social Sciences"
+              />
+            </div>
+
+            <div className="hss-hod-content">
+              <span className="hss-hod-tag">
+                <GraduationCap size={17} />
+                HEAD OF DEPARTMENT
+              </span>
+
+              <h3>Divyanshi</h3>
+
+              <p className="hss-hod-qualification">
+                Qualification / Designation
+              </p>
+
+              <div className="hss-hod-divider" />
+
+              <p className="hss-hod-description">
+                The Department of Humanities & Social Sciences encourages
+                students to explore different perspectives, develop
+                analytical abilities and understand the social and cultural
+                dimensions of the world.
+              </p>
+
+              <div className="hss-hod-meta">
+                <span>
+                  <BookMarked size={18} />
+                  Academic Guidance
+                </span>
+                <span>
+                  <Users size={18} />
+                  Student Development
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* COURSES OFFERED */}
+      <section className="hss-section hss-courses">
+        <div className="hss-container">
+          <div className="hss-section-heading">
+            <span className="hss-section-label">
+              <span />
+              ACADEMIC PROGRAMMES
+            </span>
+
+            <h2>
+              Courses <span>Offered</span>
+            </h2>
+
+            <p>
+              Explore undergraduate learning opportunities in humanities
+              and social sciences. Contact the college for current
+              programme details and admission eligibility.
+            </p>
+          </div>
+
+          <div className="hss-course-grid">
+            {courses.map((course, index) => {
+              const Icon = course.icon;
+
+              return (
+                <article className="hss-course-card" key={course.title}>
+                  <div className="hss-course-top">
+                    <div className="hss-course-icon">
+                      <Icon size={29} />
+                    </div>
+                    <span>0{index + 1}</span>
+                  </div>
+
+                  <span className="hss-course-level">
+                    {course.level}
+                  </span>
+
+                  <h3>{course.title}</h3>
+
+                  <p>{course.description}</p>
+
+                  <div className="hss-course-duration">
+                    <CalendarDays size={17} />
+                    <span>{course.duration}</span>
+                  </div>
+
+                  <Link
+                    href="https://admissions.ddcollege.in/"
+                    className="hss-course-link"
+                  >
+                    Enquire Now <ArrowUpRight size={18} />
+                  </Link>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -182,30 +382,40 @@ export default function HumanitiesSocialSciencesPage() {
       <section className="hss-section hss-section-light">
         <div className="hss-container">
           <div className="hss-section-heading">
-            <span className="hss-kicker">Areas of Learning</span>
-            <h2>Explore Different Fields of Knowledge</h2>
+            <span className="hss-section-label">
+              <span />
+              AREAS OF LEARNING
+            </span>
+
+            <h2>
+              Explore Different Fields of <span>Knowledge</span>
+            </h2>
+
             <p>
               Humanities and social sciences bring together different
-              disciplines to help students understand individuals, communities
-              and the wider world.
+              disciplines to help students understand individuals,
+              communities and the wider world.
             </p>
           </div>
 
           <div className="hss-subject-grid">
-            {subjects.map((subject) => {
+            {subjects.map((subject, index) => {
               const Icon = subject.icon;
 
               return (
                 <article className="hss-subject-card" key={subject.title}>
-                  <div className="hss-icon">
-                    <Icon size={27} />
+                  <div className="hss-subject-top">
+                    <div className="hss-icon">
+                      <Icon size={27} />
+                    </div>
+                    <span>0{index + 1}</span>
                   </div>
 
                   <h3>{subject.title}</h3>
 
                   <p>{subject.description}</p>
 
-                  <span className="hss-card-line" />
+                  <div className="hss-card-line" />
                 </article>
               );
             })}
@@ -217,10 +427,13 @@ export default function HumanitiesSocialSciencesPage() {
       <section className="hss-section">
         <div className="hss-container hss-learning-grid">
           <div className="hss-learning-content">
-            <span className="hss-kicker">Our Learning Approach</span>
+            <span className="hss-section-label">
+              <span />
+              OUR LEARNING APPROACH
+            </span>
 
             <h2>
-              Education That Develops Perspective and Purpose
+              Education That Develops <span>Perspective & Purpose</span>
             </h2>
 
             <p>
@@ -233,17 +446,32 @@ export default function HumanitiesSocialSciencesPage() {
               {learningPoints.map((point) => (
                 <div className="hss-learning-item" key={point}>
                   <CheckCircle2 size={19} />
-                  {point}
+                  <span>{point}</span>
                 </div>
               ))}
             </div>
+
+            <Link
+              href="https://admissions.ddcollege.in/"
+              className="hss-btn hss-btn-primary"
+            >
+              Know More <ArrowRight size={18} />
+            </Link>
           </div>
 
           <div className="hss-learning-image">
             <img
-              src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1000&q=85"
+              src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1100&q=85"
               alt="Students collaborating in an academic discussion"
             />
+
+            <div className="hss-learning-caption">
+              <Lightbulb size={22} />
+              <div>
+                <strong>Think Beyond Textbooks</strong>
+                <span>Learn through ideas and discussion</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -252,8 +480,15 @@ export default function HumanitiesSocialSciencesPage() {
       <section className="hss-section hss-section-light">
         <div className="hss-container">
           <div className="hss-section-heading">
-            <span className="hss-kicker">Beyond the Classroom</span>
-            <h2>Learning Through Ideas and Experiences</h2>
+            <span className="hss-section-label">
+              <span />
+              BEYOND THE CLASSROOM
+            </span>
+
+            <h2>
+              Learning Through <span>Ideas & Experiences</span>
+            </h2>
+
             <p>
               Academic and co-curricular activities can help students connect
               theoretical knowledge with real-world experiences.
@@ -261,49 +496,26 @@ export default function HumanitiesSocialSciencesPage() {
           </div>
 
           <div className="hss-activity-grid">
-            <article className="hss-activity-card">
-              <div className="hss-activity-icon">
-                <MessageCircle size={26} />
-              </div>
-              <h3>Group Discussions</h3>
-              <p>
-                Exchange ideas, listen to different viewpoints and develop
-                confidence in expressing opinions.
-              </p>
-            </article>
+            {activities.map((activity, index) => {
+              const Icon = activity.icon;
 
-            <article className="hss-activity-card">
-              <div className="hss-activity-icon">
-                <Library size={26} />
-              </div>
-              <h3>Reading & Research</h3>
-              <p>
-                Develop reading habits, explore academic resources and
-                strengthen research and interpretation skills.
-              </p>
-            </article>
+              return (
+                <article className="hss-activity-card" key={activity.title}>
+                  <div className="hss-activity-top">
+                    <div className="hss-activity-icon">
+                      <Icon size={26} />
+                    </div>
+                    <span>0{index + 1}</span>
+                  </div>
 
-            <article className="hss-activity-card">
-              <div className="hss-activity-icon">
-                <HeartHandshake size={26} />
-              </div>
-              <h3>Community Awareness</h3>
-              <p>
-                Understand social concerns, community needs and the importance
-                of responsible citizenship.
-              </p>
-            </article>
+                  <h3>{activity.title}</h3>
 
-            <article className="hss-activity-card">
-              <div className="hss-activity-icon">
-                <Lightbulb size={26} />
-              </div>
-              <h3>Seminars & Presentations</h3>
-              <p>
-                Explore important topics and improve communication,
-                presentation and analytical abilities.
-              </p>
-            </article>
+                  <p>{activity.description}</p>
+
+                  <div className="hss-card-line" />
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -312,41 +524,57 @@ export default function HumanitiesSocialSciencesPage() {
       <section className="hss-section">
         <div className="hss-container">
           <div className="hss-section-heading">
-            <span className="hss-kicker">Career Opportunities</span>
-            <h2>Build a Foundation for Diverse Career Paths</h2>
+            <span className="hss-section-label">
+              <span />
+              FUTURE OPPORTUNITIES
+            </span>
+
+            <h2>
+              Build a Foundation for <span>Diverse Career Paths</span>
+            </h2>
+
             <p>
-              Knowledge of humanities and social sciences can support further
-              study and career exploration across education, public service,
-              research and social development. Career eligibility depends on
-              the relevant qualifications and experience.
+              Knowledge of humanities and social sciences can support
+              further study and career exploration across education,
+              public service, research and social development.
+              Career eligibility depends on relevant qualifications
+              and experience.
             </p>
           </div>
 
           <div className="hss-career-grid">
-            {careerOptions.map((career) => (
+            {careers.map((career, index) => (
               <div className="hss-career-item" key={career}>
-                <BriefcaseBusiness size={20} />
+                <div className="hss-career-icon">
+                  <BriefcaseBusiness size={20} />
+                </div>
                 <span>{career}</span>
+                <strong>0{index + 1}</strong>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* VALUES SECTION */}
+      {/* DEPARTMENT VISION */}
       <section className="hss-values-section">
+        <div className="hss-values-pattern" />
+
         <div className="hss-container hss-values-content">
-          <div>
-            <span className="hss-eyebrow">Our Vision</span>
+          <div className="hss-values-text">
+            <span className="hss-values-eyebrow">
+              <Target size={17} />
+              OUR VISION
+            </span>
 
             <h2>
               Creating Thoughtful, Aware and Responsible Individuals
             </h2>
 
             <p>
-              We encourage learners to appreciate diversity, respect different
-              perspectives and contribute positively to society through
-              knowledge, understanding and responsible action.
+              We encourage learners to appreciate diversity, respect
+              different perspectives and contribute positively to society
+              through knowledge, understanding and responsible action.
             </p>
           </div>
 
@@ -358,22 +586,29 @@ export default function HumanitiesSocialSciencesPage() {
 
       {/* ADMISSION CTA */}
       <section className="hss-cta">
-        <div className="hss-container">
-          <GraduationCap size={42} />
+        <div className="hss-cta-pattern" />
 
-          <h2>Begin Your Learning Journey at DD College</h2>
+        <div className="hss-container hss-cta-content">
+          <div>
+            <span className="hss-cta-label">
+              <Award size={17} />
+              BEGIN YOUR JOURNEY
+            </span>
 
-          <p>
-            Interested in humanities and social sciences? Contact our team to
-            learn more about available programmes, eligibility and admission
-            details.
-          </p>
+            <h2>Begin Your Learning Journey at DD College</h2>
+
+            <p>
+              Interested in humanities and social sciences? Connect with
+              DD College to learn more about available programmes,
+              eligibility and admission details.
+            </p>
+          </div>
 
           <Link
-            href="/contact?course=Humanities%20%26%20Social%20Sciences#contact-form"
-            className="hss-btn hss-btn-primary"
+            href="https://admissions.ddcollege.in/"
+            className="hss-btn hss-btn-light"
           >
-            Enquire for Admission <ArrowUpRight size={18} />
+            Apply for Admission <ArrowUpRight size={19} />
           </Link>
         </div>
       </section>

@@ -2,58 +2,85 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Atom,
   BookOpen,
   Brain,
+  BriefcaseBusiness,
   Calculator,
   CheckCircle2,
-  FlaskConical,
+  Coins,
   GraduationCap,
-  Microscope,
-  Monitor,
+  Building2,
+  ChartNoAxesCombined,
+  Megaphone,
   Target,
-  Telescope,
   Users,
 } from "lucide-react";
 
 import "./schoolofscience.css";
 
-const subjects = [
-  {
-    icon: Atom,
-    name: "Physics",
-    description:
-      "Explore the fundamental principles of matter, energy, motion and the physical world.",
-  },
-  {
-    icon: FlaskConical,
-    name: "Chemistry",
-    description:
-      "Understand chemical reactions, elements, compounds and the science of materials.",
-  },
+const programmes = [
   {
     icon: Calculator,
-    name: "Mathematics",
+    name: "Bachelor of Commerce",
+    shortName: "B.Com.",
+    duration: "3 Years",
     description:
-      "Develop logical thinking, analytical ability and problem-solving skills.",
+      "Build knowledge of accounting, finance, taxation, business law and commercial practices.",
   },
   {
-    icon: Microscope,
-    name: "Biological Sciences",
+    icon: BriefcaseBusiness,
+    name: "Bachelor of Business Administration",
+    shortName: "BBA",
+    duration: "3 Years",
     description:
-      "Discover living organisms, life processes, biodiversity and the natural environment.",
+      "Develop management, leadership, communication and entrepreneurial skills.",
   },
   {
-    icon: Monitor,
-    name: "Computer Science",
+    icon: Coins,
+    name: "Master of Commerce",
+    shortName: "M.Com.",
+    duration: "2 Years",
     description:
-      "Build an understanding of computing, digital technologies and computational thinking.",
+      "Gain advanced understanding of accounting, finance, business research and commerce.",
+  },
+];
+
+const subjectAreas = [
+  {
+    icon: Calculator,
+    name: "Accounting & Finance",
+    description:
+      "Explore financial accounting, taxation, auditing, financial planning and business finance.",
   },
   {
-    icon: Telescope,
-    name: "Applied Sciences",
+    icon: BriefcaseBusiness,
+    name: "Business Management",
     description:
-      "Connect scientific concepts with practical applications and real-world challenges.",
+      "Understand organisational behaviour, business strategy, operations and management principles.",
+  },
+  {
+    icon: Megaphone,
+    name: "Marketing",
+    description:
+      "Learn about marketing strategies, consumer behaviour, branding and business promotion.",
+  },
+  {
+    icon: Users,
+    name: "Human Resources",
+    description:
+      "Develop knowledge of recruitment, employee relations, training and workforce management.",
+  },
+  {
+    icon: ChartNoAxesCombined,
+    name: "Business Analytics",
+    description:
+      "Build analytical thinking and understand how information supports business decisions.",
+  },
+  {
+    icon: Building2,
+    name: "Entrepreneurship",
+    description:
+      "Explore business planning, innovation, enterprise development and entrepreneurial thinking.",
   },
 ];
 
@@ -62,188 +89,294 @@ const learningFeatures = [
     icon: BookOpen,
     title: "Strong Academic Foundation",
     description:
-      "Focus on core scientific concepts, subject knowledge and academic understanding.",
+      "Focus on core concepts of commerce, accounting, finance and business management.",
   },
   {
     icon: Brain,
     title: "Critical Thinking",
     description:
-      "Encourage curiosity, logical reasoning, observation and independent thinking.",
+      "Encourage analytical ability, logical reasoning and effective business decision-making.",
   },
   {
-    icon: Microscope,
+    icon: Target,
     title: "Practical Learning",
     description:
-      "Connect theoretical concepts with demonstrations, experiments and practical activities wherever facilities are available.",
+      "Connect academic concepts with business examples, projects, presentations and activities.",
   },
   {
     icon: Users,
     title: "Collaborative Learning",
     description:
-      "Promote teamwork, discussions, presentations and knowledge sharing.",
+      "Promote teamwork, communication, group discussions and knowledge sharing.",
   },
 ];
 
 const careerOptions = [
-  "Higher Education & Research",
-  "Scientific and Technical Fields",
-  "Information Technology",
-  "Education & Teaching",
-  "Laboratory and Analytical Work",
-  "Competitive Examinations",
+  "Accounting and Financial Services",
+  "Business Management",
+  "Banking and Insurance",
+  "Marketing and Sales",
+  "Human Resource Management",
+  "Entrepreneurship and Business",
 ];
 
-export default function SchoolOfSciencePage() {
+export default function SchoolOfCommerceManagementPage() {
   return (
-    <main className="sos-page">
+    <main className="scm-page">
       {/* HERO */}
-      <section className="sos-hero">
-        <div className="sos-hero-overlay" />
+      <section className="scm-hero">
+        <div className="scm-hero-overlay" />
 
-        <div className="sos-container sos-hero-content">
-          <div className="sos-eyebrow">
+        <div className="scm-container scm-hero-content">
+          <div className="scm-eyebrow">
             <span />
             DD COLLEGE | ACADEMIC DEPARTMENTS
           </div>
 
           <h1>
-            School of <span>Science</span>
+            School of <span>Commerce & Management</span>
           </h1>
 
           <p>
-            Discover the world through scientific learning, curiosity,
-            innovation and knowledge. Build a strong foundation for tomorrow
-            through the study of science.
+            Develop business knowledge, financial understanding and
+            management skills. Build a strong academic foundation for
+            professional growth and future opportunities.
           </p>
 
-          <div className="sos-hero-actions">
-            <Link href="/contact?department=School%20of%20Science#contact-form">
+          <div className="scm-hero-actions">
+            <Link href="/contact?department=School%20of%20Commerce%20%26%20Management#contact-form">
               Admission Enquiry <ArrowRight size={18} />
             </Link>
 
-            <a href="#about-science" className="sos-outline-btn">
+            <a href="#about-commerce" className="scm-outline-btn">
               Explore Department
             </a>
           </div>
 
-          <div className="sos-hero-bottom">
+          <div className="scm-hero-bottom">
             <div>
-              <Atom size={20} />
-              <span>Scientific Thinking</span>
+              <Calculator size={20} />
+              <span>Commerce & Finance</span>
             </div>
             <div>
-              <FlaskConical size={20} />
-              <span>Knowledge & Discovery</span>
+              <BriefcaseBusiness size={20} />
+              <span>Business Knowledge</span>
             </div>
             <div>
               <GraduationCap size={20} />
-              <span>Academic Excellence</span>
+              <span>Professional Growth</span>
             </div>
           </div>
         </div>
 
-        <div className="sos-hero-shape" />
+        <div className="scm-hero-shape" />
       </section>
 
       {/* INTRODUCTION */}
-      <section className="sos-about section-space" id="about-science">
-        <div className="sos-container sos-about-grid">
-          <div className="sos-about-visual">
-            <div className="sos-image-main">
-              <div className="sos-image-caption">
+      <section className="scm-about section-space" id="about-commerce">
+        <div className="scm-container scm-about-grid">
+          <div className="scm-about-visual">
+            <div className="scm-image-main">
+              <div className="scm-image-caption">
                 <span>LEARN</span>
-                <strong>Explore. Discover. Innovate.</strong>
+                <strong>Understand. Manage. Lead.</strong>
               </div>
             </div>
 
-            <div className="sos-floating-card">
-              <Atom size={30} />
+            <div className="scm-floating-card">
+              <BriefcaseBusiness size={30} />
               <div>
-                <strong>Science</strong>
-                <span>A world of possibilities</span>
+                <strong>Commerce & Management</strong>
+                <span>A foundation for your future</span>
               </div>
             </div>
           </div>
 
-          <div className="sos-about-content">
-            <div className="sos-section-tag">ABOUT THE SCHOOL</div>
+          <div className="scm-about-content">
+            <div className="scm-section-tag">ABOUT THE SCHOOL</div>
 
             <h2>
-              Understanding the World Through
-              <span> Science & Discovery</span>
+              Building Business Knowledge Through
+              <span> Commerce & Management</span>
             </h2>
 
             <p>
-              The School of Science at DD College aims to encourage students
-              to explore scientific ideas, develop analytical skills and
-              understand the world around them.
+              The School of Commerce and Management at DD College provides
+              students with an academic foundation in commerce, accounting,
+              finance and business management.
             </p>
 
             <p>
-              Science education helps students develop curiosity, logical
-              reasoning, observation and problem-solving abilities. Through
-              structured academic learning and practical exposure, students
-              can build a foundation for higher studies and future careers.
+              Commerce and management education helps students understand
+              business operations, financial concepts, organisational
+              practices and professional responsibilities. Through
+              structured academic learning, projects and presentations,
+              students can develop skills for higher studies and future
+              careers.
             </p>
 
-            <div className="sos-about-points">
+            <div className="scm-about-points">
               <div>
                 <CheckCircle2 size={19} />
                 Concept-based academic learning
               </div>
               <div>
                 <CheckCircle2 size={19} />
-                Scientific attitude and curiosity
+                Business and financial understanding
               </div>
               <div>
                 <CheckCircle2 size={19} />
-                Analytical and problem-solving skills
+                Analytical and decision-making skills
               </div>
               <div>
                 <CheckCircle2 size={19} />
-                Preparation for future opportunities
+                Professional skill development
               </div>
             </div>
 
-            <Link href="/contact" className="sos-text-link">
+            <Link href="/contact" className="scm-text-link">
               Connect With Us <ArrowRight size={18} />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* SUBJECT AREAS */}
-      <section className="sos-subjects section-space">
-        <div className="sos-container">
-          <div className="sos-section-heading">
-            <div className="sos-section-tag">EXPLORE SCIENCE</div>
+      {/* HEAD OF DEPARTMENT */}
+      <section className="scm-hod-section section-space">
+        <div className="scm-container">
+          <div className="scm-section-heading">
+            <div className="scm-section-tag">OUR FACULTY</div>
+
             <h2>
-              Areas of <span>Scientific Study</span>
+              Meet Our <span>Head of Department</span>
             </h2>
+
             <p>
-              Explore important scientific disciplines and develop a broader
-              understanding of the natural and technological world.
+              Academic guidance and leadership supporting commerce and
+              management education at DD College.
             </p>
           </div>
 
-          <div className="sos-subject-grid">
-            {subjects.map((subject, index) => {
-              const Icon = subject.icon;
+          <div className="scm-hod-wrapper">
+            <article className="scm-hod-card">
+              <div className="scm-hod-image">
+                <img
+                  src="/images/faculty/commerce-hod.jpg"
+                  alt="Head of School of Commerce and Management"
+                />
+              </div>
+
+              <div className="scm-hod-content">
+                <span className="scm-hod-designation">
+                  HEAD OF DEPARTMENT
+                </span>
+
+                <h3>Parul Goel</h3>
+
+                <p className="scm-hod-qualification">
+                  Qualification / Designation
+                </p>
+
+                <p className="scm-hod-description">
+                  The Head of Department provides academic leadership
+                  and guidance to students, encouraging professional
+                  development, business understanding, analytical
+                  thinking and practical knowledge in commerce and
+                  management.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* ACADEMIC PROGRAMMES */}
+      <section className="scm-programmes section-space">
+        <div className="scm-container">
+          <div className="scm-section-heading">
+            <div className="scm-section-tag">ACADEMIC PROGRAMMES</div>
+
+            <h2>
+              Explore Our <span>Programmes</span>
+            </h2>
+
+            <p>
+              Explore undergraduate and postgraduate programmes in
+              commerce and management.
+            </p>
+          </div>
+
+          <div className="scm-programme-grid">
+            {programmes.map((programme, index) => {
+              const Icon = programme.icon;
 
               return (
-                <article className="sos-subject-card" key={subject.name}>
-                  <div className="sos-subject-number">
+                <article className="scm-programme-card" key={programme.shortName}>
+                  <div className="scm-programme-number">
                     {String(index + 1).padStart(2, "0")}
                   </div>
 
-                  <div className="sos-subject-icon">
+                  <div className="scm-programme-icon">
+                    <Icon size={29} />
+                  </div>
+
+                  <h3>{programme.name}</h3>
+
+                  <span className="scm-programme-short">
+                    {programme.shortName}
+                  </span>
+
+                  <p>{programme.description}</p>
+
+                  <div className="scm-programme-duration">
+                    <GraduationCap size={18} />
+                    <span>{programme.duration}</span>
+                  </div>
+
+                  <Link href="/contact" className="scm-programme-link">
+                    Admission Enquiry <ArrowRight size={17} />
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* AREAS OF STUDY */}
+      <section className="scm-subjects section-space">
+        <div className="scm-container">
+          <div className="scm-section-heading">
+            <div className="scm-section-tag">EXPLORE COMMERCE</div>
+
+            <h2>
+              Areas of <span>Commerce & Management</span>
+            </h2>
+
+            <p>
+              Explore important business disciplines and develop a broader
+              understanding of the commercial world.
+            </p>
+          </div>
+
+          <div className="scm-subject-grid">
+            {subjectAreas.map((subject, index) => {
+              const Icon = subject.icon;
+
+              return (
+                <article className="scm-subject-card" key={subject.name}>
+                  <div className="scm-subject-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </div>
+
+                  <div className="scm-subject-icon">
                     <Icon size={29} />
                   </div>
 
                   <h3>{subject.name}</h3>
                   <p>{subject.description}</p>
 
-                  <div className="sos-card-line" />
+                  <div className="scm-card-line" />
                 </article>
               );
             })}
@@ -252,26 +385,28 @@ export default function SchoolOfSciencePage() {
       </section>
 
       {/* LEARNING APPROACH */}
-      <section className="sos-learning section-space">
-        <div className="sos-container">
-          <div className="sos-section-heading">
-            <div className="sos-section-tag">OUR APPROACH</div>
+      <section className="scm-learning section-space">
+        <div className="scm-container">
+          <div className="scm-section-heading">
+            <div className="scm-section-tag">OUR APPROACH</div>
+
             <h2>
               Learning Beyond <span>Textbooks</span>
             </h2>
+
             <p>
-              An approach that encourages students to question, understand,
-              analyse and apply scientific knowledge.
+              An approach that encourages students to understand,
+              analyse and apply business and financial knowledge.
             </p>
           </div>
 
-          <div className="sos-learning-grid">
+          <div className="scm-learning-grid">
             {learningFeatures.map((feature) => {
               const Icon = feature.icon;
 
               return (
-                <article className="sos-learning-card" key={feature.title}>
-                  <div className="sos-learning-icon">
+                <article className="scm-learning-card" key={feature.title}>
+                  <div className="scm-learning-icon">
                     <Icon size={27} />
                   </div>
 
@@ -285,31 +420,27 @@ export default function SchoolOfSciencePage() {
       </section>
 
       {/* CAREER OPPORTUNITIES */}
-      <section className="sos-careers section-space">
-        <div className="sos-container sos-career-grid">
-          <div className="sos-career-content">
-            <div className="sos-section-tag">FUTURE POSSIBILITIES</div>
+      <section className="scm-careers section-space">
+        <div className="scm-container scm-career-grid">
+          <div className="scm-career-content">
+            <div className="scm-section-tag">FUTURE POSSIBILITIES</div>
 
             <h2>
-              Turn Scientific Knowledge Into
+              Turn Business Knowledge Into
               <span> Future Opportunities</span>
             </h2>
 
             <p>
-              A background in science can open pathways to a wide range of
-              academic, professional and research-oriented opportunities.
-              Your future direction depends on your chosen subjects,
+              A background in commerce and management can open pathways
+              to a wide range of academic and professional opportunities.
+              Your future direction depends on your chosen programme,
               qualifications and further studies.
             </p>
-
-            {/* <Link href="/admission/courses" className="sos-career-btn">
-              Explore Courses <ArrowRight size={18} />
-            </Link> */}
           </div>
 
-          <div className="sos-career-list">
+          <div className="scm-career-list">
             {careerOptions.map((career, index) => (
-              <div className="sos-career-item" key={career}>
+              <div className="scm-career-item" key={career}>
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 <strong>{career}</strong>
                 <CheckCircle2 size={19} />
@@ -320,25 +451,29 @@ export default function SchoolOfSciencePage() {
       </section>
 
       {/* CTA */}
-      <section className="sos-cta-section">
-        <div className="sos-container">
-          <div className="sos-cta">
-            <div className="sos-cta-icon">
+      <section className="scm-cta-section">
+        <div className="scm-container">
+          <div className="scm-cta">
+            <div className="scm-cta-icon">
               <GraduationCap size={37} />
             </div>
 
-            <div className="sos-cta-content">
+            <div className="scm-cta-content">
               <span>YOUR ACADEMIC JOURNEY STARTS HERE</span>
-              <h2>Curious Minds. Scientific Thinking. Brighter Futures.</h2>
+
+              <h2>
+                Business Knowledge. Professional Skills. Brighter Futures.
+              </h2>
+
               <p>
-                Connect with DD College to learn more about academic programs
-                and admission information.
+                Connect with DD College to learn more about academic
+                programmes and admission information.
               </p>
             </div>
 
             <Link
-              href="/contact?department=School%20of%20Science#contact-form"
-              className="sos-cta-btn"
+              href="/contact?department=School%20of%20Commerce%20%26%20Management#contact-form"
+              className="scm-cta-btn"
             >
               Admission Enquiry <ArrowRight size={18} />
             </Link>

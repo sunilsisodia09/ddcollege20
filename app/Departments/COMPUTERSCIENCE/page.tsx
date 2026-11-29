@@ -1,12 +1,10 @@
 
 import Link from "next/link";
 import {
-  ArrowRight,
-  ArrowUpRight,
   Code2,
+  Laptop,
   Database,
   Globe,
-  Laptop,
   BrainCircuit,
   ShieldCheck,
   Smartphone,
@@ -14,392 +12,247 @@ import {
   Cpu,
   GraduationCap,
   BriefcaseBusiness,
+  ArrowRight,
+  ArrowUpRight,
   CheckCircle2,
+  Network,
+  Terminal,
+  Lightbulb,
+  Cloud,
+  Settings,
+  FileCode2,
 } from "lucide-react";
 
-const learningAreas = [
+import "./computer-science.css";
+
+const subjects = [
   {
     icon: Code2,
     title: "Programming & Coding",
     description:
-      "Build programming knowledge, logical thinking and problem-solving skills through practical coding.",
-  },
-  {
-    icon: Globe,
-    title: "Web Development",
-    description:
-      "Learn website development, modern web technologies and interactive digital experiences.",
+      "Develop programming skills and logical thinking through languages, algorithms and problem-solving exercises.",
   },
   {
     icon: Database,
     title: "Database Management",
     description:
-      "Understand database concepts, data organization, storage and management systems.",
+      "Understand database concepts, SQL, data organization, storage and information management.",
   },
   {
-    icon: BrainCircuit,
-    title: "Artificial Intelligence",
+    icon: Globe,
+    title: "Web Development",
     description:
-      "Explore emerging technologies, intelligent systems and the fundamentals of AI.",
+      "Explore modern web technologies, frontend development, backend concepts and website creation.",
   },
   {
     icon: ShieldCheck,
     title: "Cyber Security",
     description:
-      "Understand digital safety, information security and responsible technology practices.",
+      "Learn about digital safety, information security, network protection and responsible computing.",
   },
   {
-    icon: Smartphone,
-    title: "Application Development",
+    icon: BrainCircuit,
+    title: "Artificial Intelligence",
     description:
-      "Explore application concepts and the technologies used to create digital solutions.",
+      "Explore emerging technologies, intelligent systems, automation and introductory machine learning concepts.",
+  },
+  {
+    icon: Network,
+    title: "Computer Networks",
+    description:
+      "Understand computer communication, networking concepts, internet technologies and network infrastructure.",
   },
 ];
 
-const careerOptions = [
+const learningAreas = [
+  "Programming fundamentals and logical problem-solving",
+  "Web design and application development",
+  "Database concepts and SQL fundamentals",
+  "Computer networks and internet technologies",
+  "Operating systems and computer architecture",
+  "Software development and testing concepts",
+  "Cyber security and digital awareness",
+  "Emerging technologies and computing applications",
+];
+
+const activities = [
+  "Programming competitions and coding challenges",
+  "Web development projects and practical assignments",
+  "Technical seminars and expert sessions",
+  "Computer science workshops and demonstrations",
+  "Project presentations and group activities",
+  "Technology awareness and innovation events",
+];
+
+const careers = [
   "Software Developer",
   "Web Developer",
+  "Frontend Developer",
+  "Backend Developer",
   "Database Administrator",
-  "IT Support Specialist",
-  "Software Tester",
-  "Data Analyst",
+  "Computer Programmer",
+  "IT Support Professional",
+  "Network Administrator",
 ];
 
 export default function ComputerSciencePage() {
   return (
     <main className="cs-page">
-      <style>{`
-        .cs-page {
-          --cs-maroon: #790d2d;
-          --cs-dark: #24111a;
-          --cs-gold: #d9a441;
-          --cs-light: #fffaf5;
-          color: #29232a;
-          background: #fff;
-          overflow: hidden;
-        }
-        .cs-page * { box-sizing: border-box; }
-        .cs-container {
-          width: min(1160px, calc(100% - 40px));
-          margin: auto;
-        }
-        .cs-hero {
-          position: relative;
-          min-height: 570px;
-          display: flex;
-          align-items: center;
-          color: white;
-          background:
-            linear-gradient(90deg, rgba(30, 9, 20, .94), rgba(65, 13, 37, .83), rgba(30, 9, 20, .45)),
-            url("https://images.unsplash.com/photo-1518770660439-4636190af475?w=1800&q=90") center/cover;
-        }
-        .cs-hero-content { max-width: 760px; padding: 90px 0; }
-        .cs-eyebrow {
-          display: inline-flex;
-          align-items: center;
-          gap: 9px;
-          color: #f4c76f;
-          font-size: 12px;
-          font-weight: 800;
-          letter-spacing: 2px;
-          text-transform: uppercase;
-        }
-        .cs-eyebrow:before {
-          content: "";
-          width: 30px;
-          height: 2px;
-          background: var(--cs-gold);
-        }
-        .cs-hero h1 {
-          margin: 22px 0;
-          font-size: clamp(38px, 6vw, 68px);
-          line-height: 1.08;
-          letter-spacing: -2px;
-          font-weight: 850;
-        }
-        .cs-hero h1 span { color: #f1c36d; }
-        .cs-hero p {
-          max-width: 650px;
-          color: #f2e9ed;
-          font-size: 17px;
-          line-height: 1.9;
-        }
-        .cs-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
-        .cs-btn {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 10px;
-          min-height: 49px;
-          padding: 0 22px;
-          border-radius: 5px;
-          text-decoration: none;
-          font-weight: 750;
-          transition: .25s ease;
-        }
-        .cs-btn-primary { color: #2b1720; background: #efc36f; }
-        .cs-btn-primary:hover { background: white; transform: translateY(-3px); }
-        .cs-btn-outline { color: white; border: 1px solid rgba(255,255,255,.65); }
-        .cs-btn-outline:hover { background: white; color: var(--cs-maroon); }
-        .cs-breadcrumb { padding: 16px 0; background: #fbf6f1; color: #76666c; font-size: 13px; }
-        .cs-breadcrumb a { color: var(--cs-maroon); text-decoration: none; }
-        .cs-section { padding: 82px 0; }
-        .cs-section-soft { background: var(--cs-light); }
-        .cs-heading { max-width: 720px; margin-bottom: 38px; }
-        .cs-kicker {
-          color: var(--cs-maroon);
-          font-size: 12px;
-          font-weight: 850;
-          letter-spacing: 2px;
-          text-transform: uppercase;
-        }
-        .cs-heading h2 {
-          margin: 12px 0;
-          color: var(--cs-dark);
-          font-size: clamp(29px, 4vw, 43px);
-          line-height: 1.2;
-        }
-        .cs-heading p, .cs-about-text p {
-          color: #71666b;
-          font-size: 15px;
-          line-height: 1.9;
-        }
-        .cs-about-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          align-items: center;
-          gap: 55px;
-        }
-        .cs-about-image { position: relative; }
-        .cs-about-image img {
-          display: block;
-          width: 100%;
-          height: 390px;
-          object-fit: cover;
-          border-radius: 9px;
-        }
-        .cs-image-label {
-          position: absolute;
-          right: -15px;
-          bottom: 22px;
-          padding: 17px 23px;
-          color: white;
-          background: var(--cs-maroon);
-          border-radius: 6px;
-          font-weight: 750;
-          box-shadow: 0 12px 30px #0002;
-        }
-        .cs-about-text h2 {
-          margin: 12px 0 18px;
-          color: var(--cs-dark);
-          font-size: clamp(29px, 4vw, 41px);
-          line-height: 1.2;
-        }
-        .cs-check-list { display: grid; gap: 13px; margin-top: 24px; }
-        .cs-check {
-          display: flex;
-          align-items: center;
-          gap: 11px;
-          color: #453840;
-          font-size: 14px;
-          font-weight: 650;
-        }
-        .cs-check svg { color: var(--cs-maroon); flex-shrink: 0; }
-        .cs-card-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 20px;
-        }
-        .cs-card {
-          padding: 27px 24px;
-          background: white;
-          border: 1px solid #eee5e8;
-          border-radius: 9px;
-          transition: .25s ease;
-        }
-        .cs-card:hover {
-          transform: translateY(-6px);
-          border-color: #d6a1b2;
-          box-shadow: 0 15px 35px #4b102015;
-        }
-        .cs-icon {
-          display: grid;
-          place-items: center;
-          width: 53px;
-          height: 53px;
-          margin-bottom: 20px;
-          color: var(--cs-maroon);
-          background: #f8eaf0;
-          border-radius: 9px;
-        }
-        .cs-card h3 { margin: 0 0 11px; color: var(--cs-dark); font-size: 18px; }
-        .cs-card p { margin: 0; color: #756970; font-size: 14px; line-height: 1.8; }
-        .cs-highlight {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 45px;
-          align-items: center;
-          padding: 42px;
-          color: white;
-          background: linear-gradient(120deg, #4c1028, #85183d);
-          border-radius: 12px;
-        }
-        .cs-highlight h2 { margin: 12px 0; font-size: clamp(27px, 4vw, 38px); }
-        .cs-highlight p { color: #f3e5eb; line-height: 1.8; }
-        .cs-highlight-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        .cs-highlight-item {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          color: white;
-          font-size: 14px;
-          font-weight: 650;
-        }
-        .cs-highlight-item svg { color: #f4c76f; flex-shrink: 0; }
-        .cs-career-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-        .cs-career {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          padding: 19px;
-          background: white;
-          border: 1px solid #eee5e8;
-          border-radius: 7px;
-          font-weight: 700;
-          color: #493640;
-        }
-        .cs-career svg { color: var(--cs-maroon); flex-shrink: 0; }
-        .cs-cta {
-          padding: 65px 20px;
-          color: white;
-          text-align: center;
-          background: var(--cs-dark);
-        }
-        .cs-cta h2 { margin: 0 0 13px; font-size: clamp(28px, 4vw, 42px); }
-        .cs-cta p { max-width: 650px; margin: 0 auto 25px; color: #e4d9de; line-height: 1.8; }
-        @media(max-width: 850px) {
-          .cs-card-grid { grid-template-columns: repeat(2, 1fr); }
-          .cs-about-grid { gap: 35px; }
-          .cs-highlight { grid-template-columns: 1fr; }
-        }
-        @media(max-width: 600px) {
-          .cs-container { width: min(100% - 30px, 1160px); }
-          .cs-hero { min-height: 530px; }
-          .cs-hero-content { padding: 70px 0; }
-          .cs-hero p { font-size: 15px; }
-          .cs-section { padding: 58px 0; }
-          .cs-about-grid { grid-template-columns: 1fr; }
-          .cs-about-image img { height: 280px; }
-          .cs-image-label { right: 8px; }
-          .cs-card-grid, .cs-career-grid { grid-template-columns: 1fr; }
-          .cs-highlight { padding: 28px 22px; }
-          .cs-highlight-list { grid-template-columns: 1fr; }
-          .cs-actions .cs-btn { width: 100%; }
-        }
-      `}</style>
-
+      {/* HERO */}
       <section className="cs-hero">
-        <div className="cs-container">
-          <div className="cs-hero-content">
-            <span className="cs-eyebrow">
-              DD College · Academic Department
-            </span>
-            <h1>
-              Department of <span>Computer Science</span>
-            </h1>
-            <p>
-              Discover the world of computing, programming and digital
-              innovation. Develop technical knowledge, practical skills and
-              problem-solving abilities for a technology-driven future.
-            </p>
-            <div className="cs-actions">
-              <Link
-                href="/contact?course=Computer%20Science#contact-form"
-                className="cs-btn cs-btn-primary"
-              >
-                Admission Enquiry <ArrowUpRight size={18} />
-              </Link>
-              <a
-                href="#about-department"
-                className="cs-btn cs-btn-outline"
-              >
-                Explore Department <ArrowRight size={18} />
-              </a>
-            </div>
+        <div className="cs-hero-overlay" />
+
+        <div className="cs-container cs-hero-content">
+          <span className="cs-eyebrow">
+            DD COLLEGE | ACADEMIC DEPARTMENTS
+          </span>
+
+          <h1>
+            SCHOOL OF
+            <span> COMPUTER SCIENCE</span>
+          </h1>
+
+          <p>
+            Building digital skills, programming knowledge and
+            innovative thinking to prepare students for the
+            evolving world of technology.
+          </p>
+
+          <div className="cs-hero-actions">
+            <Link
+              href="/contact?course=Computer%20Science#contact-form"
+              className="cs-btn cs-btn-primary"
+            >
+              Admission Enquiry <ArrowUpRight size={18} />
+            </Link>
+
+            <a href="#cs-about" className="cs-btn cs-btn-outline">
+              Explore Department <ArrowRight size={18} />
+            </a>
+          </div>
+
+          <div className="cs-hero-note">
+            <Code2 size={22} />
+            <span>INNOVATION • TECHNOLOGY • DEVELOPMENT</span>
           </div>
         </div>
       </section>
 
+      {/* BREADCRUMB */}
       <div className="cs-breadcrumb">
         <div className="cs-container">
-          <Link href="/">Home</Link> / Departments / Computer Science
+          <Link href="/">Home</Link>
+          <span>/</span>
+          <span>Departments</span>
+          <span>/</span>
+          <strong>Computer Science</strong>
         </div>
       </div>
 
-      <section className="cs-section" id="about-department">
+      {/* ABOUT */}
+      <section className="cs-section" id="cs-about">
         <div className="cs-container cs-about-grid">
           <div className="cs-about-image">
             <img
-              src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000&q=85"
-              alt="Students learning computer science"
+              src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1100&q=85"
+              alt="Students working together on computer technology"
             />
-            <div className="cs-image-label">
-              Learn · Create · Innovate
+
+            <div className="cs-image-card">
+              <Laptop size={30} />
+              <div>
+                <strong>Technology & Innovation</strong>
+                <span>Learning Through Practical Skills</span>
+              </div>
             </div>
           </div>
 
-          <div className="cs-about-text">
-            <span className="cs-kicker">About the Department</span>
-            <h2>Building Knowledge for a Digital World</h2>
+          <div className="cs-about-content">
+            <span className="cs-label">ABOUT THE DEPARTMENT</span>
+
+            <h2>
+              Empowering Students Through
+              <span> Computer Science</span>
+            </h2>
+
             <p>
-              The Department of Computer Science focuses on developing
-              understanding of computers, software, programming and modern
-              information technologies. Students are encouraged to explore
-              concepts through practical activities, projects and collaborative
-              learning.
+              Computer Science plays an important role in today's
+              digital world. It provides students with knowledge
+              of computing systems, programming, software,
+              databases and modern information technologies.
             </p>
+
             <p>
-              Our learning approach aims to strengthen logical thinking,
-              technical confidence, creativity and the ability to solve
-              real-world problems using technology.
+              The School of Computer Science at DD College aims
+              to develop technical understanding, logical
+              reasoning, creativity and problem-solving abilities
+              through academic learning and practical exposure.
             </p>
+
             <div className="cs-check-list">
-              {[
-                "Foundation in computing and programming concepts",
-                "Practical and project-based learning",
-                "Problem-solving and analytical thinking",
-                "Awareness of emerging technologies",
-              ].map((item) => (
-                <div className="cs-check" key={item}>
-                  <CheckCircle2 size={19} /> {item}
-                </div>
-              ))}
+              <div>
+                <CheckCircle2 />
+                Programming and coding skills
+              </div>
+              <div>
+                <CheckCircle2 />
+                Practical computer knowledge
+              </div>
+              <div>
+                <CheckCircle2 />
+                Logical and analytical thinking
+              </div>
+              <div>
+                <CheckCircle2 />
+                Digital and technical awareness
+              </div>
             </div>
+
+            <Link
+              href="/contact?course=Computer%20Science#contact-form"
+              className="cs-text-link"
+            >
+              Connect With Us <ArrowRight size={18} />
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="cs-section cs-section-soft">
+      {/* SUBJECT AREAS */}
+      <section className="cs-section cs-subjects">
         <div className="cs-container">
           <div className="cs-heading">
-            <span className="cs-kicker">Academic Focus</span>
-            <h2>Explore the World of Computer Science</h2>
+            <span className="cs-label">
+              AREAS OF COMPUTER SCIENCE
+            </span>
+
+            <h2>
+              Explore the World of <span>Technology</span>
+            </h2>
+
             <p>
-              Develop a foundation in important computing areas and understand
-              how technology is used in today&apos;s digital environment.
+              Develop knowledge of computing concepts and
+              technologies that support modern digital
+              applications and industries.
             </p>
           </div>
 
-          <div className="cs-card-grid">
-            {learningAreas.map((area) => {
-              const Icon = area.icon;
+          <div className="cs-subject-grid">
+            {subjects.map((item, index) => {
+              const Icon = item.icon;
+
               return (
-                <article className="cs-card" key={area.title}>
-                  <div className="cs-icon">
-                    <Icon size={26} />
+                <article className="cs-subject-card" key={item.title}>
+                  <div className="cs-subject-icon">
+                    <Icon size={30} />
                   </div>
-                  <h3>{area.title}</h3>
-                  <p>{area.description}</p>
+
+                  <span className="cs-number">
+                    0{index + 1}
+                  </span>
+
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
                 </article>
               );
             })}
@@ -407,112 +260,208 @@ export default function ComputerSciencePage() {
         </div>
       </section>
 
+      {/* LEARNING */}
       <section className="cs-section">
-        <div className="cs-container">
-          <div className="cs-highlight">
-            <div>
-              <span className="cs-eyebrow">Learning Experience</span>
-              <h2>Skills That Go Beyond the Classroom</h2>
-              <p>
-                Build a strong learning foundation through practical
-                exploration, teamwork and an understanding of real-world
-                technology applications.
-              </p>
-            </div>
-            <div className="cs-highlight-list">
-              {[
-                "Programming Fundamentals",
-                "Logical Problem Solving",
-                "Project-Based Learning",
-                "Digital Literacy",
-                "Technical Communication",
-                "Team Collaboration",
-              ].map((item) => (
-                <div className="cs-highlight-item" key={item}>
-                  <CheckCircle2 size={19} /> {item}
+        <div className="cs-container cs-learning-grid">
+          <div className="cs-learning-content">
+            <span className="cs-label">ACADEMIC LEARNING</span>
+
+            <h2>
+              Learn. Create.
+              <span> Innovate with Technology.</span>
+            </h2>
+
+            <p>
+              Our learning approach focuses on developing
+              computer knowledge through theoretical concepts,
+              practical exercises, project-based learning and
+              exposure to modern technology.
+            </p>
+
+            <div className="cs-learning-list">
+              {learningAreas.map((item) => (
+                <div key={item}>
+                  <CheckCircle2 size={19} />
+                  <span>{item}</span>
                 </div>
               ))}
             </div>
           </div>
+
+          <div className="cs-learning-image">
+            <img
+              src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1100&q=85"
+              alt="Computer science students learning technology"
+            />
+          </div>
         </div>
       </section>
 
-      <section className="cs-section cs-section-soft">
+      {/* HEAD OF DEPARTMENT */}
+      <section className="cs-section cs-hod-section">
         <div className="cs-container">
           <div className="cs-heading">
-            <span className="cs-kicker">Future Opportunities</span>
-            <h2>Career Pathways in Technology</h2>
+            <span className="cs-label">OUR FACULTY</span>
+
+            <h2>
+              Meet the <span>Head of Department</span>
+            </h2>
+
             <p>
-              Computer science knowledge can provide a foundation for
-              exploring a variety of technology-related career paths.
-              Opportunities depend on qualifications, skills and experience.
+              Academic guidance and leadership for technical
+              learning, innovation and student development.
             </p>
           </div>
 
-          <div className="cs-career-grid">
-            {careerOptions.map((career) => (
-              <div className="cs-career" key={career}>
-                <BriefcaseBusiness size={20} />
-                {career}
+          <article className="cs-hod-card">
+            <div className="cs-hod-photo-wrap">
+              <img
+                src="/images/faculty/computer-science-hod.jpg"
+                alt="Head of Department of Computer Science"
+                className="cs-hod-photo"
+              />
+            </div>
+
+            <div className="cs-hod-content">
+              <span className="cs-hod-tag">
+                HEAD OF DEPARTMENT
+              </span>
+
+              <h3>HOD Name</h3>
+
+              <p className="cs-hod-qualification">
+                Qualification / Designation
+              </p>
+
+              <p>
+                The Head of Department provides academic
+                guidance and encourages students to develop
+                technical knowledge, programming abilities,
+                practical skills and innovative thinking.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* PRACTICAL LEARNING */}
+      <section className="cs-section cs-practical">
+        <div className="cs-container">
+          <div className="cs-heading">
+            <span className="cs-label">
+              BEYOND THE CLASSROOM
+            </span>
+
+            <h2>
+              Practical Learning & <span>Technical Activities</span>
+            </h2>
+
+            <p>
+              Activities and practical experiences help
+              students apply their knowledge and explore
+              real-world technology challenges.
+            </p>
+          </div>
+
+          <div className="cs-activity-grid">
+            {activities.map((item, index) => (
+              <div className="cs-activity-item" key={item}>
+                <span className="cs-activity-count">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+
+                <Code2 size={21} />
+                <strong>{item}</strong>
               </div>
             ))}
           </div>
         </div>
       </section>
 
+      {/* TECHNOLOGY VALUES */}
       <section className="cs-section">
-        <div className="cs-container">
-          <div className="cs-heading">
-            <span className="cs-kicker">Our Approach</span>
-            <h2>Learn with Curiosity and Confidence</h2>
+        <div className="cs-container cs-values-grid">
+          <div className="cs-value-card">
+            <Terminal size={34} />
+            <h3>Technical Skills</h3>
             <p>
-              We encourage students to stay curious, explore new ideas and
-              develop the confidence to adapt to a continuously changing
-              technological environment.
+              Build programming knowledge, computational
+              thinking and practical problem-solving abilities.
             </p>
           </div>
-          <div className="cs-card-grid">
-            <article className="cs-card">
-              <div className="cs-icon"><Laptop size={26} /></div>
-              <h3>Practical Understanding</h3>
-              <p>
-                Connect classroom concepts with practical computing activities
-                and exercises.
-              </p>
-            </article>
-            <article className="cs-card">
-              <div className="cs-icon"><Monitor size={26} /></div>
-              <h3>Digital Skills</h3>
-              <p>
-                Build confidence in using digital tools and understanding
-                modern technologies.
-              </p>
-            </article>
-            <article className="cs-card">
-              <div className="cs-icon"><Cpu size={26} /></div>
-              <h3>Innovation Mindset</h3>
-              <p>
-                Develop curiosity, creativity and an interest in emerging
-                computing trends.
-              </p>
-            </article>
+
+          <div className="cs-value-card">
+            <Lightbulb size={34} />
+            <h3>Innovation & Creativity</h3>
+            <p>
+              Encourage creative thinking and explore
+              technology-based ideas and solutions.
+            </p>
+          </div>
+
+          <div className="cs-value-card">
+            <GraduationCap size={34} />
+            <h3>Career Development</h3>
+            <p>
+              Develop academic and technical foundations
+              for further education and professional growth.
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="cs-cta">
+      {/* CAREERS */}
+      <section className="cs-section cs-careers">
         <div className="cs-container">
-          <GraduationCap size={38} color="#efc36f" />
-          <h2>Start Your Journey in Computer Science</h2>
-          <p>
-            Interested in learning about computing and technology? Contact DD
-            College for information about available programmes and admissions.
-          </p>
+          <div className="cs-heading">
+            <span className="cs-label">
+              FUTURE OPPORTUNITIES
+            </span>
+
+            <h2>
+              Build Your Future in <span>Technology</span>
+            </h2>
+
+            <p>
+              Depending on the programme, skills, experience
+              and eligibility, students may explore career
+              opportunities across the technology sector.
+            </p>
+          </div>
+
+          <div className="cs-career-grid">
+            {careers.map((career) => (
+              <div className="cs-career-item" key={career}>
+                <BriefcaseBusiness size={22} />
+                <strong>{career}</strong>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="cs-cta">
+        <div className="cs-container cs-cta-content">
+          <div>
+            <span>YOUR JOURNEY STARTS HERE</span>
+
+            <h2>
+              Turn Your Interest in Technology into Skills.
+            </h2>
+
+            <p>
+              Contact DD College to learn more about Computer
+              Science programmes, admission details and
+              academic opportunities.
+            </p>
+          </div>
+
           <Link
             href="/contact?course=Computer%20Science#contact-form"
             className="cs-btn cs-btn-primary"
           >
-            Admission Enquiry <ArrowUpRight size={18} />
+            Admission Enquiry <ArrowUpRight size={19} />
           </Link>
         </div>
       </section>
