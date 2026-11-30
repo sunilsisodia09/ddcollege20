@@ -1,468 +1,1165 @@
 
+/* =========================================
+   DD COLLEGE - FEE STRUCTURE PAGE
+   Modern Responsive UI/UX
+   ========================================= */
+
+:root {
+  --fee-primary: #4f7d52;
+  --fee-primary-dark: #315b3a;
+  --fee-primary-light: #79ad78;
+  --fee-gold: #f4c542;
+  --fee-gold-dark: #d5a91e;
+  --fee-bg: #f8fbf6;
+  --fee-white: #ffffff;
+  --fee-text: #263328;
+  --fee-muted: #687568;
+  --fee-border: #dce8dc;
+  --fee-light: #edf6ec;
+  --fee-shadow: 0 12px 35px rgba(49, 91, 58, 0.08);
+}
+
+/* =========================================
+   GLOBAL
+   ========================================= */
+
 .fee-page {
-  --fee-maroon: #8b0929;
-  --fee-dark: #520719;
-  --fee-gold: #fdbb24;
-  --fee-cream: #fbf8f2;
-  color: #29232a;
-  background: #fff;
+  width: 100%;
   overflow: hidden;
+  background: var(--fee-white);
+  color: var(--fee-text);
+  font-family: inherit;
 }
 
 .fee-container {
-  width: min(1180px, calc(100% - 40px));
+  width: min(1200px, calc(100% - 48px));
   margin: 0 auto;
 }
 
-/* Hero */
+.fee-page a {
+  text-decoration: none;
+}
+
+.fee-page button,
+.fee-page a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================
+   HERO SECTION
+   ========================================= */
 
 .fee-hero {
-  min-height: 360px;
   position: relative;
+  min-height: 390px;
   display: flex;
   align-items: center;
+  overflow: hidden;
   background:
-    linear-gradient(90deg, rgba(49, 4, 17, .94), rgba(94, 8, 35, .78)),
-    url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1800&q=85")
-      center/cover no-repeat;
+    linear-gradient(
+      110deg,
+      rgba(38, 76, 43, 0.97),
+      rgba(79, 125, 82, 0.92),
+      rgba(121, 173, 120, 0.84)
+    ),
+    url("/images/campus/college-bg.jpg") center/cover no-repeat;
+}
+
+.fee-hero::before {
+  content: "";
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  right: 7%;
+  top: -210px;
+  border: 1px solid rgba(244, 197, 66, 0.22);
+  border-radius: 50%;
+}
+
+.fee-hero::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  right: 13%;
+  bottom: -190px;
+  border: 1px solid rgba(244, 197, 66, 0.24);
+  border-radius: 50%;
 }
 
 .fee-hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(120deg, transparent, rgba(253, 187, 36, .10));
+  background: linear-gradient(
+    90deg,
+    rgba(38, 76, 43, 0.24),
+    transparent
+  );
 }
 
 .fee-hero-content {
   position: relative;
-  z-index: 1;
-  color: #fff;
-  padding-top: 55px;
-  padding-bottom: 55px;
+  z-index: 2;
+  padding-top: 75px;
+  padding-bottom: 75px;
+  animation: feeFadeUp 0.8s ease both;
 }
 
-.fee-eyebrow,
-.fee-section-label {
-  display: inline-block;
+.fee-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: var(--fee-gold);
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
+  margin-bottom: 19px;
+}
+
+.fee-eyebrow::before {
+  content: "";
+  width: 34px;
+  height: 2px;
+  background: var(--fee-gold);
 }
 
 .fee-hero h1 {
-  font-size: clamp(38px, 6vw, 65px);
+  color: var(--fee-white);
+  font-size: clamp(40px, 5vw, 66px);
   line-height: 1.1;
-  margin: 16px 0;
   font-weight: 800;
+  letter-spacing: -1.5px;
+  margin: 0 0 18px;
 }
 
 .fee-hero-content > p {
   max-width: 610px;
+  color: rgba(255, 255, 255, 0.83);
   font-size: 16px;
   line-height: 1.8;
-  color: rgba(255,255,255,.85);
+  margin: 0;
 }
 
 .fee-breadcrumb {
   display: flex;
-  gap: 12px;
   align-items: center;
-  margin-top: 25px;
+  gap: 12px;
+  margin-top: 29px;
+  color: rgba(255, 255, 255, 0.7);
   font-size: 13px;
-  color: #fff;
+  font-weight: 600;
 }
 
 .fee-breadcrumb a {
   color: var(--fee-gold);
-  text-decoration: none;
+  transition: color 0.3s ease;
 }
 
-/* Intro */
+.fee-breadcrumb a:hover {
+  color: var(--fee-white);
+}
+
+.fee-breadcrumb span:nth-child(2) {
+  color: var(--fee-gold);
+}
+
+/* =========================================
+   INTRO SECTION
+   ========================================= */
 
 .fee-intro {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 27px;
   padding-top: 75px;
-  padding-bottom: 45px;
+  padding-bottom: 35px;
 }
 
-.fee-intro-icon,
-.fee-category-icon {
-  width: 70px;
-  height: 70px;
+.fee-intro-icon {
   flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 18px;
-  color: var(--fee-maroon);
-  background: #fff0d0;
+  width: 76px;
+  height: 76px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--fee-white);
+  background: linear-gradient(
+    135deg,
+    var(--fee-primary),
+    var(--fee-primary-light)
+  );
+  border-radius: 19px;
+  box-shadow: 0 10px 24px rgba(79, 125, 82, 0.2);
 }
 
-.fee-intro h2,
-.fee-heading h2 {
-  font-size: clamp(25px, 4vw, 36px);
-  color: var(--fee-dark);
-  margin: 9px 0;
+.fee-section-label {
+  display: inline-block;
+  color: var(--fee-primary);
+  font-size: 11px;
   font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 11px;
 }
 
-.fee-intro p,
-.fee-heading > p {
-  color: #777;
+.fee-intro h2 {
+  color: var(--fee-text);
+  font-size: clamp(25px, 3vw, 35px);
+  line-height: 1.25;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.fee-intro p {
+  max-width: 800px;
+  color: var(--fee-muted);
+  font-size: 15px;
   line-height: 1.8;
-  max-width: 750px;
-  font-size: 14px;
+  margin: 0;
 }
 
-/* Highlights */
+/* =========================================
+   HIGHLIGHT CARDS
+   ========================================= */
 
 .fee-highlights {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
+  padding-top: 25px;
   padding-bottom: 75px;
 }
 
 .fee-highlight-card {
+  min-height: 112px;
   display: flex;
   align-items: center;
-  gap: 17px;
+  gap: 18px;
   padding: 24px;
-  background: var(--fee-cream);
-  border: 1px solid #f0e8df;
-  border-radius: 13px;
-  color: var(--fee-maroon);
-  transition: .3s ease;
+  background: var(--fee-white);
+  border: 1px solid var(--fee-border);
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(49, 91, 58, 0.035);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
 }
 
 .fee-highlight-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--fee-gold);
-  box-shadow: 0 12px 30px rgba(60, 10, 25, .08);
+  transform: translateY(-6px);
+  border-color: rgba(79, 125, 82, 0.3);
+  box-shadow: var(--fee-shadow);
+}
+
+.fee-highlight-card > svg {
+  flex-shrink: 0;
+  color: var(--fee-primary);
+  padding: 5px;
+  width: 48px;
+  height: 48px;
+  background: var(--fee-light);
+  border-radius: 12px;
 }
 
 .fee-highlight-card h3 {
-  color: #35232a;
+  color: var(--fee-text);
   font-size: 15px;
-  margin: 0 0 6px;
+  font-weight: 800;
+  margin: 0 0 7px;
 }
 
 .fee-highlight-card p {
-  color: #777;
+  color: var(--fee-muted);
   font-size: 12px;
+  line-height: 1.6;
   margin: 0;
 }
 
-/* Courses */
+/* =========================================
+   COURSES SECTION
+   ========================================= */
 
 .fee-courses-section {
-  padding: 80px 0;
-  background: #faf8f5;
+  padding: 85px 0 90px;
+  background: var(--fee-bg);
 }
 
 .fee-heading {
   text-align: center;
-  margin-bottom: 45px;
+  max-width: 700px;
+  margin: 0 auto 55px;
 }
 
-.fee-heading > p {
-  margin: 10px auto;
+.fee-heading .fee-section-label {
+  margin-bottom: 12px;
 }
+
+.fee-heading h2 {
+  color: var(--fee-text);
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.2;
+  font-weight: 800;
+  margin: 0 0 16px;
+  letter-spacing: -0.8px;
+}
+
+.fee-heading p {
+  color: var(--fee-muted);
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* =========================================
+   CATEGORY CARDS
+   ========================================= */
 
 .fee-category-list {
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 32px;
 }
 
 .fee-category {
-  background: #fff;
-  border-radius: 15px;
+  background: var(--fee-white);
+  border: 1px solid var(--fee-border);
+  border-radius: 17px;
   overflow: hidden;
-  border: 1px solid #eee5dc;
-  box-shadow: 0 7px 25px rgba(50, 10, 20, .04);
+  box-shadow: 0 7px 25px rgba(49, 91, 58, 0.045);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+  animation: feeFadeUp 0.7s ease both;
+}
+
+.fee-category:hover {
+  box-shadow: var(--fee-shadow);
 }
 
 .fee-category-heading {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 26px 30px;
-  border-bottom: 1px solid #f1ece7;
+  gap: 18px;
+  padding: 25px 28px;
+  background: linear-gradient(
+    100deg,
+    #f6fbf4,
+    #ffffff
+  );
+  border-bottom: 1px solid var(--fee-border);
+}
+
+.fee-category-icon {
+  flex-shrink: 0;
+  width: 53px;
+  height: 53px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fee-white);
+  background: var(--fee-primary);
+  border-radius: 14px;
+  box-shadow: 0 5px 14px rgba(79, 125, 82, 0.16);
 }
 
 .fee-category-heading > div:last-child > span {
-  color: var(--fee-maroon);
+  display: inline-block;
+  color: var(--fee-gold-dark);
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  margin-bottom: 4px;
 }
 
 .fee-category-heading h3 {
-  margin: 4px 0;
-  font-size: 21px;
-  color: var(--fee-dark);
+  color: var(--fee-primary);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 0 0 5px;
 }
 
 .fee-category-heading p {
+  color: var(--fee-muted);
+  font-size: 12px;
   margin: 0;
-  color: #888;
-  font-size: 13px;
 }
+
+/* =========================================
+   FEE TABLE
+   ========================================= */
 
 .fee-table-wrapper {
   width: 100%;
   overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--fee-primary) #eaf3e8;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fee-table-wrapper::-webkit-scrollbar {
+  height: 7px;
+}
+
+.fee-table-wrapper::-webkit-scrollbar-track {
+  background: #eaf3e8;
+}
+
+.fee-table-wrapper::-webkit-scrollbar-thumb {
+  background: var(--fee-primary);
+  border-radius: 10px;
 }
 
 .fee-table {
   width: 100%;
+  min-width: 800px;
   border-collapse: collapse;
-  min-width: 580px;
-  text-align: left;
+  text-align: center;
+  font-size: 13px;
+}
+
+.fee-table thead {
+  background: var(--fee-primary);
 }
 
 .fee-table th {
-  background: #fffaf1;
-  color: var(--fee-dark);
-  padding: 17px 25px;
+  padding: 17px 13px;
+  color: var(--fee-white);
   font-size: 12px;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .5px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  border-right: 1px solid rgba(255, 255, 255, 0.13);
 }
 
-.fee-table td {
-  padding: 19px 25px;
-  border-top: 1px solid #f1eeeb;
-  color: #777;
-  font-size: 13px;
+.fee-table th:first-child {
+  text-align: left;
+  padding-left: 28px;
+  min-width: 300px;
+}
+
+.fee-table th:last-child {
+  border-right: none;
 }
 
 .fee-table tbody tr {
-  transition: background .25s ease;
+  border-bottom: 1px solid #e8f0e6;
+  transition: background 0.25s ease;
+}
+
+.fee-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.fee-table tbody tr:nth-child(even) {
+  background: #f8fbf6;
 }
 
 .fee-table tbody tr:hover {
-  background: #fffaf4;
+  background: #edf6ec;
 }
 
-.fee-table .fee-course-name {
-  color: #35232a;
-  font-weight: 700;
+.fee-table td {
+  padding: 16px 12px;
+  color: var(--fee-muted);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  border-right: 1px solid #edf5eb;
 }
 
-.fee-contact-label {
-  display: inline-block;
-  padding: 7px 12px;
-  background: #fff1d5;
-  color: #805000;
-  border-radius: 5px;
-  font-weight: 700;
-  font-size: 12px;
+.fee-table td:first-child {
+  text-align: left;
+  padding-left: 28px;
 }
 
-/* Important note */
+.fee-table td:last-child {
+  border-right: none;
+}
+
+.fee-course-name {
+  color: var(--fee-text) !important;
+  font-size: 13px !important;
+  font-weight: 750 !important;
+}
+
+.fee-amount {
+  color: var(--fee-primary) !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+
+.fee-not-applicable {
+  color: #aab5a8 !important;
+  font-weight: 500 !important;
+}
+
+/* =========================================
+   IMPORTANT FEE NOTE
+   ========================================= */
 
 .fee-note {
   display: flex;
-  gap: 18px;
   align-items: flex-start;
-  padding: 25px;
-  margin-top: 35px;
-  background: #fff5df;
-  border-left: 4px solid var(--fee-gold);
-  border-radius: 8px;
-  color: var(--fee-maroon);
+  gap: 18px;
+  margin-top: 45px;
+  padding: 27px 30px;
+  background: #fff9df;
+  border: 1px solid #e5edc8;
+  border-left: 5px solid var(--fee-gold);
+  border-radius: 12px;
+}
+
+.fee-note > svg {
+  flex-shrink: 0;
+  color: var(--fee-primary);
+  margin-top: 3px;
 }
 
 .fee-note h3 {
-  margin: 0 0 8px;
-  color: var(--fee-dark);
-  font-size: 16px;
+  color: var(--fee-text);
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0 0 12px;
 }
 
-.fee-note p {
+.fee-note ul {
+  padding-left: 18px;
   margin: 0;
-  color: #725f50;
+}
+
+.fee-note li {
+  color: #586653;
   font-size: 13px;
   line-height: 1.8;
+  padding-left: 4px;
+  margin-bottom: 5px;
 }
 
-/* CTA */
-
-.fee-cta-section {
-  background: linear-gradient(110deg, #68071f, #940d35);
-  padding: 65px 0;
+.fee-note li:last-child {
+  margin-bottom: 0;
 }
 
-.fee-cta {
+.fee-note li::marker {
+  color: var(--fee-gold-dark);
+}
+
+/* =========================================
+   PDF DOWNLOAD SECTION
+   ========================================= */
+
+.fee-download-section {
   display: flex;
   align-items: center;
-  gap: 25px;
-  color: #fff;
+  gap: 22px;
+  margin-top: 35px;
+  padding: 27px 30px;
+  background: var(--fee-white);
+  border: 1px solid var(--fee-border);
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(49, 91, 58, 0.035);
 }
 
-.fee-cta-icon {
-  width: 85px;
-  height: 85px;
-  display: grid;
+.fee-download-icon {
   flex-shrink: 0;
-  place-items: center;
-  background: rgba(255,255,255,.12);
-  color: var(--fee-gold);
-  border-radius: 20px;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fee-primary);
+  background: var(--fee-light);
+  border-radius: 14px;
 }
 
-.fee-cta-content {
+.fee-download-content {
   flex: 1;
 }
 
-.fee-cta-content > span {
-  color: var(--fee-gold);
-  font-size: 11px;
+.fee-download-content h3 {
+  color: var(--fee-text);
+  font-size: 17px;
   font-weight: 800;
-  letter-spacing: 2px;
+  margin: 0 0 7px;
 }
 
-.fee-cta-content h2 {
-  font-size: 27px;
-  margin: 9px 0;
-}
-
-.fee-cta-content p {
-  color: rgba(255,255,255,.8);
+.fee-download-content p {
+  color: var(--fee-muted);
   font-size: 13px;
   line-height: 1.7;
   margin: 0;
 }
 
+.fee-download-btn {
+  flex-shrink: 0;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  color: var(--fee-white);
+  background: var(--fee-primary);
+  border: 1px solid var(--fee-primary);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.fee-download-btn:hover {
+  color: var(--fee-white);
+  background: var(--fee-primary-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(79, 125, 82, 0.2);
+}
+
+/* =========================================
+   ADMISSION CTA
+   ========================================= */
+
+.fee-cta-section {
+  padding: 75px 0;
+  background: var(--fee-white);
+}
+
+.fee-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 45px;
+  background: linear-gradient(
+    115deg,
+    #315b3a,
+    #4f7d52 65%,
+    #79ad78
+  );
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(49, 91, 58, 0.18);
+}
+
+.fee-cta::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  top: -140px;
+  right: 12%;
+  border: 1px solid rgba(244, 197, 66, 0.22);
+  border-radius: 50%;
+}
+
+.fee-cta::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  bottom: -120px;
+  right: 5%;
+  border: 1px solid rgba(244, 197, 66, 0.22);
+  border-radius: 50%;
+}
+
+.fee-cta-icon {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fee-gold);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(244, 197, 66, 0.35);
+  border-radius: 18px;
+}
+
+.fee-cta-content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+.fee-cta-content > span {
+  display: inline-block;
+  color: var(--fee-gold);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.fee-cta-content h2 {
+  color: var(--fee-white);
+  font-size: clamp(23px, 3vw, 31px);
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.fee-cta-content p {
+  max-width: 540px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
 .fee-cta-actions {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  min-width: 160px;
+  min-width: 155px;
 }
 
 .fee-primary-btn,
 .fee-secondary-btn {
-  display: flex;
+  min-height: 47px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 14px 20px;
-  border-radius: 7px;
-  text-decoration: none;
+  gap: 9px;
+  padding: 12px 18px;
+  border-radius: 8px;
   font-size: 13px;
   font-weight: 800;
-  transition: .3s ease;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
 }
 
 .fee-primary-btn {
-  color: #3d2510;
+  color: var(--fee-primary-dark);
   background: var(--fee-gold);
+  border: 1px solid var(--fee-gold);
 }
 
 .fee-primary-btn:hover {
-  background: #fff;
+  color: var(--fee-primary-dark);
+  background: #ffda68;
   transform: translateY(-3px);
 }
 
 .fee-secondary-btn {
-  color: #fff;
-  border: 1px solid rgba(255,255,255,.45);
+  color: var(--fee-white);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.45);
 }
 
 .fee-secondary-btn:hover {
-  background: rgba(255,255,255,.12);
+  color: var(--fee-primary);
+  background: var(--fee-white);
+  transform: translateY(-3px);
 }
 
-/* Responsive */
+/* =========================================
+   ANIMATIONS
+   ========================================= */
 
-@media (max-width: 768px) {
+@keyframes feeFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+   ========================================= */
+
+@media (max-width: 992px) {
   .fee-container {
-    width: min(100% - 30px, 600px);
+    width: min(100% - 40px, 900px);
   }
 
   .fee-hero {
-    min-height: 310px;
-  }
-
-  .fee-intro {
-    align-items: flex-start;
-    padding-top: 50px;
-  }
-
-  .fee-intro-icon {
-    width: 55px;
-    height: 55px;
+    min-height: 350px;
   }
 
   .fee-highlights {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding-bottom: 50px;
+    grid-template-columns: repeat(2, 1fr);
+    padding-bottom: 55px;
+  }
+
+  .fee-highlight-card:last-child {
+    grid-column: 1 / -1;
   }
 
   .fee-courses-section {
-    padding: 55px 0;
-  }
-
-  .fee-category-heading {
-    padding: 20px;
-  }
-
-  .fee-category-icon {
-    width: 55px;
-    height: 55px;
-  }
-
-  .fee-category-heading h3 {
-    font-size: 17px;
-  }
-
-  .fee-table th,
-  .fee-table td {
-    padding: 15px;
+    padding: 65px 0;
   }
 
   .fee-cta {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 35px;
+  }
+
+  .fee-cta-content {
+    flex-basis: calc(100% - 110px);
   }
 
   .fee-cta-actions {
-    flex-direction: row;
-    flex-wrap: wrap;
     width: 100%;
+    flex-direction: row;
+  }
+
+  .fee-primary-btn,
+  .fee-secondary-btn {
+    flex: 1;
   }
 }
 
-@media (max-width: 480px) {
-  .fee-hero h1 {
-    font-size: 39px;
+/* =========================================
+   MOBILE RESPONSIVE
+   ========================================= */
+
+@media (max-width: 600px) {
+  .fee-container {
+    width: calc(100% - 30px);
   }
 
+  /* Hero */
+
+  .fee-hero {
+    min-height: 315px;
+  }
+
+  .fee-hero-content {
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+
+  .fee-eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .fee-hero h1 {
+    font-size: 39px;
+    letter-spacing: -1px;
+  }
+
+  .fee-hero-content > p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .fee-breadcrumb {
+    margin-top: 22px;
+    font-size: 12px;
+  }
+
+  /* Intro */
+
   .fee-intro {
-    gap: 14px;
+    align-items: flex-start;
+    gap: 15px;
+    padding-top: 48px;
+    padding-bottom: 25px;
+  }
+
+  .fee-intro-icon {
+    width: 53px;
+    height: 53px;
+    border-radius: 13px;
+  }
+
+  .fee-intro-icon svg {
+    width: 24px;
   }
 
   .fee-intro h2 {
     font-size: 23px;
   }
 
+  .fee-intro p {
+    font-size: 12px;
+  }
+
+  .fee-section-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  /* Highlights */
+
+  .fee-highlights {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding-top: 15px;
+    padding-bottom: 48px;
+  }
+
+  .fee-highlight-card,
+  .fee-highlight-card:last-child {
+    grid-column: auto;
+    min-height: 88px;
+    padding: 17px;
+  }
+
+  .fee-highlight-card > svg {
+    width: 42px;
+    height: 42px;
+  }
+
+  .fee-highlight-card h3 {
+    font-size: 14px;
+  }
+
+  .fee-highlight-card p {
+    font-size: 11px;
+  }
+
+  /* Course heading */
+
+  .fee-courses-section {
+    padding: 52px 0;
+  }
+
+  .fee-heading {
+    margin-bottom: 35px;
+  }
+
+  .fee-heading h2 {
+    font-size: 27px;
+  }
+
+  .fee-heading p {
+    font-size: 13px;
+  }
+
+  /* Categories */
+
+  .fee-category-list {
+    gap: 23px;
+  }
+
+  .fee-category {
+    border-radius: 12px;
+  }
+
+  .fee-category-heading {
+    gap: 13px;
+    padding: 19px 16px;
+  }
+
+  .fee-category-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+  }
+
+  .fee-category-icon svg {
+    width: 21px;
+  }
+
+  .fee-category-heading h3 {
+    font-size: 16px;
+  }
+
+  .fee-category-heading p {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  /* Horizontal scrolling fee table */
+
+  .fee-table {
+    min-width: 750px;
+    font-size: 12px;
+  }
+
+  .fee-table th {
+    padding: 14px 10px;
+    font-size: 11px;
+  }
+
+  .fee-table th:first-child {
+    min-width: 260px;
+    padding-left: 16px;
+  }
+
+  .fee-table td {
+    padding: 14px 10px;
+    font-size: 12px;
+  }
+
+  .fee-table td:first-child {
+    padding-left: 16px;
+  }
+
+  .fee-course-name {
+    font-size: 12px !important;
+  }
+
+  .fee-amount {
+    font-size: 12px !important;
+  }
+
+  /* Fee note */
+
   .fee-note {
-    padding: 18px;
+    gap: 12px;
+    margin-top: 27px;
+    padding: 20px 15px;
+  }
+
+  .fee-note > svg {
+    width: 20px;
+  }
+
+  .fee-note h3 {
+    font-size: 15px;
+  }
+
+  .fee-note li {
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  /* Download */
+
+  .fee-download-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 23px;
+    padding: 21px;
+  }
+
+  .fee-download-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .fee-download-icon svg {
+    width: 25px;
+  }
+
+  .fee-download-content h3 {
+    font-size: 16px;
+  }
+
+  .fee-download-content p {
+    font-size: 12px;
+  }
+
+  .fee-download-btn {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  /* CTA */
+
+  .fee-cta-section {
+    padding: 48px 0;
+  }
+
+  .fee-cta {
+    gap: 17px;
+    padding: 26px 19px;
+    border-radius: 15px;
+  }
+
+  .fee-cta-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 13px;
+  }
+
+  .fee-cta-icon svg {
+    width: 31px;
+  }
+
+  .fee-cta-content {
+    flex-basis: calc(100% - 75px);
+  }
+
+  .fee-cta-content > span {
+    font-size: 9px;
+    letter-spacing: 1.5px;
   }
 
   .fee-cta-content h2 {
-    font-size: 23px;
+    font-size: 22px;
+  }
+
+  .fee-cta-content p {
+    font-size: 11px;
+  }
+
+  .fee-cta-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
   }
 
   .fee-primary-btn,
   .fee-secondary-btn {
-    padding: 13px 15px;
+    width: 100%;
+    min-height: 46px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 380px) {
+  .fee-container {
+    width: calc(100% - 24px);
+  }
+
+  .fee-hero h1 {
+    font-size: 34px;
+  }
+
+  .fee-intro {
+    gap: 11px;
+  }
+
+  .fee-intro h2 {
+    font-size: 20px;
+  }
+
+  .fee-category-heading h3 {
+    font-size: 14px;
+  }
+
+  .fee-table {
+    min-width: 720px;
+  }
+
+  .fee-cta-content h2 {
+    font-size: 19px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .fee-page *,
+  .fee-page *::before,
+  .fee-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

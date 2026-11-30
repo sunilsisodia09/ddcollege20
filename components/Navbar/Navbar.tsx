@@ -36,6 +36,20 @@ const menuGroups: MenuGroup[] = [
         "Explore BA, B.Com, B.Sc, MA and M.Com programmes offered at DD College, Dehradun.",
        image: "/campus/build.webp",
     },
+  
+  ],
+},
+  {
+  label: "Fee structure",
+  items: [
+    {
+      label: "Fee Structure",
+      href: "/fee-structure",
+      description:
+        "Explore BA, B.Com, B.Sc, MA and M.Com programmes offered at DD College, Dehradun.",
+       image: "/campus/build.webp",
+    },
+  
   ],
 },
   {

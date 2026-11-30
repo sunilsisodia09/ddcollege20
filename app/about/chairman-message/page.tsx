@@ -69,19 +69,16 @@ career-ready but life-ready.
             </p>
 
             <p>
-              We strive to equip our students with the knowledge, skills,
-              confidence and values required to meet the challenges of a
-              rapidly changing world. Along with academic development, we
-              encourage discipline, teamwork, social responsibility and
-              respect for others.
+           Opportunity at D.D. College is meant for students from all backgrounds. Quality education 
+should be affordable and impactful, and financial limitation should never become a barrier to 
+learning or growth. Since 2006, this belief has guided the college across its programmes in arts, 
+commerce, science, agriculture, computing, education, pharmacy, nursing, law and yoga.
             </p>
 
             <p>
-              I extend my sincere gratitude to our dedicated faculty,
-              supportive parents, students and well-wishers for their
-              continued trust and contribution. Together, we can create
-              meaningful opportunities and build a brighter future for
-              our students and society.
+        Through continuous learning, discipline and guidance, D.D. College aspires to build a generation 
+that thinks independently, acts responsibly and contributes meaningfully to society. That 
+contribution, more than any examination result, is the true measure of the college’s work. 
             </p>
 
             <p className="dd-chairman-wishes">

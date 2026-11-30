@@ -552,6 +552,8 @@
   }
 }
 
+/* Yellow Course Enquiry Button */
+
 .course-enquiry-button {
   display: flex;
   align-items: center;
@@ -559,9 +561,9 @@
   gap: 12px;
   width: 100%;
   padding: 15px 22px;
-  background: #8b0929;
-  color: #ffffff;
-  border: 2px solid #8b0929;
+  background: #f4c542;
+  color: #263328;
+  border: 2px solid #f4c542;
   border-radius: 8px;
   text-decoration: none;
   font-size: 16px;
@@ -578,11 +580,11 @@
 }
 
 .course-enquiry-button:hover {
-  background: #a40d32;
-  border-color: #a40d32;
-  color: #ffffff;
+  background: #e5b52e;
+  border-color: #e5b52e;
+  color: #263328;
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(139, 9, 41, 0.22);
+  box-shadow: 0 8px 20px rgba(180, 140, 30, 0.22);
 }
 
 .course-enquiry-button:hover svg {
@@ -590,7 +592,7 @@
 }
 
 .course-enquiry-button:focus-visible {
-  outline: 3px solid #fdbb24;
+  outline: 3px solid #79ad78;
   outline-offset: 4px;
 }
 
