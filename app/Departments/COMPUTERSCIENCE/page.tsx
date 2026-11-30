@@ -1,4 +1,4 @@
-
+﻿
 import Link from "next/link";
 import {
   Code2,
@@ -133,7 +133,7 @@ export default function ComputerSciencePage() {
 
           <div className="cs-hero-note">
             <Code2 size={22} />
-            <span>INNOVATION • TECHNOLOGY • DEVELOPMENT</span>
+            <span>INNOVATION â€¢ TECHNOLOGY â€¢ DEVELOPMENT</span>
           </div>
         </div>
       </section>
@@ -176,7 +176,7 @@ export default function ComputerSciencePage() {
             </h2>
 
             <p>
-              Computer Science plays an important role in today's
+              Computer Science plays an important role in today&apos;s
               digital world. It provides students with knowledge
               of computing systems, programming, software,
               databases and modern information technologies.
@@ -468,3 +468,4 @@ export default function ComputerSciencePage() {
     </main>
   );
 }
+
