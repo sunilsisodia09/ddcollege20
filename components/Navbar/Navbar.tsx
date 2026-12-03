@@ -44,7 +44,7 @@ const menuGroups: MenuGroup[] = [
   items: [
     {
       label: "Fee Structure",
-      href: "/fee-structure",
+      href: "/feestructure",
       description:
         "Explore BA, B.Com, B.Sc, MA and M.Com programmes offered at DD College, Dehradun.",
        image: "/campus/build.webp",
