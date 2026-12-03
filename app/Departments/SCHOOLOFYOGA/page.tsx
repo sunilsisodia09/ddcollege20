@@ -89,32 +89,34 @@ const learningAreas = [
   },
 ];
 
+
 const courses = [
   {
     icon: GraduationCap,
     level: "UNDERGRADUATE",
-    title: "Bachelor's Programme in Yoga",
+    title: "Bachelor of Arts (BA) in Yoga",
     description:
-      "An undergraduate-level study option focused on yoga philosophy, practical training and holistic wellness.",
+      "A comprehensive undergraduate programme covering yoga philosophy, human anatomy, practical yoga training, meditation, pranayama and holistic wellness.",
     duration: "As per approved programme",
   },
   {
     icon: Award,
-    level: "POSTGRADUATE",
-    title: "Master's Programme in Yoga",
+    level: "POSTGRADUATE DIPLOMA",
+    title: "Post Graduate Diploma in Yoga",
     description:
-      "Advanced academic and practical learning in yoga, meditation, wellness and related disciplines.",
+      "An advanced diploma programme focused on yoga education, therapeutic applications, meditation, pranayama, teaching methodology and wellness practices.",
     duration: "As per approved programme",
   },
   {
     icon: BookOpen,
-    level: "CERTIFICATE",
-    title: "Yoga Certificate Programme",
+    level: "POSTGRADUATE",
+    title: "Master of Arts (MA) in Yoga",
     description:
-      "Foundational learning in yoga practices, breathing exercises, meditation and healthy living.",
+      "An advanced postgraduate programme exploring yoga philosophy, research methodology, yogic sciences, meditation, therapeutic yoga and advanced practical training.",
     duration: "As per approved programme",
   },
 ];
+
 
 const careers = [
   "Yoga Instructor",

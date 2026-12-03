@@ -83,13 +83,7 @@ const menuGroups: MenuGroup[] = [
           "A message from our principal about academic excellence, discipline and student development.",
   image: "/campus/build.webp",
       },
-      {
-        label: "Management",
-        href: "/about/management",
-        description:
-          "Meet the leadership and management team working to strengthen the college community.",
-        image: "/campus/build.webp",
-      },
+    
     ],
   },
   {
@@ -111,6 +105,14 @@ const menuGroups: MenuGroup[] = [
         image:
           "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1000&q=85",
       },
+      {
+  label: "AGRICULTURAL SCIENCES",
+  href: "/Departments/SCHOOLOFAGROSCIENCES",
+  description:
+    "Explore agricultural education, crop production, horticulture, agronomy, soil science, sustainable farming and modern agricultural practices at DD College.",
+  image:
+    "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1000&q=85",
+},
       {
         label: "Management Studies",
         href: "/Departments/SCHOOLOFCOMMERCE&MANAGEMENT",

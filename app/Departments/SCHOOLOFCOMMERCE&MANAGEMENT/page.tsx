@@ -46,6 +46,15 @@ const programmes = [
     description:
       "Build management, leadership, communication and entrepreneurial skills for the business world.",
   },
+  {
+  icon: BriefcaseBusiness,
+  title: "Bachelor of Commerce (Honours)",
+  shortName: "B.Com (Hons.)",
+  duration: "3 Years",
+  level: "Undergraduate",
+  description:
+    "Develop advanced knowledge of accounting, finance, taxation, business management and commerce to build a strong foundation for careers in the corporate and financial sectors.",
+},
 ];
 
 const subjectAreas = [
@@ -271,7 +280,7 @@ export default function SchoolOfCommerceManagementPage() {
 
               <div className="scm-hod-image">
                 <img
-                  src="/images/faculty/commerce-hod.jpg"
+                  src="/gallery/parul.png"
                   alt="Head of School of Commerce and Management"
                 />
               </div>

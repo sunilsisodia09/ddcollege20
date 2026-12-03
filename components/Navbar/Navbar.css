@@ -45,8 +45,8 @@
 }
 
 .dd-brand img {
-  width: 55px;
-  height: 55px;
+  width: 95px;
+  height: 95px;
   object-fit: contain;
   border-radius: 50%;
 }
@@ -643,16 +643,40 @@
   line-height: 1.7;
 }
 
+/* MOBILE EXPLORE MORE BUTTON */
+
 .dd-mobile-preview a {
   display: inline-flex;
+  width: fit-content;
+  min-width: 185px;
+  min-height: 54px;
   align-items: center;
-  gap: 7px;
-  color: #92700f;
-  font-size: 12px;
-  font-weight: 800;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 6px;
+  background: #ffc107;
+  color: #14213a;
+  font-size: 15px;
+  font-weight: 850;
   text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 5px 15px rgba(255, 193, 7, 0.18);
 }
 
+.dd-mobile-preview a:hover {
+  background: #eab000;
+  color: #14213a;
+  transform: translateY(-2px);
+}
+
+.dd-mobile-preview a svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
 .dd-mobile-links > .dd-mobile-apply {
   display: flex;
   min-height: 47px;
@@ -688,12 +712,12 @@
   }
 
   .dd-brand img {
-    width: 48px;
-    height: 48px;
+    width: 91px;
+    height: 91px;
   }
 
   .dd-brand-text strong {
-    font-size: 15px;
+    font-size: 55px;
   }
 
   .dd-nav-link {
@@ -737,8 +761,8 @@
   }
 
   .dd-brand img {
-    width: 44px;
-    height: 44px;
+    width: 95px;
+    height: 95px;
   }
 
   .dd-brand-text strong {

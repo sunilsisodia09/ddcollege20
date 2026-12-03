@@ -7,9 +7,6 @@ import {
   Globe,
   BrainCircuit,
   ShieldCheck,
-  Smartphone,
-  Monitor,
-  Cpu,
   GraduationCap,
   BriefcaseBusiness,
   ArrowRight,
@@ -18,9 +15,8 @@ import {
   Network,
   Terminal,
   Lightbulb,
-  Cloud,
-  Settings,
-  FileCode2,
+  Award,
+  CalendarDays,
 } from "lucide-react";
 
 import "./computer-science.css";
@@ -62,6 +58,18 @@ const subjects = [
     description:
       "Understand computer communication, networking concepts, internet technologies and network infrastructure.",
   },
+];
+
+const courses = [
+  {
+    icon: GraduationCap,
+    level: "UNDERGRADUATE",
+    title: "Bachelor of Computer Applications (BCA)",
+    description:
+      "Develop practical and theoretical knowledge of computer applications, programming languages, database management, web development, software engineering and modern information technology.",
+    duration: "As per university regulations",
+  },
+
 ];
 
 const learningAreas = [
@@ -133,7 +141,7 @@ export default function ComputerSciencePage() {
 
           <div className="cs-hero-note">
             <Code2 size={22} />
-            <span>INNOVATION â€¢ TECHNOLOGY â€¢ DEVELOPMENT</span>
+            <span>INNOVATION • TECHNOLOGY • DEVELOPMENT</span>
           </div>
         </div>
       </section>
@@ -327,10 +335,10 @@ export default function ComputerSciencePage() {
                 HEAD OF DEPARTMENT
               </span>
 
-              <h3>Mrs.Rachana Bhatt</h3>
+              <h3>Mrs. Rachana Bhatt</h3>
 
               <p className="cs-hod-qualification">
-                Qualification / Designation
+                Qualification / HOD
               </p>
 
               <p>
@@ -341,6 +349,66 @@ export default function ComputerSciencePage() {
               </p>
             </div>
           </article>
+        </div>
+      </section>
+
+      {/* COURSES OFFERED */}
+      <section className="hss-section hss-courses">
+        <div className="hss-container">
+          <div className="hss-section-heading">
+            <span className="hss-section-label">
+              <span />
+              ACADEMIC PROGRAMMES
+            </span>
+
+            <h2>
+              Courses <span>Offered</span>
+            </h2>
+
+            <p>
+              Explore undergraduate learning opportunities in
+              computer science and information technology.
+              Contact the college for current programme details
+              and admission eligibility.
+            </p>
+          </div>
+
+          <div className="hss-course-grid">
+            {courses.map((course, index) => {
+              const Icon = course.icon;
+
+              return (
+                <article className="hss-course-card" key={course.title}>
+                  <div className="hss-course-top">
+                    <div className="hss-course-icon">
+                      <Icon size={29} />
+                    </div>
+                    <span>0{index + 1}</span>
+                  </div>
+
+                  <span className="hss-course-level">
+                    {course.level}
+                  </span>
+
+                  <h3>{course.title}</h3>
+
+                  <p>{course.description}</p>
+
+                  <div className="hss-course-duration">
+                    <CalendarDays size={17} />
+                    <span>{course.duration}</span>
+                  </div>
+
+                  <Link
+                    href="https://admissions.ddcollege.in/"
+                    className="hss-course-link"
+                  >
+                    Enquire Now <ArrowUpRight size={18} />
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -468,4 +536,3 @@ export default function ComputerSciencePage() {
     </main>
   );
 }
-

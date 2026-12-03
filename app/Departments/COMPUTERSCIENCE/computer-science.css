@@ -1,42 +1,32 @@
 
 /* =========================================
    DD COLLEGE - COMPUTER SCIENCE DEPARTMENT
-   Theme: Maroon, Gold & Cream
+   Complete Responsive CSS
 ========================================= */
 
 .cs-page {
   --cs-primary: #8b0929;
-  --cs-primary-dark: #52051a;
-  --cs-primary-light: #a40d32;
-  --cs-gold: #fdbb24;
-  --cs-gold-dark: #d99a13;
-  --cs-text: #30272a;
-  --cs-muted: #71686b;
-  --cs-light: #f8f6f1;
+  --cs-primary-dark: #65051d;
+  --cs-gold: #f4bd35;
+  --cs-dark: #202b3b;
+  --cs-text: #536071;
+  --cs-light: #f7f8fa;
   --cs-white: #ffffff;
 
   width: 100%;
   overflow: hidden;
-  color: var(--cs-text);
-  background: #ffffff;
+  background: var(--cs-white);
+  color: var(--cs-dark);
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-.cs-page *,
-.cs-page *::before,
-.cs-page *::after {
+.cs-page * {
   box-sizing: border-box;
 }
 
 .cs-container {
-  width: min(1180px, calc(100% - 48px));
-  margin-inline: auto;
-}
-
-.cs-page img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
 }
 
 .cs-page a {
@@ -49,90 +39,56 @@
 
 .cs-hero {
   position: relative;
-  min-height: 610px;
+  min-height: 650px;
   display: flex;
   align-items: center;
-  isolation: isolate;
-
   background:
-    linear-gradient(
-      90deg,
-      rgba(48, 4, 19, 0.96) 0%,
-      rgba(80, 5, 27, 0.91) 48%,
-      rgba(83, 7, 29, 0.56) 100%
-    ),
-    url("https://images.unsplash.com/photo-1518770660439-4636190af475?w=2000&q=90")
-      center / cover no-repeat;
-}
-
-.cs-hero::before {
-  content: "";
-  position: absolute;
-  width: 430px;
-  height: 430px;
-  right: -130px;
-  top: -170px;
-  border: 1px solid rgba(253, 187, 36, 0.22);
-  border-radius: 50%;
-  z-index: -1;
-}
-
-.cs-hero::after {
-  content: "";
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  right: -60px;
-  top: -100px;
-  border: 1px solid rgba(253, 187, 36, 0.15);
-  border-radius: 50%;
-  z-index: -1;
+    linear-gradient(90deg, rgba(22, 13, 25, 0.93), rgba(35, 20, 31, 0.66)),
+    url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1800&q=90")
+      center/cover no-repeat;
+  color: var(--cs-white);
 }
 
 .cs-hero-overlay {
   position: absolute;
   inset: 0;
-  z-index: -1;
   background: linear-gradient(
-    0deg,
-    rgba(40, 2, 14, 0.35),
-    transparent 45%
+    120deg,
+    rgba(139, 9, 41, 0.45),
+    transparent 65%
   );
 }
 
 .cs-hero-content {
   position: relative;
   z-index: 2;
-  padding-top: 100px;
-  padding-bottom: 110px;
-  color: #ffffff;
-  animation: csFadeUp 0.9s ease both;
+  padding-top: 90px;
+  padding-bottom: 90px;
 }
 
 .cs-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 11px 17px;
-  margin-bottom: 26px;
-  border: 1px solid rgba(253, 187, 36, 0.48);
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--cs-gold);
+  padding: 10px 17px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffe29b;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 2px;
 }
 
 .cs-hero h1 {
-  max-width: 950px;
-  margin: 0;
-  color: #ffffff;
-  font-size: clamp(38px, 5.8vw, 72px);
-  line-height: 1.12;
-  font-weight: 850;
+  max-width: 850px;
+  margin: 0 0 24px;
+  color: var(--cs-white);
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.08;
+  font-weight: 900;
   letter-spacing: -2px;
-  text-transform: uppercase;
 }
 
 .cs-hero h1 span {
@@ -142,81 +98,68 @@
 
 .cs-hero-content > p {
   max-width: 650px;
-  margin: 27px 0 0;
-  color: rgba(255, 255, 255, 0.84);
-  font-size: 17px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 18px;
   line-height: 1.9;
 }
 
 .cs-hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 15px;
-  margin-top: 34px;
+  gap: 16px;
+  margin-top: 35px;
 }
 
-/* BUTTONS */
-
 .cs-btn {
-  min-height: 52px;
+  min-height: 54px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 14px 23px;
-  border: 1px solid transparent;
-  border-radius: 3px;
-  font-size: 14px;
-  font-weight: 750;
-  transition:
-    background 0.3s ease,
-    color 0.3s ease,
-    border-color 0.3s ease,
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.cs-btn:hover {
-  transform: translateY(-4px);
+  padding: 15px 25px;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 800;
+  transition: all 0.3s ease;
 }
 
 .cs-btn-primary {
   background: var(--cs-gold);
-  color: var(--cs-primary-dark);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  color: #29221a;
+  border: 2px solid var(--cs-gold);
 }
 
 .cs-btn-primary:hover {
-  background: #ffffff;
-  color: var(--cs-primary);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.2);
+  background: #e5aa19;
+  border-color: #e5aa19;
+  color: #1e1a14;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(244, 189, 53, 0.25);
 }
 
 .cs-btn-outline {
-  border-color: rgba(255, 255, 255, 0.6);
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.04);
+  color: var(--cs-white);
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  background: transparent;
 }
 
 .cs-btn-outline:hover {
-  border-color: var(--cs-gold);
-  background: var(--cs-gold);
-  color: var(--cs-primary-dark);
+  color: var(--cs-dark);
+  background: var(--cs-white);
+  border-color: var(--cs-white);
+  transform: translateY(-4px);
 }
 
 .cs-hero-note {
   display: flex;
   align-items: center;
-  gap: 13px;
-  margin-top: 48px;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 11px;
+  gap: 12px;
+  margin-top: 45px;
+  color: #f7d98b;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 2px;
-}
-
-.cs-hero-note svg {
-  color: var(--cs-gold);
 }
 
 /* =========================================
@@ -225,16 +168,17 @@
 
 .cs-breadcrumb {
   padding: 17px 0;
-  border-bottom: 1px solid #eee9e6;
-  background: #ffffff;
+  background: #f5f5f6;
+  border-bottom: 1px solid #e8e8e8;
 }
 
 .cs-breadcrumb .cs-container {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 11px;
-  font-size: 12px;
+  align-items: center;
+  gap: 12px;
+  color: #777;
+  font-size: 13px;
 }
 
 .cs-breadcrumb a {
@@ -243,16 +187,11 @@
 }
 
 .cs-breadcrumb a:hover {
-  color: var(--cs-gold-dark);
-}
-
-.cs-breadcrumb span {
-  color: #a59b9d;
+  color: var(--cs-primary-dark);
 }
 
 .cs-breadcrumb strong {
-  color: var(--cs-text);
-  font-weight: 750;
+  color: var(--cs-dark);
 }
 
 /* =========================================
@@ -260,32 +199,8 @@
 ========================================= */
 
 .cs-section {
-  padding: 95px 0;
-  background: #ffffff;
-}
-
-.cs-subjects {
-  background: var(--cs-light);
-}
-
-.cs-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 17px;
-  color: var(--cs-primary);
-  font-size: 11px;
-  font-weight: 850;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.cs-label::before {
-  content: "";
-  display: inline-block;
-  width: 27px;
-  height: 2px;
-  background: var(--cs-gold-dark);
+  position: relative;
+  padding: 90px 0;
 }
 
 .cs-heading {
@@ -294,25 +209,38 @@
   text-align: center;
 }
 
-.cs-heading h2 {
-  margin: 0 0 17px;
-  color: var(--cs-primary-dark);
+.cs-label {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: var(--cs-primary);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.cs-heading h2,
+.cs-about-content h2,
+.cs-learning-content h2 {
+  margin: 0 0 18px;
+  color: var(--cs-dark);
   font-size: clamp(30px, 4vw, 43px);
-  font-weight: 850;
   line-height: 1.2;
+  font-weight: 900;
   letter-spacing: -1px;
 }
 
-.cs-heading h2 span {
+.cs-heading h2 span,
+.cs-about-content h2 span,
+.cs-learning-content h2 span {
   color: var(--cs-primary);
 }
 
 .cs-heading > p {
-  max-width: 690px;
+  max-width: 680px;
   margin: 0 auto;
-  color: var(--cs-muted);
-  font-size: 15px;
-  line-height: 1.85;
+  color: var(--cs-text);
+  font-size: 16px;
+  line-height: 1.8;
 }
 
 /* =========================================
@@ -323,93 +251,69 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 75px;
+  gap: 65px;
 }
 
 .cs-about-image {
   position: relative;
-  min-height: 480px;
-  padding: 0 20px 20px 0;
-}
-
-.cs-about-image::before {
-  content: "";
-  position: absolute;
-  top: -17px;
-  left: -17px;
-  width: 150px;
-  height: 150px;
-  border-top: 4px solid var(--cs-gold);
-  border-left: 4px solid var(--cs-gold);
-  z-index: 0;
+  min-height: 450px;
 }
 
 .cs-about-image > img {
-  position: relative;
-  z-index: 1;
-  min-height: 460px;
-  border-radius: 4px;
-  box-shadow: 0 20px 50px rgba(51, 21, 29, 0.15);
+  width: 100%;
+  height: 450px;
+  display: block;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
 }
 
 .cs-image-card {
   position: absolute;
-  z-index: 2;
-  left: -22px;
-  bottom: 45px;
+  right: -20px;
+  bottom: 28px;
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding: 17px 22px;
-  background: var(--cs-primary);
-  color: #ffffff;
-  box-shadow: 0 12px 30px rgba(70, 5, 25, 0.2);
+  gap: 15px;
+  max-width: 310px;
+  padding: 20px;
+  border-radius: 10px;
+  background: var(--cs-white);
+  color: var(--cs-primary);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.13);
 }
 
-.cs-image-card > svg {
-  flex-shrink: 0;
-  color: var(--cs-gold);
-}
-
-.cs-image-card strong,
-.cs-image-card span {
-  display: block;
+.cs-image-card > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .cs-image-card strong {
-  margin-bottom: 4px;
-  font-size: 14px;
+  color: var(--cs-dark);
+  font-size: 15px;
 }
 
 .cs-image-card span {
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 11px;
+  color: var(--cs-text);
+  font-size: 12px;
 }
 
 .cs-about-content h2 {
-  margin: 0 0 22px;
-  color: var(--cs-primary-dark);
-  font-size: clamp(30px, 3.7vw, 43px);
-  font-weight: 850;
-  line-height: 1.2;
-  letter-spacing: -1px;
-}
-
-.cs-about-content h2 span {
-  color: var(--cs-primary);
+  font-size: clamp(30px, 3.5vw, 40px);
 }
 
 .cs-about-content > p {
   margin: 0 0 17px;
-  color: var(--cs-muted);
-  font-size: 14px;
-  line-height: 1.95;
+  color: var(--cs-text);
+  font-size: 15px;
+  line-height: 1.9;
 }
 
 .cs-check-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px 20px;
+  gap: 17px;
   margin: 28px 0;
 }
 
@@ -417,29 +321,27 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  color: #51474a;
-  font-size: 13px;
-  font-weight: 650;
+  color: var(--cs-dark);
+  font-size: 14px;
+  font-weight: 700;
   line-height: 1.5;
 }
 
 .cs-check-list svg {
   flex-shrink: 0;
-  width: 18px;
-  height: 18px;
-  color: var(--cs-primary);
+  width: 19px;
+  height: 19px;
+  color: #239b65;
 }
 
 .cs-text-link {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding-bottom: 7px;
-  border-bottom: 2px solid var(--cs-gold);
   color: var(--cs-primary);
-  font-size: 14px;
-  font-weight: 800;
-  transition: gap 0.3s ease;
+  font-size: 15px;
+  font-weight: 900;
+  transition: all 0.3s ease;
 }
 
 .cs-text-link:hover {
@@ -448,88 +350,76 @@
 }
 
 /* =========================================
-   SUBJECT CARDS
+   SUBJECT AREAS
 ========================================= */
+
+.cs-subjects {
+  background: var(--cs-light);
+}
 
 .cs-subject-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 23px;
+  gap: 24px;
 }
 
 .cs-subject-card {
   position: relative;
-  padding: 29px 26px 33px;
+  min-height: 250px;
+  padding: 30px;
   overflow: hidden;
-  border: 1px solid #eee7e3;
-  background: #ffffff;
-  box-shadow: 0 8px 25px rgba(55, 24, 33, 0.045);
-  transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease;
+  border: 1px solid #e9eaf0;
+  border-radius: 12px;
+  background: var(--cs-white);
+  transition: all 0.35s ease;
 }
 
 .cs-subject-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 16px 36px rgba(55, 24, 33, 0.11);
+  transform: translateY(-8px);
+  border-color: rgba(139, 9, 41, 0.25);
+  box-shadow: 0 18px 40px rgba(37, 26, 31, 0.09);
 }
 
 .cs-subject-icon {
-  width: 59px;
-  height: 59px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 24px;
-  background: #fff4dc;
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  background: rgba(139, 9, 41, 0.08);
   color: var(--cs-primary);
-  transition:
-    background 0.3s ease,
-    color 0.3s ease,
-    transform 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .cs-subject-card:hover .cs-subject-icon {
+  color: var(--cs-white);
   background: var(--cs-primary);
-  color: var(--cs-gold);
   transform: rotate(-5deg);
 }
 
 .cs-number {
   position: absolute;
   top: 30px;
-  right: 25px;
-  color: #e3d9d5;
-  font-size: 24px;
-  font-weight: 850;
+  right: 28px;
+  color: #e8e8ed;
+  font-size: 28px;
+  font-weight: 900;
 }
 
 .cs-subject-card h3 {
   margin: 0 0 12px;
-  color: var(--cs-primary-dark);
+  color: var(--cs-dark);
   font-size: 19px;
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .cs-subject-card p {
-  min-height: 100px;
   margin: 0;
-  color: var(--cs-muted);
-  font-size: 13px;
-  line-height: 1.85;
-}
-
-.cs-subject-card::after {
-  content: "";
-  display: block;
-  width: 45px;
-  height: 3px;
-  margin-top: 22px;
-  background: var(--cs-gold);
-  transition: width 0.35s ease;
-}
-
-.cs-subject-card:hover::after {
-  width: 85px;
+  color: var(--cs-text);
+  font-size: 14px;
+  line-height: 1.8;
 }
 
 /* =========================================
@@ -538,80 +428,54 @@
 
 .cs-learning-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
   gap: 65px;
 }
 
 .cs-learning-content h2 {
-  margin: 0 0 19px;
-  color: var(--cs-primary-dark);
-  font-size: clamp(30px, 3.7vw, 42px);
-  font-weight: 850;
-  line-height: 1.22;
-  letter-spacing: -1px;
-}
-
-.cs-learning-content h2 span {
-  color: var(--cs-primary);
+  font-size: clamp(30px, 3.5vw, 40px);
 }
 
 .cs-learning-content > p {
-  margin: 0;
-  color: var(--cs-muted);
-  font-size: 14px;
+  margin: 0 0 25px;
+  color: var(--cs-text);
+  font-size: 15px;
   line-height: 1.9;
 }
 
 .cs-learning-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 17px 15px;
-  margin: 29px 0;
+  gap: 17px 20px;
 }
 
 .cs-learning-list > div {
   display: flex;
   align-items: flex-start;
-  gap: 9px;
-  color: #51474a;
+  gap: 10px;
+  color: var(--cs-dark);
   font-size: 13px;
-  font-weight: 650;
-  line-height: 1.5;
+  font-weight: 700;
+  line-height: 1.6;
 }
 
 .cs-learning-list svg {
   flex-shrink: 0;
-  color: var(--cs-primary);
+  color: #259b67;
 }
 
-.cs-learning-image {
-  position: relative;
-  min-height: 440px;
-  padding: 0 0 20px 20px;
-}
-
-.cs-learning-image::before {
-  content: "";
-  position: absolute;
-  right: -14px;
-  top: -14px;
-  width: 140px;
-  height: 140px;
-  border-top: 4px solid var(--cs-gold);
-  border-right: 4px solid var(--cs-gold);
-}
-
-.cs-learning-image > img {
-  position: relative;
-  z-index: 1;
-  min-height: 420px;
-  border-radius: 4px;
-  box-shadow: 0 15px 40px rgba(55, 24, 33, 0.13);
+.cs-learning-image img {
+  width: 100%;
+  height: 430px;
+  display: block;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
 }
 
 /* =========================================
-   HOD SECTION
+   HEAD OF DEPARTMENT
 ========================================= */
 
 .cs-hod-section {
@@ -619,39 +483,33 @@
 }
 
 .cs-hod-card {
-  max-width: 850px;
-  margin: 0 auto;
+  max-width: 950px;
   display: grid;
-  grid-template-columns: 300px 1fr;
-  overflow: hidden;
-  background: #ffffff;
-  border: 1px solid #eee5e3;
-  border-radius: 5px;
-  box-shadow: 0 14px 40px rgba(57, 23, 31, 0.08);
-  transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease;
-}
-
-.cs-hod-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 22px 50px rgba(57, 23, 31, 0.14);
+  grid-template-columns: 340px 1fr;
+  align-items: center;
+  gap: 40px;
+  margin: 0 auto;
+  padding: 30px;
+  border: 1px solid #ededed;
+  border-radius: 15px;
+  background: var(--cs-white);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
 }
 
 .cs-hod-photo-wrap {
-  position: relative;
-  min-height: 350px;
+  height: 330px;
   overflow: hidden;
-  background: #eee8e5;
+  border-radius: 12px;
+  background: #f0f0f0;
 }
 
 .cs-hod-photo {
   width: 100%;
   height: 100%;
-  min-height: 350px;
+  display: block;
   object-fit: cover;
   object-position: center top;
-  transition: transform 0.6s ease;
+  transition: transform 0.5s ease;
 }
 
 .cs-hod-card:hover .cs-hod-photo {
@@ -659,50 +517,235 @@
 }
 
 .cs-hod-content {
-  padding: 38px 35px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  padding: 10px;
 }
 
 .cs-hod-tag {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  margin-bottom: 15px;
+  display: inline-block;
+  padding: 8px 13px;
+  border-radius: 50px;
+  background: rgba(139, 9, 41, 0.08);
   color: var(--cs-primary);
-  font-size: 10px;
-  font-weight: 850;
-  letter-spacing: 1.6px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
 }
 
 .cs-hod-content h3 {
-  margin: 0 0 7px;
-  color: var(--cs-primary-dark);
+  margin: 18px 0 8px;
+  color: var(--cs-dark);
   font-size: 29px;
-  font-weight: 850;
+  font-weight: 900;
 }
 
 .cs-hod-qualification {
-  margin: 0 0 18px !important;
-  color: var(--cs-gold-dark) !important;
-  font-size: 13px !important;
-  font-weight: 750;
+  margin: 0 0 20px;
+  color: var(--cs-primary);
+  font-size: 14px;
+  font-weight: 800;
 }
 
-.cs-hod-content > p {
+.cs-hod-content > p:last-child {
   margin: 0;
-  color: var(--cs-muted);
-  font-size: 13px;
-  line-height: 1.85;
+  color: var(--cs-text);
+  font-size: 15px;
+  line-height: 1.9;
 }
 
 /* =========================================
-   PRACTICAL ACTIVITIES
+   COURSES SECTION
+========================================= */
+
+.hss-section {
+  padding: 90px 0;
+}
+
+.hss-courses {
+  background: #fffdf8;
+}
+
+.hss-container {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.hss-section-heading {
+  max-width: 750px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.hss-section-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  color: var(--cs-primary);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.hss-section-label > span {
+  width: 28px;
+  height: 3px;
+  border-radius: 10px;
+  background: var(--cs-gold);
+}
+
+.hss-section-heading h2 {
+  margin: 0 0 16px;
+  color: var(--cs-dark);
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 900;
+}
+
+.hss-section-heading h2 span {
+  color: var(--cs-primary);
+}
+
+.hss-section-heading p {
+  margin: 0;
+  color: var(--cs-text);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.hss-course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hss-course-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  border: 1px solid #eee6d7;
+  border-radius: 14px;
+  background: var(--cs-white);
+  box-shadow: 0 10px 30px rgba(44, 35, 19, 0.05);
+  transition: all 0.35s ease;
+}
+
+.hss-course-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(139, 9, 41, 0.25);
+  box-shadow: 0 20px 45px rgba(44, 35, 19, 0.1);
+}
+
+.hss-course-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.hss-course-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: rgba(139, 9, 41, 0.08);
+  color: var(--cs-primary);
+  transition: all 0.3s ease;
+}
+
+.hss-course-card:hover .hss-course-icon {
+  background: var(--cs-primary);
+  color: var(--cs-white);
+}
+
+.hss-course-top > span {
+  color: #e9e5dc;
+  font-size: 31px;
+  font-weight: 900;
+}
+
+.hss-course-level {
+  display: inline-block;
+  width: fit-content;
+  padding: 8px 13px;
+  margin-bottom: 15px;
+  border-radius: 50px;
+  background: #fff4d7;
+  color: #9b6d09;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+
+.hss-course-card h3 {
+  min-height: 55px;
+  margin: 0 0 15px;
+  color: var(--cs-dark);
+  font-size: 21px;
+  line-height: 1.4;
+  font-weight: 900;
+}
+
+.hss-course-card > p {
+  flex: 1;
+  margin: 0 0 23px;
+  color: var(--cs-text);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.hss-course-duration {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 0;
+  margin-bottom: 20px;
+  border-top: 1px solid #eeeeee;
+  border-bottom: 1px solid #eeeeee;
+  color: var(--cs-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hss-course-duration svg {
+  flex-shrink: 0;
+  color: var(--cs-primary);
+}
+
+.hss-course-link {
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border: 2px solid var(--cs-primary);
+  border-radius: 7px;
+  background: var(--cs-primary);
+  color: var(--cs-white);
+  font-size: 14px;
+  font-weight: 900;
+  transition: all 0.3s ease;
+}
+
+.hss-course-link:hover {
+  border-color: var(--cs-gold);
+  background: var(--cs-gold);
+  color: #252018;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(180, 140, 30, 0.2);
+}
+
+/* =========================================
+   PRACTICAL LEARNING / ACTIVITIES
 ========================================= */
 
 .cs-practical {
-  background: #ffffff;
+  background: var(--cs-light);
 }
 
 .cs-activity-grid {
@@ -714,29 +757,25 @@
 .cs-activity-item {
   display: flex;
   align-items: center;
-  gap: 14px;
-  min-height: 110px;
+  gap: 15px;
+  min-height: 105px;
   padding: 22px;
-  border: 1px solid #eee7e4;
-  background: #ffffff;
-  box-shadow: 0 8px 25px rgba(55, 24, 33, 0.045);
-  transition:
-    transform 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+  border: 1px solid #e9eaf0;
+  border-radius: 10px;
+  background: var(--cs-white);
+  transition: all 0.3s ease;
 }
 
 .cs-activity-item:hover {
   transform: translateY(-5px);
-  border-color: var(--cs-gold);
-  box-shadow: 0 14px 30px rgba(55, 24, 33, 0.1);
+  border-color: rgba(139, 9, 41, 0.25);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.06);
 }
 
 .cs-activity-count {
-  flex-shrink: 0;
-  color: #d9c9c4;
-  font-size: 22px;
-  font-weight: 850;
+  color: #d9d9e0;
+  font-size: 23px;
+  font-weight: 900;
 }
 
 .cs-activity-item > svg {
@@ -745,70 +784,57 @@
 }
 
 .cs-activity-item strong {
-  color: var(--cs-primary-dark);
+  color: var(--cs-dark);
   font-size: 13px;
   line-height: 1.6;
 }
 
 /* =========================================
-   VALUES SECTION
+   TECHNOLOGY VALUES
 ========================================= */
 
 .cs-values-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 23px;
+  gap: 25px;
 }
 
 .cs-value-card {
   padding: 35px 28px;
-  border: 1px solid #eee7e4;
-  border-bottom: 3px solid var(--cs-gold);
-  background: #ffffff;
-  box-shadow: 0 10px 32px rgba(54, 25, 32, 0.055);
-  transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease;
+  border: 1px solid #ededed;
+  border-radius: 12px;
+  background: var(--cs-white);
+  text-align: center;
+  transition: all 0.3s ease;
 }
 
 .cs-value-card:hover {
   transform: translateY(-7px);
-  box-shadow: 0 18px 40px rgba(54, 25, 32, 0.12);
+  border-color: rgba(139, 9, 41, 0.25);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.07);
 }
 
 .cs-value-card > svg {
-  width: 55px;
-  height: 55px;
-  padding: 12px;
-  margin-bottom: 20px;
-  background: #fff4dc;
+  margin-bottom: 18px;
   color: var(--cs-primary);
-  transition:
-    background 0.3s ease,
-    color 0.3s ease;
-}
-
-.cs-value-card:hover > svg {
-  background: var(--cs-primary);
-  color: var(--cs-gold);
 }
 
 .cs-value-card h3 {
   margin: 0 0 12px;
-  color: var(--cs-primary-dark);
+  color: var(--cs-dark);
   font-size: 19px;
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .cs-value-card p {
   margin: 0;
-  color: var(--cs-muted);
-  font-size: 13px;
-  line-height: 1.85;
+  color: var(--cs-text);
+  font-size: 14px;
+  line-height: 1.8;
 }
 
 /* =========================================
-   CAREERS
+   CAREER SECTION
 ========================================= */
 
 .cs-careers {
@@ -818,27 +844,25 @@
 .cs-career-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 15px;
+  gap: 16px;
 }
 
 .cs-career-item {
+  min-height: 80px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 75px;
-  padding: 15px 16px;
-  border: 1px solid #eee7e4;
-  background: #ffffff;
-  transition:
-    transform 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+  gap: 13px;
+  padding: 20px;
+  border: 1px solid #e9eaf0;
+  border-radius: 9px;
+  background: var(--cs-white);
+  transition: all 0.3s ease;
 }
 
 .cs-career-item:hover {
   transform: translateY(-4px);
-  border-color: var(--cs-gold);
-  box-shadow: 0 9px 24px rgba(54, 25, 32, 0.08);
+  border-color: var(--cs-primary);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
 }
 
 .cs-career-item svg {
@@ -847,9 +871,8 @@
 }
 
 .cs-career-item strong {
-  color: #51474a;
-  font-size: 12px;
-  font-weight: 750;
+  color: var(--cs-dark);
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -859,35 +882,12 @@
 
 .cs-cta {
   position: relative;
+  padding: 75px 0;
   overflow: hidden;
-  padding: 76px 0;
-  background: linear-gradient(
-    110deg,
-    var(--cs-primary-dark),
-    var(--cs-primary)
-  );
-}
-
-.cs-cta::before {
-  content: "";
-  position: absolute;
-  width: 350px;
-  height: 350px;
-  right: -120px;
-  top: -180px;
-  border: 1px solid rgba(253, 187, 36, 0.2);
-  border-radius: 50%;
-}
-
-.cs-cta::after {
-  content: "";
-  position: absolute;
-  width: 270px;
-  height: 270px;
-  right: -80px;
-  top: -140px;
-  border: 1px solid rgba(253, 187, 36, 0.15);
-  border-radius: 50%;
+  background:
+    linear-gradient(110deg, rgba(101, 5, 29, 0.97), rgba(139, 9, 41, 0.94)),
+    url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1600&q=85")
+      center/cover no-repeat;
 }
 
 .cs-cta-content {
@@ -900,52 +900,44 @@
 }
 
 .cs-cta-content > div {
-  max-width: 720px;
+  max-width: 730px;
 }
 
 .cs-cta-content > div > span {
   display: inline-block;
-  margin-bottom: 13px;
+  margin-bottom: 15px;
   color: var(--cs-gold);
-  font-size: 11px;
-  font-weight: 850;
-  letter-spacing: 1.7px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
 
 .cs-cta-content h2 {
-  margin: 0 0 13px;
-  color: #ffffff;
-  font-size: clamp(28px, 3.5vw, 39px);
-  font-weight: 850;
+  margin: 0 0 15px;
+  color: var(--cs-white);
+  font-size: clamp(28px, 4vw, 42px);
   line-height: 1.2;
+  font-weight: 900;
 }
 
 .cs-cta-content p {
-  max-width: 650px;
   margin: 0;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 14px;
-  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 15px;
+  line-height: 1.8;
 }
 
-.cs-cta-content .cs-btn {
+.cs-cta-content > .cs-btn {
   flex-shrink: 0;
 }
 
 /* =========================================
-   ANIMATIONS
+   FOCUS ACCESSIBILITY
 ========================================= */
 
-@keyframes csFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.cs-page a:focus-visible {
+  outline: 3px solid var(--cs-gold);
+  outline-offset: 4px;
 }
 
 /* =========================================
@@ -953,8 +945,8 @@
 ========================================= */
 
 @media (max-width: 1024px) {
-  .cs-section {
-    padding: 75px 0;
+  .cs-hero {
+    min-height: 580px;
   }
 
   .cs-about-grid,
@@ -966,16 +958,21 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .cs-activity-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .cs-career-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .cs-activity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .cs-hod-card {
-    grid-template-columns: 260px 1fr;
+    grid-template-columns: 290px 1fr;
+    gap: 25px;
+  }
+
+  .cs-hod-photo-wrap {
+    height: 300px;
   }
 }
 
@@ -984,129 +981,105 @@
 ========================================= */
 
 @media (max-width: 768px) {
-  .cs-container {
+  .cs-container,
+  .hss-container {
     width: min(100% - 36px, 600px);
   }
 
+  .cs-section,
+  .hss-section {
+    padding: 65px 0;
+  }
+
   .cs-hero {
-    min-height: 580px;
+    min-height: 570px;
     background-position: center;
   }
 
   .cs-hero-content {
-    padding-top: 85px;
-    padding-bottom: 95px;
+    padding-top: 75px;
+    padding-bottom: 75px;
   }
 
   .cs-eyebrow {
-    padding: 9px 12px;
-    font-size: 9px;
-    letter-spacing: 1.3px;
+    font-size: 10px;
+    letter-spacing: 1.2px;
   }
 
   .cs-hero h1 {
-    font-size: clamp(34px, 9vw, 53px);
-    letter-spacing: -1.2px;
+    font-size: clamp(38px, 9vw, 58px);
+    letter-spacing: -1.5px;
   }
 
   .cs-hero-content > p {
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.8;
   }
 
   .cs-hero-actions {
-    gap: 11px;
-    margin-top: 27px;
+    gap: 12px;
   }
 
   .cs-btn {
-    min-height: 48px;
-    padding: 12px 16px;
-    font-size: 12px;
+    min-height: 50px;
+    padding: 13px 17px;
+    font-size: 13px;
   }
 
   .cs-hero-note {
-    gap: 9px;
-    margin-top: 35px;
-    font-size: 9px;
-    letter-spacing: 1.3px;
-  }
-
-  .cs-breadcrumb {
-    padding: 14px 0;
-  }
-
-  .cs-breadcrumb .cs-container {
-    gap: 7px;
+    margin-top: 32px;
     font-size: 10px;
-  }
-
-  .cs-section {
-    padding: 65px 0;
+    letter-spacing: 1px;
   }
 
   .cs-heading {
-    margin-bottom: 34px;
+    margin-bottom: 35px;
   }
 
-  .cs-heading h2 {
-    font-size: 30px;
-  }
-
-  .cs-heading > p {
-    font-size: 13px;
+  .cs-heading h2,
+  .cs-about-content h2,
+  .cs-learning-content h2 {
+    font-size: 32px;
   }
 
   .cs-about-grid,
   .cs-learning-grid {
     grid-template-columns: 1fr;
-    gap: 38px;
+    gap: 40px;
   }
 
   .cs-about-image {
-    min-height: 360px;
-    margin: 10px 0 5px;
-    padding: 0 12px 12px 0;
+    min-height: auto;
+    margin-right: 10px;
   }
 
   .cs-about-image > img {
-    min-height: 350px;
+    height: 360px;
   }
 
   .cs-image-card {
-    left: -5px;
-    bottom: 32px;
-    padding: 12px 15px;
+    right: -10px;
+    bottom: 18px;
+    max-width: 270px;
+    padding: 15px;
   }
 
-  .cs-about-content h2,
-  .cs-learning-content h2 {
-    font-size: 30px;
+  .cs-check-list {
+    gap: 15px 10px;
   }
 
-  .cs-about-content > p,
-  .cs-learning-content > p {
-    font-size: 13px;
-  }
-
-  .cs-check-list,
-  .cs-learning-list {
-    grid-template-columns: 1fr 1fr;
-    gap: 13px 10px;
-  }
-
-  .cs-check-list > div,
-  .cs-learning-list > div {
-    font-size: 11px;
+  .cs-check-list > div {
+    font-size: 12px;
   }
 
   .cs-subject-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 15px;
   }
 
   .cs-subject-card {
-    padding: 22px 17px;
+    min-height: 240px;
+    padding: 22px 18px;
   }
 
   .cs-subject-card h3 {
@@ -1114,64 +1087,64 @@
   }
 
   .cs-subject-card p {
-    min-height: 125px;
-    font-size: 11px;
+    font-size: 13px;
+  }
+
+  .cs-learning-image img {
+    height: 330px;
   }
 
   .cs-hod-card {
-    max-width: 430px;
     grid-template-columns: 1fr;
+    max-width: 480px;
+    gap: 20px;
+    padding: 20px;
   }
 
   .cs-hod-photo-wrap {
-    min-height: 320px;
-    height: 320px;
-  }
-
-  .cs-hod-photo {
-    min-height: 320px;
-    object-position: center 20%;
+    height: 360px;
   }
 
   .cs-hod-content {
-    padding: 28px 23px;
+    padding: 5px;
   }
 
   .cs-hod-content h3 {
     font-size: 25px;
   }
 
-  .cs-learning-image {
-    min-height: 350px;
-    padding-left: 10px;
+  .hss-course-grid {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    gap: 20px;
   }
 
-  .cs-learning-image > img {
-    min-height: 340px;
+  .hss-course-card {
+    padding: 25px;
+  }
+
+  .hss-course-card h3 {
+    min-height: auto;
+    font-size: 20px;
   }
 
   .cs-activity-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
+    gap: 12px;
   }
 
   .cs-activity-item {
-    min-height: 105px;
+    min-height: 110px;
     gap: 9px;
-    padding: 15px 11px;
+    padding: 15px 12px;
   }
 
   .cs-activity-count {
-    font-size: 17px;
-  }
-
-  .cs-activity-item > svg {
-    width: 18px;
-    height: 18px;
+    font-size: 18px;
   }
 
   .cs-activity-item strong {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .cs-values-grid {
@@ -1180,34 +1153,22 @@
   }
 
   .cs-value-card {
-    padding: 25px 22px;
-  }
-
-  .cs-value-card h3 {
-    font-size: 17px;
-  }
-
-  .cs-value-card p {
-    font-size: 12px;
+    padding: 28px 22px;
   }
 
   .cs-career-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
   }
 
   .cs-career-item {
-    min-height: 70px;
-    gap: 8px;
-    padding: 11px 10px;
-  }
-
-  .cs-career-item svg {
-    width: 18px;
+    min-height: 75px;
+    gap: 9px;
+    padding: 14px 12px;
   }
 
   .cs-career-item strong {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .cs-cta {
@@ -1215,17 +1176,9 @@
   }
 
   .cs-cta-content {
-    align-items: flex-start;
     flex-direction: column;
+    align-items: flex-start;
     gap: 25px;
-  }
-
-  .cs-cta-content h2 {
-    font-size: 29px;
-  }
-
-  .cs-cta-content p {
-    font-size: 13px;
   }
 }
 
@@ -1233,17 +1186,23 @@
    SMALL MOBILE
 ========================================= */
 
-@media (max-width: 420px) {
-  .cs-container {
-    width: calc(100% - 28px);
+@media (max-width: 480px) {
+  .cs-container,
+  .hss-container {
+    width: calc(100% - 30px);
+  }
+
+  .cs-section,
+  .hss-section {
+    padding: 55px 0;
   }
 
   .cs-hero {
-    min-height: 560px;
+    min-height: 540px;
   }
 
   .cs-hero h1 {
-    font-size: 33px;
+    font-size: 37px;
   }
 
   .cs-hero-actions {
@@ -1251,26 +1210,72 @@
     align-items: stretch;
   }
 
-  .cs-hero-actions .cs-btn {
+  .cs-btn {
     width: 100%;
   }
 
-  .cs-hero-note {
-    font-size: 8px;
-    gap: 7px;
+  .cs-breadcrumb .cs-container {
+    gap: 8px;
+    font-size: 11px;
   }
 
-  .cs-check-list,
-  .cs-learning-list {
+  .cs-heading h2,
+  .cs-about-content h2,
+  .cs-learning-content h2 {
+    font-size: 28px;
+  }
+
+  .cs-about-image > img {
+    height: 290px;
+  }
+
+  .cs-image-card {
+    max-width: 240px;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .cs-image-card strong {
+    font-size: 13px;
+  }
+
+  .cs-image-card span {
+    font-size: 10px;
+  }
+
+  .cs-check-list {
     grid-template-columns: 1fr;
+    gap: 13px;
   }
 
   .cs-subject-grid {
     grid-template-columns: 1fr;
   }
 
-  .cs-subject-card p {
+  .cs-subject-card {
     min-height: auto;
+    padding: 25px;
+  }
+
+  .cs-learning-list {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .cs-learning-image img {
+    height: 270px;
+  }
+
+  .cs-hod-photo-wrap {
+    height: 300px;
+  }
+
+  .cs-hod-content h3 {
+    font-size: 23px;
+  }
+
+  .hss-course-card {
+    padding: 22px;
   }
 
   .cs-activity-grid {
@@ -1278,22 +1283,26 @@
   }
 
   .cs-activity-item {
-    min-height: 85px;
+    min-height: 75px;
+    padding: 15px;
   }
 
   .cs-career-grid {
     grid-template-columns: 1fr;
   }
 
-  .cs-hod-photo-wrap,
-  .cs-hod-photo {
-    min-height: 290px;
-    height: 290px;
+  .cs-career-item {
+    min-height: 65px;
+    padding: 16px;
+  }
+
+  .cs-cta-content h2 {
+    font-size: 29px;
   }
 }
 
 /* =========================================
-   ACCESSIBILITY
+   REDUCED MOTION
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1301,8 +1310,7 @@
   .cs-page *::before,
   .cs-page *::after {
     scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

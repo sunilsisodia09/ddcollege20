@@ -113,13 +113,38 @@ const careers = [
 const courses = [
   {
     icon: GraduationCap,
+    level: "POSTGRADUATE",
+    title: "Master of Arts (M.A.) English",
+    description:
+      "Explore English literature, poetry, drama, fiction, literary criticism and language studies while developing advanced reading, writing and analytical skills.",
+    duration: "As per university regulations",
+  },
+    {
+    icon: GraduationCap,
     level: "UNDERGRADUATE",
     title: "Bachelor of Arts (B.A.)",
     description:
       "Develop knowledge across humanities and social science subjects through a broad undergraduate education.",
     duration: "As per university regulations",
   },
+  {
+    icon: Award,
+    level: "POSTGRADUATE",
+    title: "Master of Arts (M.A.) History",
+    description:
+      "Study ancient, medieval and modern history, historical events, civilizations, cultures and political developments through advanced historical research and analysis.",
+    duration: "As per university regulations",
+  },
+  {
+    icon: BookOpen,
+    level: "POSTGRADUATE",
+    title: "Master of Arts (M.A.) Political Science",
+    description:
+      "Gain advanced knowledge of political theory, Indian government, international relations, comparative politics, public administration and political institutions.",
+    duration: "As per university regulations",
+  },
 ];
+
 
 export default function HumanitiesSocialSciencesPage() {
   return (
@@ -378,50 +403,7 @@ export default function HumanitiesSocialSciencesPage() {
         </div>
       </section>
 
-      {/* SUBJECT AREAS */}
-      <section className="hss-section hss-section-light">
-        <div className="hss-container">
-          <div className="hss-section-heading">
-            <span className="hss-section-label">
-              <span />
-              AREAS OF LEARNING
-            </span>
-
-            <h2>
-              Explore Different Fields of <span>Knowledge</span>
-            </h2>
-
-            <p>
-              Humanities and social sciences bring together different
-              disciplines to help students understand individuals,
-              communities and the wider world.
-            </p>
-          </div>
-
-          <div className="hss-subject-grid">
-            {subjects.map((subject, index) => {
-              const Icon = subject.icon;
-
-              return (
-                <article className="hss-subject-card" key={subject.title}>
-                  <div className="hss-subject-top">
-                    <div className="hss-icon">
-                      <Icon size={27} />
-                    </div>
-                    <span>0{index + 1}</span>
-                  </div>
-
-                  <h3>{subject.title}</h3>
-
-                  <p>{subject.description}</p>
-
-                  <div className="hss-card-line" />
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+  
 
       {/* LEARNING APPROACH */}
       <section className="hss-section">

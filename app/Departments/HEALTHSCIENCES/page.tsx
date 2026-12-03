@@ -31,14 +31,7 @@ const courses = [
     description:
       "Develop nursing knowledge and practical skills in patient care, healthcare assistance, community health and clinical nursing practices.",
   },
-  {
-    icon: Stethoscope,
-    title: "Bachelor of Science in Nursing",
-    shortName: "B.Sc. Nursing",
-    level: "Undergraduate Programme",
-    description:
-      "Build professional nursing knowledge through the study of medical sciences, patient care, clinical practice and community healthcare.",
-  },
+
   {
     icon: FlaskConical,
     title: "Diploma in Pharmacy",
@@ -345,6 +338,61 @@ export default function HealthSciencesPage() {
         </div>
       </section>
 
+
+  {/* FACULTY */}
+      <section className="health-section health-hod-section">
+        <div className="health-container">
+          <div className="health-heading">
+            <span className="health-label">OUR FACULTY</span>
+
+            <h2>
+              Academic Guidance &
+              <span> Faculty Support</span>
+            </h2>
+
+            <p>
+              Guidance and academic support help students develop
+              healthcare knowledge, professional awareness and
+              responsible learning habits.
+            </p>
+          </div>
+
+          <article className="health-hod-card">
+            <div className="health-hod-photo-wrap">
+              <img
+                src="/images/faculty/health-sciences-hod.jpg"
+                alt="Health Sciences Department faculty"
+                className="health-hod-photo"
+              />
+            </div>
+
+            <div className="health-hod-content">
+              <span className="health-hod-tag">
+                HEALTH SCIENCES DEPARTMENT
+              </span>
+
+              <h3>Faculty & Department Leadership</h3>
+
+              <p className="health-hod-qualification">
+                Academic guidance and student development
+              </p>
+
+              <p>
+                The department encourages students to strengthen
+                their understanding of healthcare concepts, develop
+                professional values and explore the importance of
+                responsible healthcare practices.
+              </p>
+
+              <div className="health-faculty-detail">
+                <UserRound size={19} />
+                <span>Dedicated academic support</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      
       {/* SUBJECT AREAS */}
       <section className="health-section health-subjects">
         <div className="health-container">
@@ -430,59 +478,7 @@ export default function HealthSciencesPage() {
         </div>
       </section>
 
-      {/* FACULTY */}
-      <section className="health-section health-hod-section">
-        <div className="health-container">
-          <div className="health-heading">
-            <span className="health-label">OUR FACULTY</span>
-
-            <h2>
-              Academic Guidance &
-              <span> Faculty Support</span>
-            </h2>
-
-            <p>
-              Guidance and academic support help students develop
-              healthcare knowledge, professional awareness and
-              responsible learning habits.
-            </p>
-          </div>
-
-          <article className="health-hod-card">
-            <div className="health-hod-photo-wrap">
-              <img
-                src="/images/faculty/health-sciences-hod.jpg"
-                alt="Health Sciences Department faculty"
-                className="health-hod-photo"
-              />
-            </div>
-
-            <div className="health-hod-content">
-              <span className="health-hod-tag">
-                HEALTH SCIENCES DEPARTMENT
-              </span>
-
-              <h3>Faculty & Department Leadership</h3>
-
-              <p className="health-hod-qualification">
-                Academic guidance and student development
-              </p>
-
-              <p>
-                The department encourages students to strengthen
-                their understanding of healthcare concepts, develop
-                professional values and explore the importance of
-                responsible healthcare practices.
-              </p>
-
-              <div className="health-faculty-detail">
-                <UserRound size={19} />
-                <span>Dedicated academic support</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
+    
 
       {/* PRACTICAL ACTIVITIES */}
       <section className="health-section health-activities">

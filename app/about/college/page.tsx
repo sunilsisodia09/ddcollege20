@@ -155,7 +155,7 @@ export default function AboutCollegePage() {
         <div className="about-intro-visual">
           <div className="about-intro-image-wrap">
             <Image
-              src="/campus/lib.jpg"
+              src="/campus/lib.png"
               alt="Students learning at D.D. College"
               width={850}
               height={900}

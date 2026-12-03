@@ -1,0 +1,1596 @@
+
+/* =========================================
+   AGRICULTURAL SCIENCES - DD COLLEGE
+   Complete Responsive CSS
+========================================= */
+
+:root {
+  --agro-primary: #286b35;
+  --agro-primary-dark: #174b27;
+  --agro-secondary: #8eae45;
+  --agro-accent: #e4b94e;
+  --agro-light: #f5f8ef;
+  --agro-cream: #fbfaf4;
+  --agro-white: #ffffff;
+  --agro-dark: #202c21;
+  --agro-text: #606b60;
+  --agro-border: #e5eadf;
+  --agro-shadow: 0 15px 45px rgba(32, 65, 35, 0.09);
+}
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+.agro-page {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--agro-white);
+  color: var(--agro-dark);
+  font-family: inherit;
+}
+
+.agro-page *,
+.agro-page *::before,
+.agro-page *::after {
+  box-sizing: border-box;
+}
+
+.agro-container {
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.agro-section {
+  padding: 95px 0;
+}
+
+.agro-page img {
+  max-width: 100%;
+}
+
+.agro-page a {
+  text-decoration: none;
+}
+
+.agro-page p {
+  color: var(--agro-text);
+  line-height: 1.8;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.agro-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 650px;
+  padding: 100px 0 85px;
+  overflow: hidden;
+  background:
+    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=2000&q=90")
+    center / cover no-repeat;
+  color: var(--agro-white);
+}
+
+.agro-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    100deg,
+    rgba(13, 39, 19, 0.93) 0%,
+    rgba(19, 61, 27, 0.83) 48%,
+    rgba(25, 67, 30, 0.42) 100%
+  );
+}
+
+.agro-hero-content {
+  position: relative;
+  z-index: 3;
+  padding-top: 20px;
+}
+
+.agro-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  color: #e8d99d;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.agro-eyebrow span {
+  width: 35px;
+  height: 2px;
+  background: var(--agro-accent);
+}
+
+.agro-hero h1 {
+  max-width: 900px;
+  margin: 0 0 25px;
+  color: var(--agro-white);
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 850;
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+
+.agro-hero h1 span {
+  display: block;
+  color: #e4c86d;
+}
+
+.agro-hero-content > p {
+  max-width: 700px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.agro-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.agro-btn {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 14px 25px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 750;
+  transition: 0.3s ease;
+}
+
+.agro-btn-primary {
+  background: var(--agro-secondary);
+  color: var(--agro-white);
+}
+
+.agro-btn-primary:hover {
+  transform: translateY(-4px);
+  background: var(--agro-primary);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.18);
+}
+
+.agro-btn-outline {
+  border-color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--agro-white);
+}
+
+.agro-btn-outline:hover {
+  transform: translateY(-4px);
+  border-color: var(--agro-accent);
+  background: var(--agro-white);
+  color: var(--agro-primary-dark);
+}
+
+.agro-hero-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 65px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.23);
+}
+
+.agro-hero-bottom div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--agro-white);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.agro-hero-bottom svg {
+  color: #e4c86d;
+}
+
+.agro-hero-shape {
+  position: absolute;
+  right: -120px;
+  bottom: -230px;
+  width: 520px;
+  height: 520px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.agro-hero-shape::before {
+  position: absolute;
+  inset: 45px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  content: "";
+}
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+
+.agro-breadcrumb {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--agro-border);
+  background: var(--agro-cream);
+}
+
+.agro-breadcrumb .agro-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.agro-breadcrumb a {
+  color: var(--agro-primary);
+  font-weight: 700;
+}
+
+.agro-breadcrumb span {
+  color: #9ca69a;
+}
+
+.agro-breadcrumb strong {
+  color: var(--agro-dark);
+}
+
+/* =========================================
+   COMMON HEADINGS
+========================================= */
+
+.agro-heading {
+  max-width: 760px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.agro-label {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--agro-primary);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.agro-heading h2,
+.agro-about-content h2,
+.agro-learning-content h2,
+.agro-benefits-content h2 {
+  margin: 0 0 18px;
+  color: var(--agro-dark);
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.agro-heading h2 span,
+.agro-about-content h2 span,
+.agro-learning-content h2 span,
+.agro-benefits-content h2 span {
+  color: var(--agro-primary);
+}
+
+.agro-heading > p {
+  max-width: 680px;
+  margin: 0 auto;
+  font-size: 15px;
+}
+
+/* =========================================
+   ABOUT SECTION
+========================================= */
+
+.agro-about {
+  background: var(--agro-white);
+}
+
+.agro-about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 75px;
+}
+
+.agro-about-visual {
+  position: relative;
+  padding: 0 20px 35px 0;
+}
+
+.agro-about-image {
+  position: relative;
+  height: 490px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--agro-light);
+  box-shadow: var(--agro-shadow);
+}
+
+.agro-about-image > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.agro-about-image:hover > img {
+  transform: scale(1.06);
+}
+
+.agro-image-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 25px;
+  background: linear-gradient(
+    transparent,
+    rgba(14, 42, 20, 0.93)
+  );
+  color: var(--agro-white);
+}
+
+.agro-image-caption svg {
+  flex-shrink: 0;
+  color: #e5ce76;
+}
+
+.agro-image-caption strong,
+.agro-image-caption span {
+  display: block;
+}
+
+.agro-image-caption strong {
+  margin-bottom: 5px;
+  font-size: 17px;
+}
+
+.agro-image-caption span {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+}
+
+.agro-floating-card {
+  position: absolute;
+  right: -20px;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: min(310px, 85%);
+  padding: 20px;
+  border-radius: 9px;
+  background: var(--agro-white);
+  box-shadow: var(--agro-shadow);
+}
+
+.agro-floating-card > svg {
+  flex-shrink: 0;
+  color: var(--agro-primary);
+}
+
+.agro-floating-card strong,
+.agro-floating-card span {
+  display: block;
+}
+
+.agro-floating-card strong {
+  margin-bottom: 5px;
+  color: var(--agro-dark);
+  font-size: 14px;
+}
+
+.agro-floating-card span {
+  color: var(--agro-text);
+  font-size: 12px;
+}
+
+.agro-about-content h2 {
+  margin-bottom: 22px;
+}
+
+.agro-about-content > p {
+  margin: 0 0 16px;
+  font-size: 14px;
+}
+
+.agro-about-points {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 27px 0;
+}
+
+.agro-about-points div {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--agro-dark);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+.agro-about-points svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--agro-primary);
+}
+
+.agro-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--agro-primary);
+  font-size: 14px;
+  font-weight: 800;
+  transition: gap 0.3s ease;
+}
+
+.agro-text-link:hover {
+  gap: 17px;
+}
+
+/* =========================================
+   PROGRAMMES
+========================================= */
+
+.agro-programmes {
+  background: var(--agro-light);
+}
+
+.agro-programme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.agro-programme-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 30px 26px;
+  overflow: hidden;
+  border: 1px solid var(--agro-border);
+  border-radius: 10px;
+  background: var(--agro-white);
+  box-shadow: 0 7px 25px rgba(35, 70, 35, 0.04);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.agro-programme-card::after {
+  position: absolute;
+  right: -50px;
+  bottom: -60px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: rgba(142, 174, 69, 0.08);
+  content: "";
+  transition: transform 0.4s ease;
+}
+
+.agro-programme-card:hover {
+  transform: translateY(-9px);
+  box-shadow: var(--agro-shadow);
+}
+
+.agro-programme-card:hover::after {
+  transform: scale(1.5);
+}
+
+.agro-programme-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.agro-programme-icon {
+  display: grid;
+  width: 60px;
+  height: 60px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--agro-light);
+  color: var(--agro-primary);
+  transition: 0.3s ease;
+}
+
+.agro-programme-card:hover .agro-programme-icon {
+  background: var(--agro-primary);
+  color: var(--agro-white);
+}
+
+.agro-programme-number {
+  color: #dce5d5;
+  font-size: 37px;
+  font-weight: 850;
+}
+
+.agro-programme-level {
+  display: inline-block;
+  width: fit-content;
+  margin-bottom: 13px;
+  padding: 7px 12px;
+  border-radius: 30px;
+  background: #edf4e7;
+  color: var(--agro-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.agro-programme-card h3 {
+  min-height: 62px;
+  margin: 0 0 10px;
+  color: var(--agro-dark);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.agro-programme-short {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--agro-primary);
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.agro-programme-card > p {
+  flex-grow: 1;
+  margin: 0 0 22px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.agro-programme-duration {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 0;
+  border-top: 1px solid var(--agro-border);
+  color: var(--agro-text);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.agro-programme-duration svg {
+  color: var(--agro-primary);
+}
+
+.agro-programme-link {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 5px;
+  padding: 13px 16px;
+  border-radius: 5px;
+  background: var(--agro-primary);
+  color: var(--agro-white);
+  font-size: 13px;
+  font-weight: 750;
+  transition: background 0.3s ease;
+}
+
+.agro-programme-link:hover {
+  background: var(--agro-primary-dark);
+}
+
+/* =========================================
+   SUBJECT AREAS
+========================================= */
+
+.agro-subjects {
+  background: var(--agro-white);
+}
+
+.agro-subject-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.agro-subject-card {
+  position: relative;
+  min-height: 245px;
+  padding: 30px;
+  overflow: hidden;
+  border: 1px solid var(--agro-border);
+  border-radius: 9px;
+  background: var(--agro-white);
+  transition: 0.35s ease;
+}
+
+.agro-subject-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--agro-secondary);
+  box-shadow: var(--agro-shadow);
+}
+
+.agro-subject-number {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  color: #e8eee3;
+  font-size: 34px;
+  font-weight: 850;
+}
+
+.agro-subject-icon {
+  display: grid;
+  width: 55px;
+  height: 55px;
+  margin-bottom: 22px;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--agro-light);
+  color: var(--agro-primary);
+}
+
+.agro-subject-card h3 {
+  margin: 0 0 12px;
+  color: var(--agro-dark);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.agro-subject-card p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* =========================================
+   ACADEMIC LEARNING
+========================================= */
+
+.agro-learning {
+  background: var(--agro-cream);
+}
+
+.agro-learning-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.agro-learning-content h2 {
+  margin-bottom: 20px;
+}
+
+.agro-learning-content > p {
+  margin: 0 0 25px;
+  font-size: 14px;
+}
+
+.agro-learning-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.agro-learning-list div {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--agro-dark);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+.agro-learning-list svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--agro-primary);
+}
+
+.agro-learning-image {
+  height: 540px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: var(--agro-shadow);
+}
+
+.agro-learning-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.agro-learning-image:hover img {
+  transform: scale(1.06);
+}
+
+/* =========================================
+   HOD / FACULTY
+========================================= */
+
+.agro-hod-section {
+  background: var(--agro-white);
+}
+
+.agro-hod-card {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  align-items: center;
+  gap: 45px;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 30px;
+  border: 1px solid var(--agro-border);
+  border-radius: 12px;
+  background: var(--agro-white);
+  box-shadow: var(--agro-shadow);
+}
+
+.agro-hod-photo-wrap {
+  height: 370px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--agro-light);
+}
+
+.agro-hod-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.5s ease;
+}
+
+.agro-hod-card:hover .agro-hod-photo {
+  transform: scale(1.04);
+}
+
+.agro-hod-content {
+  padding: 12px 5px;
+}
+
+.agro-hod-tag {
+  display: inline-block;
+  margin-bottom: 17px;
+  padding: 8px 14px;
+  border-radius: 30px;
+  background: #edf4e7;
+  color: var(--agro-primary);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.2px;
+}
+
+.agro-hod-content h3 {
+  margin: 0 0 10px;
+  color: var(--agro-dark);
+  font-size: 29px;
+  font-weight: 850;
+}
+
+.agro-hod-qualification {
+  margin: 0 0 17px;
+  color: var(--agro-primary) !important;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.agro-hod-description {
+  margin: 20px 0;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.agro-faculty-detail {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 13px;
+  color: var(--agro-dark);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.agro-faculty-detail svg {
+  flex-shrink: 0;
+  color: var(--agro-primary);
+}
+
+/* =========================================
+   PRACTICAL ACTIVITIES
+========================================= */
+
+.agro-activities {
+  background: var(--agro-light);
+}
+
+.agro-activity-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.agro-activity-card {
+  position: relative;
+  min-height: 260px;
+  padding: 30px 24px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--agro-white);
+  box-shadow: 0 8px 25px rgba(35, 70, 35, 0.04);
+  transition: 0.35s ease;
+}
+
+.agro-activity-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--agro-shadow);
+}
+
+.agro-activity-number {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  color: #e7eee1;
+  font-size: 32px;
+  font-weight: 850;
+}
+
+.agro-activity-card > svg {
+  margin: 12px 0 20px;
+  color: var(--agro-primary);
+}
+
+.agro-activity-card h3 {
+  margin: 0 0 12px;
+  color: var(--agro-dark);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.agro-activity-card p {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* =========================================
+   LEARNING FEATURES
+========================================= */
+
+.agro-features {
+  background: var(--agro-white);
+}
+
+.agro-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.agro-feature-card {
+  padding: 28px 23px;
+  border: 1px solid var(--agro-border);
+  border-radius: 9px;
+  background: var(--agro-white);
+  transition: 0.35s ease;
+}
+
+.agro-feature-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--agro-secondary);
+  box-shadow: var(--agro-shadow);
+}
+
+.agro-feature-icon {
+  display: grid;
+  width: 57px;
+  height: 57px;
+  margin-bottom: 20px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--agro-light);
+  color: var(--agro-primary);
+}
+
+.agro-feature-card h3 {
+  margin: 0 0 12px;
+  color: var(--agro-dark);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.agro-feature-card p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* =========================================
+   WHY CHOOSE US
+========================================= */
+
+.agro-benefits {
+  background: var(--agro-cream);
+}
+
+.agro-benefits-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.agro-benefits-image {
+  height: 480px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: var(--agro-shadow);
+}
+
+.agro-benefits-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.agro-benefits-image:hover img {
+  transform: scale(1.06);
+}
+
+.agro-benefits-content h2 {
+  margin-bottom: 18px;
+}
+
+.agro-benefits-content > p {
+  margin: 0 0 25px;
+  font-size: 14px;
+}
+
+.agro-benefits-list {
+  display: grid;
+  gap: 17px;
+}
+
+.agro-benefits-list div {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--agro-dark);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+.agro-benefits-list svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--agro-primary);
+}
+
+/* =========================================
+   CAREER OPPORTUNITIES
+========================================= */
+
+.agro-careers {
+  background: var(--agro-white);
+}
+
+.agro-career-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.agro-career-card {
+  display: flex;
+  min-height: 135px;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid var(--agro-border);
+  border-radius: 8px;
+  background: var(--agro-white);
+  transition: 0.3s ease;
+}
+
+.agro-career-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--agro-secondary);
+  background: var(--agro-light);
+}
+
+.agro-career-card svg {
+  flex-shrink: 0;
+  color: var(--agro-primary);
+}
+
+.agro-career-card h3 {
+  margin: 0;
+  color: var(--agro-dark);
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+/* =========================================
+   CTA SECTION
+========================================= */
+
+.agro-cta-section {
+  padding: 65px 0;
+  background: var(--agro-primary-dark);
+}
+
+.agro-cta {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 30px;
+  padding: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.agro-cta-icon {
+  display: grid;
+  width: 75px;
+  height: 75px;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #e7d27e;
+}
+
+.agro-cta-content > span {
+  display: block;
+  margin-bottom: 12px;
+  color: #e7d27e;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 1.7px;
+}
+
+.agro-cta-content h2 {
+  max-width: 650px;
+  margin: 0 0 12px;
+  color: var(--agro-white);
+  font-size: clamp(23px, 3vw, 32px);
+  font-weight: 850;
+  line-height: 1.3;
+}
+
+.agro-cta-content p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 13px;
+}
+
+.agro-cta-btn {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 22px;
+  border-radius: 5px;
+  background: var(--agro-secondary);
+  color: var(--agro-white);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: 0.3s ease;
+}
+
+.agro-cta-btn:hover {
+  transform: translateY(-4px);
+  background: var(--agro-white);
+  color: var(--agro-primary);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes agroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.agro-hero-content {
+  animation: agroFadeUp 0.8s ease both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .agro-programme-card,
+  .agro-subject-card,
+  .agro-activity-card,
+  .agro-feature-card,
+  .agro-career-card {
+    animation: agroFadeUp 0.6s ease both;
+  }
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+  .agro-section {
+    padding: 75px 0;
+  }
+
+  .agro-about-grid {
+    gap: 45px;
+  }
+
+  .agro-learning-grid,
+  .agro-benefits-grid {
+    gap: 40px;
+  }
+
+  .agro-programme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .agro-subject-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .agro-activity-grid,
+  .agro-feature-grid,
+  .agro-career-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .agro-hod-card {
+    grid-template-columns: 300px 1fr;
+    gap: 30px;
+  }
+
+  .agro-cta {
+    grid-template-columns: auto 1fr;
+  }
+
+  .agro-cta-btn {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .agro-container {
+    width: min(100% - 32px, 600px);
+  }
+
+  .agro-section {
+    padding: 60px 0;
+  }
+
+  .agro-hero {
+    min-height: 590px;
+    padding: 85px 0 65px;
+    background-position: center;
+  }
+
+  .agro-hero-overlay {
+    background: linear-gradient(
+      100deg,
+      rgba(13, 39, 19, 0.94),
+      rgba(19, 61, 27, 0.76)
+    );
+  }
+
+  .agro-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.3px;
+  }
+
+  .agro-hero h1 {
+    font-size: clamp(37px, 9vw, 55px);
+    letter-spacing: -1.3px;
+  }
+
+  .agro-hero-content > p {
+    font-size: 14px;
+  }
+
+  .agro-hero-actions {
+    gap: 12px;
+  }
+
+  .agro-btn {
+    min-height: 48px;
+    padding: 12px 17px;
+    font-size: 12px;
+  }
+
+  .agro-hero-bottom {
+    gap: 17px;
+    margin-top: 42px;
+  }
+
+  .agro-hero-bottom div {
+    font-size: 11px;
+  }
+
+  .agro-heading {
+    margin-bottom: 35px;
+  }
+
+  .agro-heading h2,
+  .agro-about-content h2,
+  .agro-learning-content h2,
+  .agro-benefits-content h2 {
+    font-size: 32px;
+  }
+
+  .agro-heading > p {
+    font-size: 13px;
+  }
+
+  .agro-about-grid,
+  .agro-learning-grid,
+  .agro-benefits-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .agro-about-visual {
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  .agro-about-image {
+    height: 390px;
+  }
+
+  .agro-about-content > p {
+    font-size: 13px;
+  }
+
+  .agro-programme-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .agro-programme-card {
+    padding: 22px 17px;
+  }
+
+  .agro-programme-card h3 {
+    min-height: 0;
+    font-size: 17px;
+  }
+
+  .agro-programme-card > p {
+    font-size: 12px;
+  }
+
+  .agro-programme-number {
+    font-size: 29px;
+  }
+
+  .agro-programme-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .agro-subject-grid {
+    gap: 15px;
+  }
+
+  .agro-subject-card {
+    min-height: 220px;
+    padding: 22px 18px;
+  }
+
+  .agro-subject-card h3 {
+    font-size: 16px;
+  }
+
+  .agro-subject-card p {
+    font-size: 12px;
+  }
+
+  .agro-learning-image,
+  .agro-benefits-image {
+    height: 390px;
+  }
+
+  .agro-hod-card {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    max-width: 500px;
+    padding: 22px;
+  }
+
+  .agro-hod-photo-wrap {
+    height: 380px;
+  }
+
+  .agro-hod-content h3 {
+    font-size: 25px;
+  }
+
+  .agro-hod-description {
+    font-size: 13px;
+  }
+
+  .agro-activity-grid,
+  .agro-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .agro-activity-card {
+    min-height: 235px;
+    padding: 23px 18px;
+  }
+
+  .agro-feature-card {
+    padding: 23px 18px;
+  }
+
+  .agro-activity-card h3,
+  .agro-feature-card h3 {
+    font-size: 15px;
+  }
+
+  .agro-activity-card p,
+  .agro-feature-card p {
+    font-size: 12px;
+  }
+
+  .agro-career-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .agro-career-card {
+    min-height: 105px;
+    gap: 11px;
+    padding: 15px;
+  }
+
+  .agro-career-card h3 {
+    font-size: 12px;
+  }
+
+  .agro-cta {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 27px 22px;
+    text-align: center;
+  }
+
+  .agro-cta-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto;
+  }
+
+  .agro-cta-content h2 {
+    font-size: 25px;
+  }
+
+  .agro-cta-content p {
+    font-size: 12px;
+  }
+
+  .agro-cta-btn {
+    grid-column: auto;
+    justify-self: center;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .agro-container {
+    width: calc(100% - 28px);
+  }
+
+  .agro-section {
+    padding: 48px 0;
+  }
+
+  .agro-hero {
+    min-height: 570px;
+    padding: 75px 0 55px;
+  }
+
+  .agro-hero h1 {
+    font-size: 36px;
+  }
+
+  .agro-hero-content > p {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .agro-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .agro-btn {
+    width: 100%;
+  }
+
+  .agro-hero-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 32px;
+  }
+
+  .agro-hero-bottom div {
+    font-size: 10px;
+  }
+
+  .agro-breadcrumb .agro-container {
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .agro-heading h2,
+  .agro-about-content h2,
+  .agro-learning-content h2,
+  .agro-benefits-content h2 {
+    font-size: 28px;
+  }
+
+  .agro-about-image {
+    height: 310px;
+  }
+
+  .agro-floating-card {
+    right: -5px;
+    width: 270px;
+    padding: 14px;
+  }
+
+  .agro-image-caption {
+    padding: 18px;
+  }
+
+  .agro-image-caption strong {
+    font-size: 14px;
+  }
+
+  .agro-about-points {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .agro-programme-grid,
+  .agro-subject-grid,
+  .agro-activity-grid,
+  .agro-feature-grid,
+  .agro-career-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .agro-programme-card {
+    padding: 24px;
+  }
+
+  .agro-programme-card h3 {
+    font-size: 19px;
+  }
+
+  .agro-programme-card > p {
+    font-size: 13px;
+  }
+
+  .agro-subject-card {
+    min-height: auto;
+  }
+
+  .agro-learning-list {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .agro-learning-image,
+  .agro-benefits-image {
+    height: 310px;
+  }
+
+  .agro-hod-card {
+    padding: 17px;
+  }
+
+  .agro-hod-photo-wrap {
+    height: 310px;
+  }
+
+  .agro-hod-content h3 {
+    font-size: 23px;
+  }
+
+  .agro-activity-card {
+    min-height: auto;
+  }
+
+  .agro-feature-card {
+    padding: 23px;
+  }
+
+  .agro-career-card {
+    min-height: 85px;
+  }
+
+  .agro-cta-section {
+    padding: 45px 0;
+  }
+
+  .agro-cta {
+    padding: 25px 17px;
+  }
+
+  .agro-cta-content h2 {
+    font-size: 22px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .agro-page *,
+  .agro-page *::before,
+  .agro-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
