@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 
 import TopBar from "@/components/TopBar/TopBar";
@@ -7,12 +8,9 @@ import FloatingActions from "@/components/FloatingActions/FloatingActions";
 
 import "./globals.css";
 
-
-/* =========================================================
-   SEO METADATA
-========================================================= */
-
 export const metadata: Metadata = {
+  metadataBase: new URL("https://YOUR-DOMAIN.com"),
+
   title: "Best College in Dehradun | D.D. College Dehradun",
 
   description:
@@ -28,12 +26,12 @@ export const metadata: Metadata = {
     "admissions Dehradun",
     "DD College admissions",
   ],
+
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
-
-
-/* =========================================================
-   ROOT LAYOUT
-========================================================= */
 
 export default function RootLayout({
   children,
@@ -42,26 +40,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-
       <body>
-
-        {/* TOP BAR */}
         <TopBar />
 
-        {/* NAVBAR */}
         <Navbar />
 
-        {/* PAGE CONTENT */}
-        <main>
-          {children}
-        </main>
-       
+        <main>{children}</main>
+
         <FloatingActions />
-        {/* FOOTER */}
+
         <Footer />
-
       </body>
-
     </html>
   );
 }
