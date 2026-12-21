@@ -27,31 +27,29 @@ type MenuGroup = {
 
 const menuGroups: MenuGroup[] = [
   {
-  label: "Courses",
-  items: [
-    {
-      label: "All Courses",
-      href: "/courses",
-      description:
-        "Explore BA, B.Com, B.Sc, MA and M.Com programmes offered at DD College, Dehradun.",
-       image: "/campus/build.webp",
-    },
-  
-  ],
-},
+    label: "Courses",
+    items: [
+      {
+        label: "All Courses",
+        href: "/courses",
+        description:
+          "Explore BA, B.Com, B.Sc, MA and M.Com programmes offered at DD College, Dehradun.",
+        image: "/campus/build.webp",
+      },
+    ],
+  },
   {
-  label: "Fee structure",
-  items: [
-    {
-      label: "Fee Structure",
-      href: "/feestructure",
-      description:
-        "Explore BA, B.Com, B.Sc, MA and M.Com programmes offered at DD College, Dehradun.",
-       image: "/campus/build.webp",
-    },
-  
-  ],
-},
+    label: "Fee structure",
+    items: [
+      {
+        label: "Fee Structure",
+        href: "/feestructure",
+        description:
+          "Explore BA, B.Com, B.Sc, MA and M.Com programmes offered at DD College, Dehradun.",
+        image: "/campus/build.webp",
+      },
+    ],
+  },
   {
     label: "About Us",
     items: [
@@ -60,43 +58,34 @@ const menuGroups: MenuGroup[] = [
         href: "/about",
         description:
           "Discover D.D. College, our educational journey, academic environment and commitment to excellence.",
-              image: "/campus/build.webp",
+        image: "/campus/build.webp",
       },
       {
         label: "Vision & Mission",
         href: "/about/vision-mission",
         description:
           "Our vision and mission guide us towards quality education, innovation and holistic development.",
-       image: "/campus/build.webp",
+        image: "/campus/build.webp",
       },
       {
         label: "Chairman's Message",
         href: "/about/chairman-message",
         description:
           "Read the chairman's message and our commitment to creating opportunities for every student.",
-      image: "/campus/build.webp",
+        image: "/campus/build.webp",
       },
       {
         label: "Principal's Message",
         href: "/about/principal-message",
         description:
           "A message from our principal about academic excellence, discipline and student development.",
-  image: "/campus/build.webp",
+        image: "/campus/build.webp",
       },
-    
     ],
   },
   {
     label: "Departments",
     items: [
-      // {
-      //   label: "DEPARTMENT OF SCIENCE",
-      //   href: "/Departments/schoolofscience",
-      //   description:
-      //     "Explore scientific knowledge, laboratory learning, research, innovation and practical understanding of the natural world at DD College.",
-      //   image:
-      //     "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=1000&q=85",
-      // },
       {
         label: "LAW",
         href: "/Departments/LAW",
@@ -106,13 +95,13 @@ const menuGroups: MenuGroup[] = [
           "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1000&q=85",
       },
       {
-  label: "AGRICULTURAL SCIENCES",
-  href: "/Departments/SCHOOLOFAGROSCIENCES",
-  description:
-    "Explore agricultural education, crop production, horticulture, agronomy, soil science, sustainable farming and modern agricultural practices at DD College.",
-  image:
-    "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1000&q=85",
-},
+        label: "AGRICULTURAL SCIENCES",
+        href: "/Departments/SCHOOLOFAGROSCIENCES",
+        description:
+          "Explore agricultural education, crop production, horticulture, agronomy, soil science, sustainable farming and modern agricultural practices at DD College.",
+        image:
+          "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1000&q=85",
+      },
       {
         label: "Management Studies",
         href: "/Departments/SCHOOLOFCOMMERCE&MANAGEMENT",
@@ -155,7 +144,6 @@ const menuGroups: MenuGroup[] = [
       },
     ],
   },
-
   {
     label: "Placements",
     items: [
@@ -240,17 +228,13 @@ const menuGroups: MenuGroup[] = [
         image:
           "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1000&q=85",
       },
-      
     ],
   },
 ];
 
 const directLinks = [
   { label: "Home", href: "/" },
-   
   { label: "Contact", href: "/contact" },
-
-
 ];
 
 export default function Navbar() {
@@ -264,7 +248,6 @@ export default function Navbar() {
     Record<string, number>
   >({});
 
-  // Scroll detection
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 30);
@@ -281,7 +264,6 @@ export default function Navbar() {
     };
   }, []);
 
-  // Close menus using Escape key
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -354,18 +336,15 @@ export default function Navbar() {
             className="dd-desktop-nav"
             aria-label="Main navigation"
           >
-            {directLinks.slice(0, 1).map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                onClick={closeAll}
-                className={`dd-nav-link ${
-                  pathname === item.href ? "active" : ""
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+            <Link
+              href="/"
+              onClick={closeAll}
+              className={`dd-nav-link ${
+                pathname === "/" ? "active" : ""
+              }`}
+            >
+              Home
+            </Link>
 
             {menuGroups.map((group) => (
               <button
@@ -391,7 +370,7 @@ export default function Navbar() {
             ))}
 
             <Link
-              href={directLinks[1].href}
+              href="/contact"
               onClick={closeAll}
               className={`dd-nav-link ${
                 pathname === "/contact" ? "active" : ""
@@ -402,14 +381,14 @@ export default function Navbar() {
           </nav>
 
           {/* ADMISSION BUTTON */}
-         <Link
-  href="https://admissions.ddcollege.in/"
-  className="dd-admission-btn"
-  onClick={closeAll}
->
-  Apply Now
-  <ArrowUpRight size={17} />
-</Link>
+          <Link
+            href="https://admissions.ddcollege.in/"
+            className="dd-admission-btn"
+            onClick={closeAll}
+          >
+            Apply Now
+            <ArrowUpRight size={17} />
+          </Link>
 
           {/* MOBILE TOGGLE */}
           <button
@@ -452,8 +431,8 @@ export default function Navbar() {
 
                       <div className="dd-mega-list">
                         {group.items.map((item, index) => (
-                          <button
-                            type="button"
+                          <Link
+                            href={item.href}
                             key={item.label}
                             className={`dd-mega-item ${
                               (selectedItems[group.label] ?? 0) === index
@@ -466,13 +445,11 @@ export default function Navbar() {
                             onFocus={() =>
                               selectItem(group.label, index)
                             }
-                            onClick={() =>
-                              selectItem(group.label, index)
-                            }
+                            onClick={closeAll}
                           >
                             <span>{item.label}</span>
                             <ArrowUpRight size={16} />
-                          </button>
+                          </Link>
                         ))}
                       </div>
                     </div>
@@ -591,21 +568,19 @@ export default function Navbar() {
                     {activeMenu === group.label && (
                       <div className="dd-mobile-submenu">
                         {group.items.map((item, index) => (
-                          <button
-                            type="button"
+                          <Link
+                            href={item.href}
                             key={item.label}
                             className={`dd-mobile-item ${
                               (selectedItems[group.label] ?? 0) === index
                                 ? "selected"
                                 : ""
                             }`}
-                            onClick={() =>
-                              selectItem(group.label, index)
-                            }
+                            onClick={closeAll}
                           >
                             {item.label}
                             <ArrowUpRight size={15} />
-                          </button>
+                          </Link>
                         ))}
 
                         <div className="dd-mobile-preview">
@@ -638,7 +613,7 @@ export default function Navbar() {
               </Link>
 
               <Link
-                href="/admissions"
+                href="https://admissions.ddcollege.in/"
                 className="dd-mobile-apply"
                 onClick={closeAll}
               >

@@ -1,175 +1,117 @@
-
-/* FLOATING ACTIONS */
-
 .floating-actions {
   position: fixed;
-  right: 0;
+  right: 18px;
   top: 48%;
-  z-index: 9990;
+  transform: translateY(-50%);
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
+  gap: 14px;
+  z-index: 9999;
 }
 
-/* COMMON BUTTON */
-
+/* Round Icon Buttons */
 .floating-action {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 12px;
-  min-width: 158px;
-  min-height: 52px;
-  padding: 0 17px;
-  border-radius: 9px 0 0 9px;
-  color: #fff;
-  text-decoration: none;
-  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    background 0.3s ease;
-}
-
-/* ICON */
-
-.floating-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  width: 24px;
-  height: 24px;
+  position: relative;
+  border-radius: 50%;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
 }
 
-.floating-icon svg {
-  display: block;
-  width: 18px;
-  height: 18px;
-  stroke: currentColor;
+/* Hide All Text */
+.floating-text,
+.floating-download-icon {
+  display: none !important;
 }
 
-/* TEXT */
-
-.floating-text {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.3;
-  white-space: nowrap;
-}
-
-/* ENQUIRY */
-
+/* Individual Colors */
 .enquiry-action {
   background: #8b0929;
 }
 
-.enquiry-action:hover {
-  background: #a40d32;
-  transform: translateX(-7px);
-  box-shadow: 0 8px 22px rgba(139, 9, 41, 0.3);
+.call-action {
+  background: #168b45;
 }
-
-/* BROCHURE */
 
 .brochure-action {
-  background: #b68a36;
+  background: #222222;
 }
 
-.brochure-action:hover {
-  background: #96702a;
-  transform: translateX(-7px);
-  box-shadow: 0 8px 22px rgba(182, 138, 54, 0.3);
-}
-
-/* DOWNLOAD ICON */
-
-.floating-download-icon {
+/* Icon */
+.floating-icon {
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-left: auto;
-  opacity: 0.85;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: #ffffff;
 }
 
-.floating-download-icon svg {
-  width: 13px;
-  height: 13px;
+.floating-icon svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2.2;
 }
 
-/* KEYBOARD ACCESSIBILITY */
-
-.floating-action:focus-visible {
-  outline: 3px solid #172033;
-  outline-offset: 3px;
+/* Hover */
+.floating-action:hover {
+  transform: scale(1.13);
+  box-shadow: 0 7px 22px rgba(0, 0, 0, 0.28);
 }
 
-/* TABLET */
+.enquiry-action:hover {
+  background: #a40d32;
+}
 
+.call-action:hover {
+  background: #20a557;
+}
+
+.brochure-action:hover {
+  background: #444444;
+}
+
+/* Mobile */
 @media (max-width: 768px) {
   .floating-actions {
+    right: 12px;
     top: auto;
-    right: 0;
-    bottom: 110px;
-    gap: 10px;
+    bottom: 22%;
+    transform: none;
+    gap: 11px;
   }
 
   .floating-action {
-    min-width: 145px;
-    min-height: 48px;
-    padding: 0 14px;
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
   }
 
-  .floating-text {
-    font-size: 12px;
+  .floating-icon svg {
+    width: 19px;
+    height: 19px;
   }
 }
 
-/* MOBILE */
-
 @media (max-width: 480px) {
   .floating-actions {
-    bottom: 95px;
+    right: 10px;
     gap: 9px;
   }
 
   .floating-action {
-    min-width: 48px;
-    width: 48px;
-    min-height: 48px;
-    justify-content: center;
-    padding: 0;
-    border-radius: 9px 0 0 9px;
-    gap: 0;
-  }
-
-  .floating-icon {
-    width: 22px;
-    height: 22px;
-  }
-
-  .floating-icon svg {
-    width: 17px;
-    height: 17px;
-  }
-
-  .floating-text,
-  .floating-download-icon {
-    display: none;
-  }
-
-  .floating-action:hover {
-    transform: translateX(-4px);
-  }
-}
-
-/* REDUCED MOTION */
-
-@media (prefers-reduced-motion: reduce) {
-  .floating-action {
-    transition: none;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
   }
 }
