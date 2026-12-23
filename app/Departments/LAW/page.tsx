@@ -358,14 +358,15 @@ export default function DepartmentOfLawPage() {
                 Principal, D.D. College law
               </strong>
               <p>
-                Add the Principal&apos;s verified message here. This section
-                can introduce the college&apos;s academic philosophy, student
-                development priorities, educational values and commitment to
-                quality education.
+             Dear Students, Parents, and Esteemed Visitors,
               </p>
               <p>
-                Add the official profile, experience and educational
-                qualifications of the Principal before publishing.
+               
+
+It gives me immense pleasure to welcome you to the Department of Law at DD College.
+
+Legal education plays a vital role in shaping responsible citizens, ethical professionals, and future leaders who can contribute meaningfully to society. At DD College, we are committed to providing quality legal education that combines strong academic foundations with practical knowledge, professional ethics, and a sense of social responsibility.
+Our aim is to create an environment where students develop critical thinking, legal reasoning, research skills, and confidence to meet the evolving challenges of the legal profession. Through dedicated faculty, interactive learning, moot court activities, seminars, workshops, and practical exposure, we strive to prepare our students for successful careers in the legal field.
               </p>
               <div className="law-leader-sign">
                 <Award size={22} />
@@ -403,17 +404,14 @@ export default function DepartmentOfLawPage() {
               <span className="law-hod-tag">HEAD OF DEPARTMENT</span>
               <h3>Maheshwar narayan joshi</h3>
               <p className="law-hod-qualification">
-                Qualification / Hod
+                Hod
               </p>
               <p>
                 The Head of Department provides academic guidance and supports
                 students in developing legal knowledge, critical thinking and
                 professional values.
               </p>
-              <p>
-                Add verified academic qualifications, teaching experience,
-                research interests and official HOD profile here.
-              </p>
+             
               <div className="law-hod-points">
                 <span><CheckCircle2 size={17} /> Academic Guidance</span>
                 <span><CheckCircle2 size={17} /> Student Development</span>
